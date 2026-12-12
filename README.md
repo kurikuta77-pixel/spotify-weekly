@@ -1,6 +1,6 @@
-# 매주 새로 뽑는 Spotify 랜덤 플레이리스트
+# 매일 새로 뽑는 Spotify 랜덤 플레이리스트
 
-매주 월요일 오전 9시(한국 시간)에 기본 30곡을 새로 선곡합니다. 플레이리스트의 링크와 이름은 그대로 두고 곡 전체와 설명을 교체합니다. 평소에는 PC를 켜 둘 필요가 없습니다.
+매일 오전 9시(한국 시간)에 기본 30곡을 새로 선곡합니다. 플레이리스트의 링크와 이름은 그대로 두고 곡 전체와 설명을 교체합니다. 평소에는 PC를 켜 둘 필요가 없습니다.
 
 **기존에 아끼는 플레이리스트를 연결하지 마세요.** 이 프로젝트만 쓸 빈 플레이리스트를 하나 만드세요. 첫 수동 실행은 읽기와 선곡만 테스트할 수 있습니다.
 
@@ -9,7 +9,7 @@
 - Spotify Personal 앱 소유자는 [Spotify Premium](https://developer.spotify.com/personal/documentation/web-api/concepts/access-tiers)이 필요합니다. GitHub Actions는 비공개 저장소에서도 [계정에 포함된 사용량](https://docs.github.com/en/billing/concepts/product-billing/github-actions) 안에서 이용할 수 있습니다. 다른 작업도 같은 한도를 사용하므로 사용량과 예산 설정을 확인하세요.
 - 검색 API에는 전체 카탈로그에서 한 곡을 균등 추출하는 기능이 없습니다. 이 코드는 취향, 장르, 국가, 가창 여부를 사용하지 않고 문자군, 문자, 연도, 검색 위치, 후보 순서, 최종 순서를 무작위로 정합니다. 검색 순위, 접근 가능한 시장과 MusicBrainz 수록 범위의 영향은 남습니다.
 - **AI 관련 태그가 있으면 제외**합니다. ISRC와 정식 발매 기록이 있는 AI 곡에 태그가 없으면 통과할 수 있고, 사람이 만든 곡도 DB에 없으면 제외됩니다. 이 필터로 제작 방식을 확정할 수는 없습니다.
-- 매주 새로 추첨합니다. 같은 주의 중복은 막지만 지난주에 들은 곡이 다시 나올 수 있습니다.
+- 매일 새로 추첨합니다. 한 번에 뽑은 목록 안에서는 중복을 막지만 어제 들은 곡이 다시 나올 수 있습니다.
 
 ## 폴더 확인
 
@@ -33,7 +33,7 @@ ZIP을 풀고 `requirements.txt`가 보이는 폴더에서 시작합니다. `.en
 ## 1. Spotify 앱 만들기
 
 1. 플레이리스트를 만들 Spotify 계정으로 [Developer Dashboard](https://developer.spotify.com/dashboard)에 로그인합니다.
-2. **Create app**을 선택합니다. 앱 이름은 `Weekly Random Playlist`, 설명은 `Personal weekly playlist generator`처럼 입력합니다. 사용할 API를 고르는 항목이 보이면 **Web API**를 선택합니다.
+2. **Create app**을 선택합니다. 앱 이름은 `Daily Random Playlist`, 설명은 `Personal daily playlist generator`처럼 입력합니다. 사용할 API를 고르는 항목이 보이면 **Web API**를 선택합니다.
 3. **Redirect URIs**에 다음 한 줄을 붙여 넣고 **Add**를 누릅니다.
 
 ```text
@@ -96,7 +96,7 @@ git status --short
 3. 위에 나온 8개 파일만 추가됐는지 확인합니다. `.venv`, `.env`, 토큰이나 로그인 정보가 들어간 파일은 올리면 안 됩니다. 이어서 실행합니다.
 
 ```powershell
-git commit -m "Add weekly Spotify playlist"
+git commit -m "Add daily Spotify playlist"
 git remote add origin https://github.com/YOUR_GITHUB_ID/spotify-weekly.git
 git push -u origin main
 ```
@@ -142,16 +142,16 @@ MusicBrainz에 전달할 User-Agent는 영문 ASCII 문자로 작성합니다. �
 
 ## 7. 수동 테스트와 첫 실제 갱신
 
-1. 저장소의 **Actions → Weekly Spotify Playlist → Run workflow**를 선택하고 `main` 브랜치를 지정합니다. 처음에는 **선곡만 테스트하고 Spotify에 쓰지 않기**를 체크한 상태로 실행합니다. [수동 실행 공식 안내](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)
+1. 저장소의 **Actions → Daily Spotify Playlist → Run workflow**를 선택하고 `main` 브랜치를 지정합니다. 처음에는 **선곡만 테스트하고 Spotify에 쓰지 않기**를 체크한 상태로 실행합니다. [수동 실행 공식 안내](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)
 2. 실행 항목에서 **refresh → Select and update**를 엽니다. `DRY_RUN 완료`와 목표 곡 수를 확인하세요. 이 단계에서 목록이 비어 있는 것이 정상입니다. 시간을 줄이려면 테스트 전에 `TARGET_TRACK_COUNT`를 3으로 설정해도 됩니다.
 3. 실사용 곡 수를 확인합니다. 3으로 시험했다면 해당 변수를 삭제하거나 30으로 변경하세요. **Run workflow**에서 이번에는 **체크를 해제**하고 다시 실행합니다. 선곡은 매번 새로 하므로 시험 결과와 다를 수 있습니다.
 4. Spotify에서 같은 전용 목록을 다시 열어 실제 곡 수, 중복 여부, 설명의 한국 날짜를 확인합니다. 예시로 `완전 랜덤 플레이리스트 · 최근 갱신 2026-12-14 (KST) · 30곡 · MusicBrainz 정식 발매 및 AI 태그 필터 적용`처럼 표시됩니다.
-5. 다음 월요일부터 예약 실행은 별도 체크 없이 실제로 교체합니다. cron은 `0 0 * * 1`로 UTC 월요일 00시, 한국 월요일 09시입니다. 기본 브랜치의 워크플로가 활성화돼 있어야 합니다. 정각 혼잡으로 지연되거나 누락될 수 있으므로 [GitHub 예약 실행 안내](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)를 참고하세요. 누락되면 수동으로 실행합니다.
-6. 일시 중단하려면 **Actions → Weekly Spotify Playlist → ⋯ → Disable workflow**를 누릅니다. 완전히 중단하려면 저장소 Secrets를 삭제하고 [Spotify 앱 관리](https://www.spotify.com/account/apps/)에서 권한을 해제합니다. 이미 만든 목록은 Spotify에 남습니다.
+5. 예약 실행은 매일 오전 9시(한국 시간)에 실제로 곡을 교체합니다. cron은 `0 0 * * *`로 매일 UTC 00시입니다. 기본 브랜치의 워크플로가 활성화돼 있어야 합니다. 정각 혼잡으로 지연되거나 누락될 수 있으므로 [GitHub 예약 실행 안내](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)를 참고하세요. 누락되면 수동으로 실행합니다.
+6. 일시 중단하려면 **Actions → Daily Spotify Playlist → ⋯ → Disable workflow**를 누릅니다. 완전히 중단하려면 저장소 Secrets를 삭제하고 [Spotify 앱 관리](https://www.spotify.com/account/apps/)에서 권한을 해제합니다. 이미 만든 목록은 Spotify에 남습니다.
 
 ## 인증을 유지하는 방법
 
-Spotify의 [Refresh Tokens 문서](https://developer.spotify.com/personal/documentation/web-api/concepts/refresh-tokens)에 따르면 사용자 승인으로 받은 refresh token은 승인일로부터 **180일** 동안 유효합니다. 매주 실행해도 이 기한이 늘어나지 않습니다. 만료 전에 3단계의 토큰 발급 명령을 다시 실행하고 기존 `SPOTIFY_REFRESH_TOKEN` Secret 값만 교체하세요.
+Spotify의 [Refresh Tokens 문서](https://developer.spotify.com/personal/documentation/web-api/concepts/refresh-tokens)에 따르면 사용자 승인으로 받은 refresh token은 승인일로부터 **180일** 동안 유효합니다. 매일 실행해도 이 기한이 늘어나지 않습니다. 만료 전에 3단계의 토큰 발급 명령을 다시 실행하고 기존 `SPOTIFY_REFRESH_TOKEN` Secret 값만 교체하세요.
 
 실행 중 Spotify가 새 refresh token을 돌려주면 코드는 해당 실행에서 새 값을 사용하고 Actions에 경고를 표시합니다. 이 구성은 GitHub Secrets 쓰기 권한을 요청하지 않습니다. 이전 토큰이 무효가 될 수 있으므로 교체 경고를 받으면 다음 실행 전에 PC에서 다시 인증하세요. 토큰이나 비밀키가 로그에 노출되면 권한을 취소한 뒤 재발급합니다.
 

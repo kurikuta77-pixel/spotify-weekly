@@ -1,8 +1,8 @@
-name: Weekly Spotify Playlist
+name: Daily Spotify Playlist
 
 on:
   schedule:
-    - cron: '0 0 * * 1'
+    - cron: '0 0 * * *'  # 매일 00:00 UTC (한국 시간 09:00)
   workflow_dispatch:
     inputs:
       dry_run:

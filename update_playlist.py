@@ -1,4 +1,4 @@
-"""MusicBrainz 우선 무작위 추첨 + Spotify 정확 매칭으로 주간 재생목록 교체."""
+"""MusicBrainz에서 무작위로 추첨하고 Spotify에서 일치하는 곡을 찾아 매일 재생목록을 교체합니다."""
 from __future__ import annotations
 
 import os
