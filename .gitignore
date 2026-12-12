@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+*.log
+*token*.txt
+*token*.json
+.DS_Store
+.idea/
+.vscode/
