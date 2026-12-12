@@ -1,4 +1,4 @@
-"""Spotify + MusicBrainz, 매주 무작위 선곡 후 소유한 재생목록 교체."""
+"""MusicBrainz 우선 무작위 추첨 + Spotify ISRC 1:1 매칭으로 주간 재생목록 교체."""
 from __future__ import annotations
 
 import os
@@ -19,19 +19,25 @@ KST = timezone(timedelta(hours=9), "KST")
 SPOTIFY = "https://api.spotify.com/v1"
 TOKEN_URL = "https://accounts.spotify.com/api/token"
 MB = "https://musicbrainz.org/ws/2"
-PAGE = 10
+SPOTIFY_PAGE = 10
+MB_PAGE = 25
+MB_MAX_OFFSET = 5000
 RETRIES = 5
 TIMEOUT = (8, 30)
-TOKENS = (
-    "abcdefghijklmnopqrstuvwxyz",
-    "0123456789",
-    "가나다라마바사아자차카타파하너우리사랑별꿈달빛바다여름겨울밤노래향기길눈비꽃",
-    "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん",
-    "春夏秋冬月日星空人山川風花雨夜夢心愛海光水天大音歌時小我你他她的在来去世界生中人生情恋家道",
-    "áàâãäåæçčďéèêëěíìîïłñńóòôöõøřšşúùûüýžğățőű",
-    "абвгдеёжзийклмнопрстуфхцчшщъыьэюяіїєґ",
-    "ابتثجحخدذرزسشصضطظعغفقكلمنهويأإةى",
+
+# 대륙·언어권별 고른 분포를 위한 ISO 3166-1 alpha-2 국가 코드 + 전 세계(XW) / 유럽(XE)
+COUNTRIES = (
+    "XW", "XE",
+    "US", "GB", "CA", "AU", "NZ", "IE",
+    "DE", "FR", "IT", "ES", "NL", "BE", "SE", "NO", "DK", "FI", "IS",
+    "PL", "CZ", "AT", "CH", "PT", "GR", "HU", "RO", "UA", "RU", "TR",
+    "JP", "KR", "TW", "HK", "CN", "IN", "TH", "ID", "PH", "VN", "MY", "SG",
+    "BR", "MX", "AR", "CL", "CO", "PE", "CU", "JM",
+    "ZA", "NG", "EG", "MA", "KE", "GH", "ET", "SN",
+    "IL", "LB", "IR",
 )
+
+UUID_RE = re.compile(r"[a-fA-F0-9-]{36}")
 ISRC_RE = re.compile(r"[A-Z]{2}[A-Z0-9]{3}[0-9]{7}")
 AI_TAG = re.compile(
     r"(?<![a-z0-9])(?:a[.\s]*i|gen\s*ai|aigc|suno|udio|boomy|aiva|soundraw|"
@@ -89,9 +95,17 @@ class Settings:
         dry = os.getenv("DRY_RUN", "true").strip().lower()
         if dry not in {"true", "false"}:
             raise Failure("DRY_RUN에는 true 또는 false를 지정하세요.")
-        return cls(playlist, count, first, last, number("MIN_DURATION_MS", 45000, 0),
-                   number("MIN_POPULARITY", 0, 0, 100), number("MIN_FOLLOWERS", 0, 0),
-                   number("MAX_BATCHES", max(100, count * 12), count), dry == "true")
+        return cls(
+            playlist,
+            count,
+            first,
+            last,
+            number("MIN_DURATION_MS", 45000, 0),
+            number("MIN_POPULARITY", 0, 0, 100),
+            number("MIN_FOLLOWERS", 0, 0),
+            number("MAX_BATCHES", max(100, count * 12), count),
+            dry == "true",
+        )
 
 
 def retry_delay(response, attempt):
@@ -154,6 +168,38 @@ def token_request(session, client_id, secret, fields):
     return data
 
 
+def normalize_isrc(value):
+    code = re.sub(r"[\s-]", "", str(value or "")).upper()
+    return code if ISRC_RE.fullmatch(code) else ""
+
+
+def extract_isrcs(rec):
+    raw = rec.get("isrcs") or []
+    codes = []
+    for item in raw:
+        val = item.get("id") if isinstance(item, dict) else item
+        code = normalize_isrc(val)
+        if code and code not in codes:
+            codes.append(code)
+    return codes
+
+
+def has_official_release(rec):
+    return any(
+        str(rel.get("status") or "").casefold() == "official"
+        for rel in rec.get("releases") or []
+        if isinstance(rel, dict)
+    )
+
+
+def too_low(value, minimum):
+    return isinstance(value, (int, float)) and value < minimum
+
+
+def normalized(text):
+    return " ".join(unicodedata.normalize("NFKC", text).casefold().split())
+
+
 class Spotify:
     def __init__(self, session):
         self.session = session
@@ -165,7 +211,8 @@ class Spotify:
 
     def refresh(self):
         data = token_request(self.session, self.client_id, self.secret, {
-            "grant_type": "refresh_token", "refresh_token": self.refresh_token,
+            "grant_type": "refresh_token",
+            "refresh_token": self.refresh_token,
         })
         self.access = data["access_token"]
         self.until = time.monotonic() + int(data.get("expires_in", 3600)) - 60
@@ -179,9 +226,14 @@ class Spotify:
         for attempt in range(2):
             if attempt or time.monotonic() >= self.until:
                 self.refresh()
-            r = request(self.session, method, SPOTIFY + path,
-                        headers={"Authorization": "Bearer " + self.access},
-                        params=params, json=body)
+            r = request(
+                self.session,
+                method,
+                SPOTIFY + path,
+                headers={"Authorization": "Bearer " + self.access},
+                params=params,
+                json=body,
+            )
             if r.status_code != 401 or attempt:
                 break
         if missing and r.status_code == 404:
@@ -194,9 +246,12 @@ class Spotify:
             return {}
         return json_object(r, "Spotify " + method + " " + path.split("/")[1])
 
-    def search(self, query, offset):
+    def search(self, query, offset=0):
         data = self.api("GET", "/search", params={
-            "q": query, "type": "track", "limit": PAGE, "offset": offset,
+            "q": query,
+            "type": "track",
+            "limit": SPOTIFY_PAGE,
+            "offset": offset,
         }).get("tracks")
         if not isinstance(data, dict) or not isinstance(data.get("items"), list):
             raise Failure("Spotify 검색 응답에 tracks.items가 없습니다.")
@@ -206,6 +261,39 @@ class Spotify:
     def followers(self, artist_id):
         artist = self.api("GET", "/artists/" + artist_id, missing=True) or {}
         return (artist.get("followers") or {}).get("total")
+
+    def find_by_isrc(self, isrc, cfg, rng):
+        """ISRC로 Spotify 트랙을 1:1 정확 일치 조회."""
+        items = list(self.search(f"isrc:{isrc}", 0)["items"])
+        rng.shuffle(items)
+        for track in items:
+            if not isinstance(track, dict) or track.get("is_local") or track.get("is_playable") is False:
+                continue
+            tid = track.get("id")
+            artists = track.get("artists") or []
+            if not tid or not artists or not isinstance(artists[0], dict):
+                continue
+            artist = artists[0]
+            aid = artist.get("id")
+            if not aid or not artist.get("name"):
+                continue
+            if (track.get("duration_ms") or 0) < cfg.duration:
+                continue
+            if too_low(track.get("popularity"), cfg.popularity):
+                continue
+            found = normalize_isrc((track.get("external_ids") or {}).get("isrc"))
+            if not found:
+                detail = self.api("GET", "/tracks/" + tid, missing=True) or {}
+                if too_low(detail.get("popularity"), cfg.popularity):
+                    continue
+                found = normalize_isrc((detail.get("external_ids") or {}).get("isrc"))
+            # 유사 검색 오매칭 차단: ISRC가 정확히 일치할 때만 채택
+            if found != isrc:
+                continue
+            if cfg.followers and too_low(self.followers(aid), cfg.followers):
+                continue
+            return track
+        return None
 
 
 def has_ai_tag(value):
@@ -236,122 +324,165 @@ class MusicBrainz:
             if remaining > 0:
                 time.sleep(remaining)
 
+    def search_recordings(self, query, *, limit=MB_PAGE, offset=0):
+        r = request(
+            self.session,
+            "GET",
+            MB + "/recording",
+            before=self.throttle,
+            params={"query": query, "fmt": "json", "limit": limit, "offset": offset},
+            headers={"User-Agent": self.agent, "Accept": "application/json"},
+        )
+        self.last_end = time.monotonic()
+        if r.status_code == 400:
+            return {"count": 0, "recordings": []}
+        return json_object(r, "MusicBrainz 검색")
+
     @lru_cache(maxsize=4096)
-    def lookup(self, path):
-        # requests가 공백을 +로 인코딩하므로 inc 값의 +가 %2B로 바뀌지 않습니다.
-        r = request(self.session, "GET", MB + path, before=self.throttle,
-                    params={"fmt": "json", "inc": "artist-credits releases tags"},
-                    headers={"User-Agent": self.agent, "Accept": "application/json"})
+    def lookup_recording(self, rid):
+        r = request(
+            self.session,
+            "GET",
+            MB + "/recording/" + rid,
+            before=self.throttle,
+            params={"fmt": "json", "inc": "isrcs artist-credits releases tags"},
+            headers={"User-Agent": self.agent, "Accept": "application/json"},
+        )
         self.last_end = time.monotonic()
         if r.status_code == 404:
             return None
-        return json_object(r, "MusicBrainz")
-
-    @lru_cache(maxsize=4096)
-    def official_recordings(self, isrc):
-        data = self.lookup("/isrc/" + isrc)
-        if not data or (data.get("isrc") or "").upper() != isrc or has_ai_tag(data):
-            return frozenset()
-        eligible = set()
-        for rec in data.get("recordings") or []:
-            rid = rec.get("id", "")
-            if not re.fullmatch(r"[a-fA-F0-9-]{36}", rid):
-                continue
-            # ISRC 응답에서 releases가 생략되기도 합니다.
-            if not rec.get("releases") or "tags" not in rec:
-                detail = self.lookup("/recording/" + rid)
-                if not detail or detail.get("id") != rid:
-                    continue
-                if has_ai_tag(detail):
-                    return frozenset()
-                rec = detail
-            if any(str(rel.get("status") or "").casefold() == "official"
-                   for rel in rec.get("releases") or [] if isinstance(rel, dict)):
-                eligible.add(rid)
-        return frozenset(eligible)
+        return json_object(r, "MusicBrainz 상세")
 
 
-def pick_batch(sp, settings, rng):
-    token = rng.choice(rng.choice(TOKENS))
-    year = rng.randint(settings.year_min, settings.year_max)
-    query = f"{token} year:{year}"
-    first = sp.search(query, 0)
-    total = first.get("total")
-    if type(total) is not int or total < 0:
-        raise Failure("검색 응답의 total이 없거나 잘못됐습니다. 기존 목록을 유지합니다.")
-    if not total:
+def pick_mb_batch(mb, cfg, rng):
+    """MusicBrainz에서 무작위 연도·국가 조건으로 녹음 후보 1배치 추첨."""
+    year = rng.randint(cfg.year_min, cfg.year_max)
+    use_country = rng.random() < 0.80
+    if use_country:
+        country = rng.choice(COUNTRIES)
+        query = f"firstreleasedate:{year}* AND country:{country} AND status:official AND video:false AND isrc:[* TO *]"
+    else:
+        month = rng.randint(1, 12)
+        query = f"firstreleasedate:{year}-{month:02d}* AND status:official AND video:false AND isrc:[* TO *]"
+
+    first = mb.search_recordings(query, limit=MB_PAGE, offset=0)
+    count = first.get("count") or 0
+    if count <= 0:
         return []
-    offset = rng.randint(0, max(0, min(total - PAGE, 990)))
-    items = list(sp.search(query, offset)["items"])
-    rng.shuffle(items)
-    return items
 
+    # 결과가 너무 크면 무작위 월로 한 번 더 좁혀 깊은 구간까지 고르게 접근
+    if use_country and count > MB_MAX_OFFSET:
+        month = rng.randint(1, 12)
+        narrow_q = query.replace(f"firstreleasedate:{year}*", f"firstreleasedate:{year}-{month:02d}*", 1)
+        narrow = mb.search_recordings(narrow_q, limit=MB_PAGE, offset=0)
+        if (narrow.get("count") or 0) > 0:
+            query = narrow_q
+            first = narrow
+            count = narrow["count"]
 
-def too_low(value, minimum):
-    return isinstance(value, (int, float)) and value < minimum
+    if count <= MB_PAGE:
+        recs = list(first.get("recordings") or [])
+    else:
+        offset = rng.randint(0, min(count - MB_PAGE, MB_MAX_OFFSET))
+        if offset == 0:
+            recs = list(first.get("recordings") or [])
+        else:
+            page = mb.search_recordings(query, limit=MB_PAGE, offset=offset)
+            recs = list(page.get("recordings") or [])
 
-
-def normalized(text):
-    return " ".join(unicodedata.normalize("NFKC", text).casefold().split())
+    rng.shuffle(recs)
+    return recs
 
 
 def candidates(sp, mb, cfg, rng):
     result, seen = [], set()
     rejected = Counter()
+
     for batch in range(1, cfg.batches + 1):
-        tracks = pick_batch(sp, cfg, rng)
-        if not tracks:
-            rejected["검색결과 없음"] += 1
-        for track in tracks:
-            if not isinstance(track, dict) or track.get("is_local") or track.get("is_playable") is False:
+        recs = pick_mb_batch(mb, cfg, rng)
+        if not recs:
+            rejected["MB 결과 없음"] += 1
+            continue
+
+        fallback_lookups = 0
+        for rec in recs:
+            if not isinstance(rec, dict):
                 continue
-            tid = track.get("id")
-            artists = track.get("artists") or []
-            if not tid or not artists or not isinstance(artists[0], dict):
+            rid = rec.get("id", "")
+            if not UUID_RE.fullmatch(rid) or ("mbid", rid) in seen:
                 continue
-            artist = artists[0]
-            aid = artist.get("id")
-            if not aid or not artist.get("name"):
+            if has_ai_tag(rec):
+                rejected["AI 태그"] += 1
                 continue
-            keys = {("artist", aid), ("artist-name", normalized(artist["name"])), ("track", tid)}
-            if seen & keys or (track.get("duration_ms") or 0) < cfg.duration:
+            length = rec.get("length")
+            if isinstance(length, (int, float)) and length < cfg.duration:
                 continue
-            if too_low(track.get("popularity"), cfg.popularity):
-                continue
-            code = (track.get("external_ids") or {}).get("isrc")
-            if not code:
-                detail = sp.api("GET", "/tracks/" + tid, missing=True) or {}
-                if too_low(detail.get("popularity"), cfg.popularity):
+
+            detail = None
+            isrcs = extract_isrcs(rec)
+            if not isrcs:
+                if fallback_lookups >= 3:
                     continue
-                code = (detail.get("external_ids") or {}).get("isrc")
-            code = re.sub(r"[\s-]", "", str(code or "")).upper()
-            if not ISRC_RE.fullmatch(code):
-                rejected["ISRC 없음"] += 1
-                continue
-            keys.add(("isrc", code))
-            linked = (track.get("linked_from") or {}).get("id")
-            if linked:
-                keys.add(("track", linked))
-            if seen & keys:
-                continue
-            if cfg.followers and too_low(sp.followers(aid), cfg.followers):
-                continue
-            records = mb.official_recordings(code)
-            if not records:
-                rejected["발매 미확인 또는 AI 태그"] += 1
-                continue
-            keys.update(("mbid", rid) for rid in records)
-            if seen & keys:
-                continue
-            seen.update(keys)
-            result.append("spotify:track:" + tid)
-            print(f"검색 {batch}회 · 선곡 {len(result)}/{cfg.count}곡", flush=True)
-            break
+                fallback_lookups += 1
+                detail = mb.lookup_recording(rid)
+                if not detail or has_ai_tag(detail) or not has_official_release(detail):
+                    rejected["발매 미확인 또는 AI 태그"] += 1
+                    continue
+                isrcs = extract_isrcs(detail)
+                if not isrcs:
+                    rejected["ISRC 없음"] += 1
+                    continue
+
+            rng.shuffle(isrcs)
+            matched = False
+            for code in isrcs:
+                if ("isrc", code) in seen:
+                    continue
+                track = sp.find_by_isrc(code, cfg, rng)
+                if not track:
+                    rejected["Spotify 미수록"] += 1
+                    continue
+
+                tid = track["id"]
+                artist = track["artists"][0]
+                aid = artist["id"]
+                keys = {
+                    ("mbid", rid),
+                    ("isrc", code),
+                    ("track", tid),
+                    ("artist", aid),
+                    ("artist-name", normalized(artist["name"])),
+                }
+                linked = (track.get("linked_from") or {}).get("id")
+                if linked:
+                    keys.add(("track", linked))
+                if seen & keys:
+                    continue
+
+                # 최종 채택 직전 MusicBrainz 상세 정보로 Official 발매·AI 태그 재확인
+                if detail is None:
+                    detail = mb.lookup_recording(rid)
+                if not detail or has_ai_tag(detail) or not has_official_release(detail):
+                    rejected["발매 미확인 또는 AI 태그"] += 1
+                    break
+
+                seen.update(keys)
+                result.append("spotify:track:" + tid)
+                print(f"검색 {batch}회 · 선곡 {len(result)}/{cfg.count}곡", flush=True)
+                matched = True
+                break
+
+            if matched:
+                break
+
         if len(result) == cfg.count:
             rng.shuffle(result)
             return result
-    raise Failure(f"{cfg.batches}회 검색 후 {len(result)}/{cfg.count}곡. 목록을 변경하지 않았습니다. "
-                  f"MAX_BATCHES 또는 연도 범위를 늘려 보세요. 제외 집계 {dict(rejected)}")
+
+    raise Failure(
+        f"{cfg.batches}회 검색 후 {len(result)}/{cfg.count}곡. 목록을 변경하지 않았습니다. "
+        f"MAX_BATCHES 또는 연도 범위를 늘려 보세요. 제외 집계 {dict(rejected)}"
+    )
 
 
 def read_items(sp, path):
@@ -389,16 +520,20 @@ def publish(sp, path, old_info, new_uris):
     if not old_info.get("snapshot_id") or latest.get("snapshot_id") != old_info["snapshot_id"] or (
             latest.get("description") or "") != previous:
         raise Failure("선곡 도중 목록이 수정됐습니다. 충돌을 피하기 위해 중단합니다.")
-    description = f"완전 랜덤 플레이리스트 · 최근 갱신 {now_kst():%Y-%m-%d} (KST) · {len(new_uris)}곡 · MusicBrainz 정식 발매 및 AI 태그 필터 적용"
+    description = (
+        f"완전 랜덤 플레이리스트 · 최근 갱신 {now_kst():%Y-%m-%d} (KST) · "
+        f"{len(new_uris)}곡 · MusicBrainz 우선 추첨 및 AI 태그 필터 적용"
+    )
     try:
         write_items(sp, path, new_uris)
+        time.sleep(1.5)
         if read_items(sp, path) != new_uris:
             raise Failure("교체 후 곡 목록 검증 실패")
         sp.api("PUT", path, body={"description": description})
+        time.sleep(1.5)
         if sp.api("GET", path).get("description") != description:
             raise Failure("설명 변경 검증 실패")
     except Failure as error:
-        # 여러 요청에 걸친 갱신은 원자적이지 않습니다. 외부 변경이 보이면 덮어쓰지 않습니다.
         try:
             current = read_items(sp, path)
             active_description = sp.api("GET", path).get("description") or ""
@@ -410,6 +545,7 @@ def publish(sp, path, old_info, new_uris):
                 write_items(sp, path, old)
             if active_description != previous:
                 sp.api("PUT", path, body={"description": previous})
+            time.sleep(1.5)
             if read_items(sp, path) != old or (sp.api("GET", path).get("description") or "") != previous:
                 raise Failure("복구 결과가 일치하지 않습니다.")
         except Failure as recovery:
