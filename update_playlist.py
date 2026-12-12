@@ -90,7 +90,7 @@ class Settings:
             raise Failure("SPOTIFY_PLAYLIST_ID는 링크 중 22자리 ID만 입력하세요.")
         count = number("TARGET_TRACK_COUNT", 30, 1, 10000)
         current = now_kst().year
-        first = number("YEAR_MIN", 1970, 1, current)
+        first = number("YEAR_MIN", 1920, 1, current)
         last = number("YEAR_MAX", current, first, current)
         dry = os.getenv("DRY_RUN", "true").strip().lower()
         if dry not in {"true", "false"}:
@@ -357,13 +357,17 @@ class MusicBrainz:
 def pick_mb_batch(mb, cfg, rng):
     """MusicBrainz에서 무작위 연도·국가 조건으로 녹음 후보 1배치 추첨."""
     year = rng.randint(cfg.year_min, cfg.year_max)
-    use_country = rng.random() < 0.80
-    if use_country:
-        country = rng.choice(COUNTRIES)
-        query = f"firstreleasedate:{year}* AND country:{country} AND status:official AND video:false AND isrc:[* TO *]"
+    if year < 1970:
+        use_country = False
+        query = f"firstreleasedate:{year}* AND status:official AND video:false AND isrc:[* TO *]"
     else:
-        month = rng.randint(1, 12)
-        query = f"firstreleasedate:{year}-{month:02d}* AND status:official AND video:false AND isrc:[* TO *]"
+        use_country = rng.random() < 0.80
+        if use_country:
+            country = rng.choice(COUNTRIES)
+            query = f"firstreleasedate:{year}* AND country:{country} AND status:official AND video:false AND isrc:[* TO *]"
+        else:
+            month = rng.randint(1, 12)
+            query = f"firstreleasedate:{year}-{month:02d}* AND status:official AND video:false AND isrc:[* TO *]"
 
     first = mb.search_recordings(query, limit=MB_PAGE, offset=0)
     count = first.get("count") or 0
