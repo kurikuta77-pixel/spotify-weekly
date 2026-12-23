@@ -2,7 +2,7 @@ name: Daily Spotify Playlist
 
 on:
   schedule:
-    - cron: '0 0 * * *'  # 매일 00:00 UTC (한국 시간 09:00)
+    - cron: '17 0 * * *'  # 매일 00:17 UTC (한국 시간 09:17 · UTC 자정 정각 글로벌 트래픽 혼잡 회피)
   workflow_dispatch:
     inputs:
       dry_run:

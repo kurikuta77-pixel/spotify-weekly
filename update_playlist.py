@@ -21,10 +21,11 @@ TOKEN_URL = "https://accounts.spotify.com/api/token"
 MB = "https://musicbrainz.org/ws/2"
 SPOTIFY_PAGE = 10
 MB_PAGE = 25
-MB_MAX_OFFSET = 5000
-MB_MIN_INTERVAL = 1.6
+MB_RESULT_LIMIT = 500
+MB_MAX_OFFSET = MB_RESULT_LIMIT - MB_PAGE  # MusicBrainz 검색 API 하드 제한: offset + limit <= 500
+MB_MIN_INTERVAL = 2.0
 RETRIES = 5
-TIMEOUT = (8, 30)
+TIMEOUT = (10, 30)
 
 # 대륙·언어권별 고른 분포를 위한 ISO 3166-1 alpha-2 국가 코드 + 전 세계(XW) / 유럽(XE)
 COUNTRIES = (
@@ -38,6 +39,18 @@ COUNTRIES = (
     "IL", "LB", "IR",
 )
 
+# MusicBrainz Solr 검색 서버(503) 과부하 시 폴백용 다국어 무작위 검색 문자군
+TOKENS = (
+    "abcdefghijklmnopqrstuvwxyz",
+    "0123456789",
+    "가나다라마바사아자차카타파하너우리사랑별꿈달빛바다여름겨울밤노래향기길눈비꽃",
+    "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん",
+    "春夏秋冬月日星空人山川風花雨夜夢心愛海光水天大音歌時小我你他她的在来去世界生中人生情恋家道",
+    "áàâãäåæçčďéèêëěíìîïłñńóòôöõøřšşúùûüýžğățőű",
+    "абвгдеёжзийклмнопрстуфхцчшщъыьэюяіїєґ",
+    "ابتثجحخدذرزسشصضطظعغفقكلمنهويأإةى",
+)
+
 UUID_RE = re.compile(r"[a-fA-F0-9-]{36}")
 ISRC_RE = re.compile(r"[A-Z]{2}[A-Z0-9]{3}[0-9]{7}")
 AI_TAG = re.compile(
@@ -49,6 +62,10 @@ AI_TAG = re.compile(
 
 class Failure(RuntimeError):
     """사용자에게 보여도 되는 오류. 인증 요청이나 응답 전체는 출력하지 않습니다."""
+
+
+class TransientMBFailure(Failure):
+    """MusicBrainz 일시 과부하(503 등) 또는 일시 네트워크 지연. 전체 실행을 중단하지 않고 배치 전환에 사용."""
 
 
 def now_kst():
@@ -118,34 +135,37 @@ def retry_delay(response, attempt):
             return max(1.0, parsedate_to_datetime(header).timestamp() - time.time())
         except (ValueError, TypeError, OverflowError):
             pass
-    return min(60, 2 ** (attempt + 1))
+    return min(45, 2 ** (attempt + 1))
 
 
-def request(session, method, url, *, before=None, **kwargs):
+def request(session, method, url, *, before=None, retries=RETRIES, **kwargs):
     """429/5xx는 명시적 거절이므로 재시도. 불확실한 쓰기 요청은 중복 실행하지 않음."""
-    service = "MusicBrainz" if url.startswith(MB) else "Spotify"
-    for attempt in range(RETRIES + 1):
+    is_mb = url.startswith(MB)
+    service = "MusicBrainz" if is_mb else "Spotify"
+    for attempt in range(retries + 1):
         if before:
             before()
         status = None
         try:
             response = session.request(method, url, timeout=TIMEOUT, allow_redirects=False, **kwargs)
         except requests.RequestException:
-            if method != "GET" or attempt == RETRIES:
-                raise Failure(f"{service} {method} 통신 실패. 네트워크와 처리 결과를 확인하세요.") from None
-            wait = min(60, 2 ** (attempt + 1))
+            if method != "GET" or attempt == retries:
+                err_cls = TransientMBFailure if (is_mb and method == "GET") else Failure
+                raise err_cls(f"{service} {method} 통신 실패. 네트워크와 처리 결과를 확인하세요.") from None
+            wait = min(45, 2 ** (attempt + 1))
         else:
             status = response.status_code
             if status != 429 and not (method == "GET" and status in (500, 502, 503, 504)):
                 return response
-            if attempt == RETRIES:
-                raise Failure(f"{service} HTTP {status}. 재시도 한도를 초과했습니다.")
+            if attempt == retries:
+                err_cls = TransientMBFailure if (is_mb and method == "GET") else Failure
+                raise err_cls(f"{service} HTTP {status}. 재시도 한도를 초과했습니다.")
             wait = retry_delay(response, attempt)
         if before:
             wait = max(MB_MIN_INTERVAL * (attempt + 1), wait)
-        if attempt >= 1 or service != "MusicBrainz":
+        if attempt >= 1 or not is_mb:
             code = f"HTTP {status}" if status else "통신"
-            print(f"{service} {code} 일시적 오류. {wait:.2f}초 뒤 재시도 {attempt+1}/{RETRIES}", flush=True)
+            print(f"{service} {code} 일시적 오류. {wait:.2f}초 뒤 재시도 {attempt+1}/{retries}", flush=True)
         time.sleep(wait)
     raise Failure("재시도 한도 초과")
 
@@ -416,17 +436,21 @@ class MusicBrainz:
                 time.sleep(remaining)
 
     def search_recordings(self, query, *, limit=MB_PAGE, offset=0):
+        # MusicBrainz 검색 서버 하드 한도(offset + limit <= 500) 보장
+        safe_limit = min(limit, MB_RESULT_LIMIT)
+        safe_offset = max(0, min(offset, MB_RESULT_LIMIT - safe_limit))
         r = request(
             self.session,
             "GET",
             MB + "/recording",
             before=self.throttle,
-            params={"query": query, "fmt": "json", "limit": limit, "offset": offset},
+            retries=3,
+            params={"query": query, "fmt": "json", "limit": safe_limit, "offset": safe_offset},
             headers={"User-Agent": self.agent, "Accept": "application/json"},
         )
         self.last_end = time.monotonic()
         if r.status_code == 400:
-            print(f"MusicBrainz 검색 HTTP 400 · query={query}", flush=True)
+            print(f"MusicBrainz 검색 HTTP 400 · query={query} · offset={safe_offset}", flush=True)
             return {"count": 0, "recordings": []}
         return json_object(r, "MusicBrainz 검색")
 
@@ -445,11 +469,48 @@ class MusicBrainz:
             return None
         return json_object(r, "MusicBrainz 상세")
 
+    @lru_cache(maxsize=4096)
+    def lookup_isrc(self, isrc):
+        """PostgreSQL 직접 인덱스 조회(/ws/2/isrc)로 정식 발매 및 AI 태그 없는 녹음 ID 집합 반환."""
+        r = request(
+            self.session,
+            "GET",
+            MB + "/isrc/" + isrc,
+            before=self.throttle,
+            params={"fmt": "json", "inc": "artist-credits releases tags"},
+            headers={"User-Agent": self.agent, "Accept": "application/json"},
+        )
+        self.last_end = time.monotonic()
+        if r.status_code in (400, 404):
+            return frozenset()
+        data = json_object(r, "MusicBrainz ISRC")
+        if normalize_isrc(data.get("isrc")) != isrc or has_ai_tag(data):
+            return frozenset()
+        eligible = set()
+        for rec in data.get("recordings") or []:
+            if not isinstance(rec, dict) or rec.get("video"):
+                continue
+            rid = rec.get("id", "")
+            if not UUID_RE.fullmatch(rid):
+                continue
+            if has_ai_tag(rec):
+                return frozenset()
+            if not rec.get("releases") or "tags" not in rec:
+                detail = self.lookup_recording(rid)
+                if not detail or detail.get("id") != rid:
+                    continue
+                if has_ai_tag(detail):
+                    return frozenset()
+                rec = detail
+            if has_official_release(rec):
+                eligible.add(rid)
+        return frozenset(eligible)
+
 
 def pick_mb_batch(mb, cfg, rng):
-    """MusicBrainz에서 무작위 연도·국가 조건으로 녹음 후보 1배치 추첨."""
+    """MusicBrainz에서 무작위 연도·국가 조건으로 녹음 후보 1배치 추첨 (offset + limit <= 500 준수)."""
     year = rng.randint(cfg.year_min, cfg.year_max)
-    if year >= 1970 and rng.random() < 0.50:
+    if year >= 1970 and rng.random() < 0.75:
         country = rng.choice(COUNTRIES)
         query = f"firstreleasedate:{year} AND country:{country} AND status:official"
     else:
@@ -463,7 +524,8 @@ def pick_mb_batch(mb, cfg, rng):
     if count <= MB_PAGE:
         recs = list(first.get("recordings") or [])
     else:
-        offset = rng.randint(0, min(count - MB_PAGE, MB_MAX_OFFSET))
+        max_offset = min(count - MB_PAGE, MB_MAX_OFFSET)
+        offset = rng.randint(0, max(0, max_offset))
         if offset == 0:
             recs = list(first.get("recordings") or [])
         else:
@@ -472,6 +534,63 @@ def pick_mb_batch(mb, cfg, rng):
 
     rng.shuffle(recs)
     return recs
+
+
+def pick_spotify_fallback_track(sp, mb, cfg, rng, seen, rejected):
+    """MusicBrainz Solr 검색 서버(503) 과부하 시 Spotify 다국어 무작위 검색 + MusicBrainz ISRC 직접 검증."""
+    token = rng.choice(rng.choice(TOKENS))
+    year = rng.randint(cfg.year_min, cfg.year_max)
+    query = f"{token} year:{year}"
+    first = sp.search(query, 0)
+    total = first.get("total")
+    if type(total) is not int or total <= 0:
+        rejected["Spotify 검색결과 없음"] += 1
+        return None
+    offset = rng.randint(0, max(0, min(total - SPOTIFY_PAGE, 990)))
+    tracks = list(first["items"]) if offset == 0 else list(sp.search(query, offset)["items"])
+    rng.shuffle(tracks)
+
+    isrc_checks = 0
+    for track in tracks:
+        valid = sp._valid_track(track, cfg)
+        if not valid:
+            continue
+        tid, aid = valid
+        artist = track["artists"][0]
+        base_keys = {("track", tid), ("artist", aid), ("artist-name", normalized(artist["name"]))}
+        linked = (track.get("linked_from") or {}).get("id")
+        if linked:
+            base_keys.add(("track", linked))
+        if seen & base_keys:
+            continue
+
+        code = normalize_isrc((track.get("external_ids") or {}).get("isrc"))
+        if not code:
+            detail = sp.api("GET", "/tracks/" + tid, missing=True) or {}
+            if too_low(detail.get("popularity"), cfg.popularity):
+                continue
+            code = normalize_isrc((detail.get("external_ids") or {}).get("isrc"))
+        if not code:
+            rejected["ISRC 없음"] += 1
+            continue
+        if ("isrc", code) in seen:
+            continue
+        if cfg.followers and too_low(sp.followers(aid), cfg.followers):
+            continue
+
+        if isrc_checks >= 4:
+            break
+        isrc_checks += 1
+        mbids = mb.lookup_isrc(code)
+        if not mbids:
+            rejected["발매 미확인 또는 AI 태그"] += 1
+            continue
+        all_keys = base_keys | {("isrc", code)} | {("mbid", rid) for rid in mbids}
+        if seen & all_keys:
+            continue
+        seen.update(all_keys)
+        return "spotify:track:" + tid
+    return None
 
 
 def track_keys(rid, track, isrc=""):
@@ -496,9 +615,36 @@ def track_keys(rid, track, isrc=""):
 def candidates(sp, mb, cfg, rng):
     result, seen = [], set()
     rejected = Counter()
+    mb_search_cooldown = 0
 
     for batch in range(1, cfg.batches + 1):
-        recs = pick_mb_batch(mb, cfg, rng)
+        # MusicBrainz Solr 검색이 연속 503 과부하 상태일 때는 일정 배치 동안 ISRC 직접 조회 폴백 사용
+        if mb_search_cooldown > 0:
+            mb_search_cooldown -= 1
+            try:
+                uri = pick_spotify_fallback_track(sp, mb, cfg, rng, seen, rejected)
+            except TransientMBFailure:
+                rejected["MB 서버 혼잡"] += 1
+                time.sleep(5.0)
+                continue
+            if uri:
+                result.append(uri)
+                print(f"검색 {batch}회 (ISRC 직접검증 폴백) · 선곡 {len(result)}/{cfg.count}곡", flush=True)
+                if len(result) == cfg.count:
+                    rng.shuffle(result)
+                    return result
+            elif batch % 5 == 0:
+                print(f"진행 중 · 배치 {batch}회 · 선곡 {len(result)}/{cfg.count}곡 · 제외 {dict(rejected)}", flush=True)
+            continue
+
+        try:
+            recs = pick_mb_batch(mb, cfg, rng)
+        except TransientMBFailure as err:
+            rejected["MB 검색 과부하"] += 1
+            mb_search_cooldown = 6
+            print(f"MusicBrainz 검색 과부하 감지({err}) · 다음 6배치 동안 ISRC 직접 검증 모드로 전환합니다.", flush=True)
+            continue
+
         if not recs:
             rejected["MB 결과 없음"] += 1
             if batch % 5 == 0:
@@ -557,7 +703,11 @@ def candidates(sp, mb, cfg, rng):
                 continue
 
             # Spotify 매칭에 성공한 최종 후보만 MusicBrainz 상세 조회로 Official·AI 태그 재확인
-            detail = mb.lookup_recording(rid)
+            try:
+                detail = mb.lookup_recording(rid)
+            except TransientMBFailure:
+                rejected["MB 상세 과부하"] += 1
+                break
             if not detail or has_ai_tag(detail) or not has_official_release(detail):
                 rejected["발매 미확인 또는 AI 태그"] += 1
                 continue
@@ -607,6 +757,14 @@ def write_items(sp, path, uris):
         sp.api("POST", path + "/items", body={"uris": uris[start:start + 100]})
 
 
+def _wait_until(predicate, delays=(1.5, 2.5, 4.0, 6.0)):
+    for delay in delays:
+        time.sleep(delay)
+        if predicate():
+            return True
+    return False
+
+
 def publish(sp, path, old_info, new_uris):
     if not new_uris or len(set(new_uris)) != len(new_uris):
         raise Failure("비어 있거나 중복된 선곡입니다. 기존 목록을 유지합니다.")
@@ -622,12 +780,10 @@ def publish(sp, path, old_info, new_uris):
     )
     try:
         write_items(sp, path, new_uris)
-        time.sleep(1.5)
-        if read_items(sp, path) != new_uris:
+        if not _wait_until(lambda: read_items(sp, path) == new_uris):
             raise Failure("교체 후 곡 목록 검증 실패")
         sp.api("PUT", path, body={"description": description})
-        time.sleep(1.5)
-        if sp.api("GET", path).get("description") != description:
+        if not _wait_until(lambda: sp.api("GET", path).get("description") == description):
             raise Failure("설명 변경 검증 실패")
     except Failure as error:
         try:

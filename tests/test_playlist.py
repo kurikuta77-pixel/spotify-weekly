@@ -1,4 +1,4 @@
-"""MusicBrainz 우선 추첨 + Spotify ISRC 1:1 매칭 방식 오프라인 테스트."""
+"""MusicBrainz 우선 추첨(500건 한도 준수) + 503 폴백 + Spotify ISRC 1:1 매칭 오프라인 테스트."""
 from __future__ import annotations
 
 import os
@@ -107,6 +107,27 @@ class PlaylistTests(unittest.TestCase):
         with self.assertRaises(app.Failure):
             app.MusicBrainz(MagicMock(), "잘못된에이전트")
 
+    def test_mb_offset_never_exceeds_500_result_ceiling(self):
+        """MusicBrainz count가 백만 건을 넘어도 offset + limit <= 500 한도를 절대 넘지 않아야 한다."""
+        seen_offsets = []
+
+        def fake_search(query, *, limit=app.MB_PAGE, offset=0):
+            seen_offsets.append((offset, limit))
+            return {
+                "count": 1_285_993,
+                "recordings": [{"id": MBID_1, "length": 180000, "isrcs": [ISRC]}],
+            }
+
+        mb = MagicMock()
+        mb.search_recordings.side_effect = fake_search
+        rng = random.Random(42)
+        for _ in range(50):
+            app.pick_mb_batch(mb, make_cfg(), rng)
+
+        self.assertTrue(len(seen_offsets) >= 50)
+        for offset, limit in seen_offsets:
+            self.assertLessEqual(offset + limit, app.MB_RESULT_LIMIT)
+
     def test_find_by_isrc_requires_exact_match(self):
         env = {
             "SPOTIFY_CLIENT_ID": "cid",
@@ -155,6 +176,29 @@ class PlaylistTests(unittest.TestCase):
 
         selected = app.candidates(sp, mb, make_cfg(count=1), random.Random(0))
         self.assertEqual(selected, ["spotify:track:trk_ok"])
+
+    @patch("update_playlist.time.sleep", return_value=None)
+    def test_candidates_falls_back_to_isrc_lookup_on_mb_search_503(self, _sleep):
+        """MusicBrainz Solr 검색이 503 과부하일 때 중단하지 않고 Spotify 추첨 + MB ISRC 검증으로 폴백해야 한다."""
+        mb = MagicMock()
+        mb.search_recordings.side_effect = app.TransientMBFailure("MusicBrainz HTTP 503. 재시도 한도를 초과했습니다.")
+        mb.lookup_isrc.return_value = frozenset({MBID_1})
+
+        env = {
+            "SPOTIFY_CLIENT_ID": "cid",
+            "SPOTIFY_CLIENT_SECRET": "sec",
+            "SPOTIFY_REFRESH_TOKEN": "ref",
+        }
+        with patch.dict(os.environ, env, clear=True):
+            sp = app.Spotify(MagicMock())
+        sp.search = MagicMock(return_value={
+            "total": 1,
+            "items": [make_track("trk_fb", "art_fb", "Fallback Singer", ISRC)],
+        })
+
+        selected = app.candidates(sp, mb, make_cfg(count=1, batches=4), random.Random(0))
+        self.assertEqual(selected, ["spotify:track:trk_fb"])
+        mb.lookup_isrc.assert_called_once_with(ISRC)
 
     def test_candidates_blocks_duplicate_artist(self):
         mb = MagicMock()
@@ -233,15 +277,20 @@ class PlaylistTests(unittest.TestCase):
         self.assertEqual(seen_queries, [f"isrc:{ISRC}"])
 
     @patch("update_playlist.time.sleep", return_value=None)
-    def test_publish_and_snapshot_conflict(self, _sleep):
+    def test_publish_and_snapshot_conflict_and_eventual_consistency(self, _sleep):
         state = {
             "uris": ["spotify:track:old1"],
             "description": "old desc",
             "snapshot_id": "snap1",
+            "desc_reads_after_put": 0,
         }
 
         def fake_api(method, path, *, params=None, body=None, missing=False):
             if method == "GET" and path == f"/playlists/{PLAYLIST_ID}":
+                if state["desc_reads_after_put"] == 1:
+                    # 첫 GET에서는 캐시 지연으로 이전 설명 반환 시뮬레이션
+                    state["desc_reads_after_put"] += 1
+                    return {"snapshot_id": state["snapshot_id"], "description": "old desc"}
                 return {"snapshot_id": state["snapshot_id"], "description": state["description"]}
             if method == "GET" and path == f"/playlists/{PLAYLIST_ID}/items":
                 return {
@@ -253,6 +302,7 @@ class PlaylistTests(unittest.TestCase):
                 return {}
             if method == "PUT" and path == f"/playlists/{PLAYLIST_ID}":
                 state["description"] = body["description"]
+                state["desc_reads_after_put"] = 1
                 return {}
             raise AssertionError(f"Unexpected api call: {method} {path}")
 
@@ -269,7 +319,7 @@ class PlaylistTests(unittest.TestCase):
             )
         self.assertEqual(state["uris"], ["spotify:track:old1"])
 
-        # 정상 교체
+        # 설명 캐시가 1회 지연되더라도 재확인 폴링으로 정상 완료
         app.publish(
             sp,
             f"/playlists/{PLAYLIST_ID}",
