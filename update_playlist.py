@@ -1,4 +1,4 @@
-"""MusicBrainz에서 무작위로 추첨하고 Spotify에서 일치하는 곡을 찾아 매일 재생목록을 교체합니다."""
+"""MusicBrainz에서 100% 무작위로 추첨하고 Spotify에서 정확 일치 곡만 찾아 매일 재생목록을 교체합니다."""
 from __future__ import annotations
 
 import os
@@ -24,6 +24,8 @@ MB_PAGE = 25
 MB_RESULT_LIMIT = 500
 MB_MAX_OFFSET = MB_RESULT_LIMIT - MB_PAGE  # MusicBrainz 검색 API 하드 제한: offset + limit <= 500
 MB_MIN_INTERVAL = 2.0
+MB_OVERLOAD_WAITS = (25, 45, 75, 110)  # MusicBrainz 503 시 Spotify로 우회하지 않고 단계적 쿨다운 대기
+MAX_RUNTIME_SEC = 150 * 60  # 워크플로 timeout(180분) 이전에 안전 종료
 RETRIES = 5
 TIMEOUT = (10, 30)
 
@@ -39,17 +41,8 @@ COUNTRIES = (
     "IL", "LB", "IR",
 )
 
-# MusicBrainz Solr 검색 서버(503) 과부하 시 폴백용 다국어 무작위 검색 문자군
-TOKENS = (
-    "abcdefghijklmnopqrstuvwxyz",
-    "0123456789",
-    "가나다라마바사아자차카타파하너우리사랑별꿈달빛바다여름겨울밤노래향기길눈비꽃",
-    "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん",
-    "春夏秋冬月日星空人山川風花雨夜夢心愛海光水天大音歌時小我你他她的在来去世界生中人生情恋家道",
-    "áàâãäåæçčďéèêëěíìîïłñńóòôöõøřšşúùûüýžğățőű",
-    "абвгдеёжзийклмнопрстуфхцчшщъыьэюяіїєґ",
-    "ابتثجحخدذرزسشصضطظعغفقكلمنهويأإةى",
-)
+# 취향 편향 원천 차단: Spotify는 곡을 고르는 데 절대 쓰지 않고, MusicBrainz에서 뽑힌 1곡 조회만 허용
+ALLOWED_SPOTIFY_QUERY = re.compile(r'^(?:isrc:[A-Z0-9]{12}|track:"[^"]+" artist:"[^"]+")$')
 
 UUID_RE = re.compile(r"[a-fA-F0-9-]{36}")
 ISRC_RE = re.compile(r"[A-Z]{2}[A-Z0-9]{3}[0-9]{7}")
@@ -65,7 +58,7 @@ class Failure(RuntimeError):
 
 
 class TransientMBFailure(Failure):
-    """MusicBrainz 일시 과부하(503 등) 또는 일시 네트워크 지연. 전체 실행을 중단하지 않고 배치 전환에 사용."""
+    """MusicBrainz 일시 과부하(503 등) 또는 일시 통신 지연. 쿨다운 후 MusicBrainz 재시도에 사용."""
 
 
 def now_kst():
@@ -323,11 +316,14 @@ class Spotify:
         return json_object(r, "Spotify " + method + " " + path.split("/")[1])
 
     def search(self, query, offset=0):
+        if offset != 0 or not ALLOWED_SPOTIFY_QUERY.fullmatch(query):
+            # 취향 편향 원천 차단: MusicBrainz에서 선곡된 곡의 ISRC 또는 정확 곡명·아티스트 조회만 허용
+            raise Failure("허용되지 않은 Spotify 검색입니다. Spotify는 선곡에 사용하지 않습니다.")
         data = self.api("GET", "/search", params={
             "q": query,
             "type": "track",
             "limit": SPOTIFY_PAGE,
-            "offset": offset,
+            "offset": 0,
         }).get("tracks")
         if not isinstance(data, dict) or not isinstance(data.get("items"), list):
             raise Failure("Spotify 검색 응답에 tracks.items가 없습니다.")
@@ -444,7 +440,7 @@ class MusicBrainz:
             "GET",
             MB + "/recording",
             before=self.throttle,
-            retries=3,
+            retries=RETRIES,
             params={"query": query, "fmt": "json", "limit": safe_limit, "offset": safe_offset},
             headers={"User-Agent": self.agent, "Accept": "application/json"},
         )
@@ -461,6 +457,7 @@ class MusicBrainz:
             "GET",
             MB + "/recording/" + rid,
             before=self.throttle,
+            retries=RETRIES,
             params={"fmt": "json", "inc": "isrcs artist-credits releases tags"},
             headers={"User-Agent": self.agent, "Accept": "application/json"},
         )
@@ -469,55 +466,34 @@ class MusicBrainz:
             return None
         return json_object(r, "MusicBrainz 상세")
 
-    @lru_cache(maxsize=4096)
-    def lookup_isrc(self, isrc):
-        """PostgreSQL 직접 인덱스 조회(/ws/2/isrc)로 정식 발매 및 AI 태그 없는 녹음 ID 집합 반환."""
-        r = request(
-            self.session,
-            "GET",
-            MB + "/isrc/" + isrc,
-            before=self.throttle,
-            params={"fmt": "json", "inc": "artist-credits releases tags"},
-            headers={"User-Agent": self.agent, "Accept": "application/json"},
-        )
-        self.last_end = time.monotonic()
-        if r.status_code in (400, 404):
-            return frozenset()
-        data = json_object(r, "MusicBrainz ISRC")
-        if normalize_isrc(data.get("isrc")) != isrc or has_ai_tag(data):
-            return frozenset()
-        eligible = set()
-        for rec in data.get("recordings") or []:
-            if not isinstance(rec, dict) or rec.get("video"):
-                continue
-            rid = rec.get("id", "")
-            if not UUID_RE.fullmatch(rid):
-                continue
-            if has_ai_tag(rec):
-                return frozenset()
-            if not rec.get("releases") or "tags" not in rec:
-                detail = self.lookup_recording(rid)
-                if not detail or detail.get("id") != rid:
-                    continue
-                if has_ai_tag(detail):
-                    return frozenset()
-                rec = detail
-            if has_official_release(rec):
-                eligible.add(rid)
-        return frozenset(eligible)
-
 
 def pick_mb_batch(mb, cfg, rng):
-    """MusicBrainz에서 무작위 연도·국가 조건으로 녹음 후보 1배치 추첨 (offset + limit <= 500 준수)."""
+    """MusicBrainz에서 무작위 연도·국가·재생시간 버킷(qdur)으로 녹음 후보 1배치 추첨.
+
+    - MusicBrainz 하드 제한(offset + limit <= 500)을 준수하면서도 인기곡 상위 500건 편중을 막기 위해
+      곡 길이(qdur, 2초 단위)로 모수를 수백 건 규모로 세분화하여 비주류·무명곡까지 균등하게 도달합니다.
+    """
     year = rng.randint(cfg.year_min, cfg.year_max)
-    if year >= 1970 and rng.random() < 0.75:
+    q_min = max(25, (cfg.duration + 1999) // 2000)
+    q_max = max(q_min + 10, 210)  # 최대 약 7분(420초) 구간
+    q = rng.randint(q_min, q_max)
+
+    use_country = year >= 1970 and rng.random() < 0.75
+    if use_country:
         country = rng.choice(COUNTRIES)
-        query = f"firstreleasedate:{year} AND country:{country} AND status:official"
+        query = f"firstreleasedate:{year} AND country:{country} AND qdur:[{q} TO {q + 4}] AND status:official"
     else:
-        query = f"firstreleasedate:{year} AND status:official"
+        query = f"firstreleasedate:{year} AND qdur:{q} AND status:official"
 
     first = mb.search_recordings(query, limit=MB_PAGE, offset=0)
     count = first.get("count") or 0
+
+    # 소규모 국가·오래된 연도의 좁은 qdur 구간이 비어 있으면 같은 국가/연도 전체로 MusicBrainz 내부에서만 완화
+    if count <= 0 and use_country:
+        query = f"firstreleasedate:{year} AND country:{country} AND status:official"
+        first = mb.search_recordings(query, limit=MB_PAGE, offset=0)
+        count = first.get("count") or 0
+
     if count <= 0:
         return []
 
@@ -534,63 +510,6 @@ def pick_mb_batch(mb, cfg, rng):
 
     rng.shuffle(recs)
     return recs
-
-
-def pick_spotify_fallback_track(sp, mb, cfg, rng, seen, rejected):
-    """MusicBrainz Solr 검색 서버(503) 과부하 시 Spotify 다국어 무작위 검색 + MusicBrainz ISRC 직접 검증."""
-    token = rng.choice(rng.choice(TOKENS))
-    year = rng.randint(cfg.year_min, cfg.year_max)
-    query = f"{token} year:{year}"
-    first = sp.search(query, 0)
-    total = first.get("total")
-    if type(total) is not int or total <= 0:
-        rejected["Spotify 검색결과 없음"] += 1
-        return None
-    offset = rng.randint(0, max(0, min(total - SPOTIFY_PAGE, 990)))
-    tracks = list(first["items"]) if offset == 0 else list(sp.search(query, offset)["items"])
-    rng.shuffle(tracks)
-
-    isrc_checks = 0
-    for track in tracks:
-        valid = sp._valid_track(track, cfg)
-        if not valid:
-            continue
-        tid, aid = valid
-        artist = track["artists"][0]
-        base_keys = {("track", tid), ("artist", aid), ("artist-name", normalized(artist["name"]))}
-        linked = (track.get("linked_from") or {}).get("id")
-        if linked:
-            base_keys.add(("track", linked))
-        if seen & base_keys:
-            continue
-
-        code = normalize_isrc((track.get("external_ids") or {}).get("isrc"))
-        if not code:
-            detail = sp.api("GET", "/tracks/" + tid, missing=True) or {}
-            if too_low(detail.get("popularity"), cfg.popularity):
-                continue
-            code = normalize_isrc((detail.get("external_ids") or {}).get("isrc"))
-        if not code:
-            rejected["ISRC 없음"] += 1
-            continue
-        if ("isrc", code) in seen:
-            continue
-        if cfg.followers and too_low(sp.followers(aid), cfg.followers):
-            continue
-
-        if isrc_checks >= 4:
-            break
-        isrc_checks += 1
-        mbids = mb.lookup_isrc(code)
-        if not mbids:
-            rejected["발매 미확인 또는 AI 태그"] += 1
-            continue
-        all_keys = base_keys | {("isrc", code)} | {("mbid", rid) for rid in mbids}
-        if seen & all_keys:
-            continue
-        seen.update(all_keys)
-        return "spotify:track:" + tid
-    return None
 
 
 def track_keys(rid, track, isrc=""):
@@ -613,37 +532,36 @@ def track_keys(rid, track, isrc=""):
 
 
 def candidates(sp, mb, cfg, rng):
+    """100% MusicBrainz 추첨으로만 후보를 수집합니다. 503 과부하 시에도 Spotify 검색으로 우회하지 않습니다."""
     result, seen = [], set()
     rejected = Counter()
-    mb_search_cooldown = 0
+    deadline = time.monotonic() + MAX_RUNTIME_SEC
+    overload_streak = 0
+    batch = 0
 
-    for batch in range(1, cfg.batches + 1):
-        # MusicBrainz Solr 검색이 연속 503 과부하 상태일 때는 일정 배치 동안 ISRC 직접 조회 폴백 사용
-        if mb_search_cooldown > 0:
-            mb_search_cooldown -= 1
-            try:
-                uri = pick_spotify_fallback_track(sp, mb, cfg, rng, seen, rejected)
-            except TransientMBFailure:
-                rejected["MB 서버 혼잡"] += 1
-                time.sleep(5.0)
-                continue
-            if uri:
-                result.append(uri)
-                print(f"검색 {batch}회 (ISRC 직접검증 폴백) · 선곡 {len(result)}/{cfg.count}곡", flush=True)
-                if len(result) == cfg.count:
-                    rng.shuffle(result)
-                    return result
-            elif batch % 5 == 0:
-                print(f"진행 중 · 배치 {batch}회 · 선곡 {len(result)}/{cfg.count}곡 · 제외 {dict(rejected)}", flush=True)
-            continue
+    while batch < cfg.batches:
+        if time.monotonic() >= deadline:
+            raise Failure(
+                f"실행 시간 상한({MAX_RUNTIME_SEC // 60}분) 도달 · {len(result)}/{cfg.count}곡. "
+                f"기존 목록을 유지합니다. 제외 집계 {dict(rejected)}"
+            )
 
         try:
             recs = pick_mb_batch(mb, cfg, rng)
-        except TransientMBFailure as err:
-            rejected["MB 검색 과부하"] += 1
-            mb_search_cooldown = 6
-            print(f"MusicBrainz 검색 과부하 감지({err}) · 다음 6배치 동안 ISRC 직접 검증 모드로 전환합니다.", flush=True)
+        except TransientMBFailure:
+            wait_sec = MB_OVERLOAD_WAITS[min(overload_streak, len(MB_OVERLOAD_WAITS) - 1)]
+            overload_streak += 1
+            rejected["MB 일시 과부하(대기)"] += 1
+            print(
+                f"MusicBrainz 검색 일시 과부하 · {wait_sec}초 대기 후 재시도 "
+                f"(현재 선곡 {len(result)}/{cfg.count}곡)",
+                flush=True,
+            )
+            time.sleep(wait_sec)
             continue
+
+        overload_streak = 0
+        batch += 1
 
         if not recs:
             rejected["MB 결과 없음"] += 1
@@ -706,7 +624,11 @@ def candidates(sp, mb, cfg, rng):
             try:
                 detail = mb.lookup_recording(rid)
             except TransientMBFailure:
-                rejected["MB 상세 과부하"] += 1
+                wait_sec = MB_OVERLOAD_WAITS[min(overload_streak, len(MB_OVERLOAD_WAITS) - 1)]
+                overload_streak += 1
+                rejected["MB 상세 과부하(대기)"] += 1
+                print(f"MusicBrainz 상세 일시 과부하 · {wait_sec}초 대기", flush=True)
+                time.sleep(wait_sec)
                 break
             if not detail or has_ai_tag(detail) or not has_official_release(detail):
                 rejected["발매 미확인 또는 AI 태그"] += 1
@@ -776,7 +698,7 @@ def publish(sp, path, old_info, new_uris):
         raise Failure("선곡 도중 목록이 수정됐습니다. 충돌을 피하기 위해 중단합니다.")
     description = (
         f"완전 랜덤 플레이리스트 · 최근 갱신 {now_kst():%Y-%m-%d} (KST) · "
-        f"{len(new_uris)}곡 · MusicBrainz 우선 추첨 및 AI 태그 필터 적용"
+        f"{len(new_uris)}곡 · MusicBrainz 100% 추첨 및 AI 태그 필터 적용"
     )
     try:
         write_items(sp, path, new_uris)

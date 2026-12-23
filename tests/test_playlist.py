@@ -1,4 +1,4 @@
-"""MusicBrainz 우선 추첨(500건 한도 준수) + 503 폴백 + Spotify ISRC 1:1 매칭 오프라인 테스트."""
+"""순수 MusicBrainz 100% 추첨(500건 한도 준수·qdur 세분화·503 대기 재시도) 및 Spotify 자유 검색 차단 테스트."""
 from __future__ import annotations
 
 import os
@@ -86,6 +86,33 @@ class PlaylistTests(unittest.TestCase):
             with self.assertRaises(app.Failure):
                 app.Settings.load()
 
+    def test_spotify_search_blocks_discovery_queries_to_prevent_taste_bias(self):
+        """취향 편향 방지: Spotify.search는 정확 일치(isrc 또는 track+artist, offset=0) 외 모든 자유 검색을 차단해야 한다."""
+        env = {
+            "SPOTIFY_CLIENT_ID": "cid",
+            "SPOTIFY_CLIENT_SECRET": "sec",
+            "SPOTIFY_REFRESH_TOKEN": "ref",
+        }
+        with patch.dict(os.environ, env, clear=True):
+            sp = app.Spotify(MagicMock())
+        sp.api = MagicMock(return_value={"tracks": {"items": []}})
+
+        # 자유 검색 및 offset > 0은 모두 차단
+        for bad_query, bad_offset in [
+            ("a year:2020", 0),
+            ("사랑 year:2023", 0),
+            ("year:2010", 0),
+            (f"isrc:{ISRC}", 10),
+        ]:
+            with self.assertRaises(app.Failure):
+                sp.search(bad_query, bad_offset)
+        sp.api.assert_not_called()
+
+        # 정확 일치 조회만 허용
+        sp.search(f"isrc:{ISRC}", 0)
+        sp.search('track:"Hello" artist:"World"', 0)
+        self.assertEqual(sp.api.call_count, 2)
+
     def test_isrc_normalization_and_extraction(self):
         self.assertEqual(app.normalize_isrc("us-abc-22-00001"), ISRC)
         self.assertEqual(app.normalize_isrc("not-an-isrc"), "")
@@ -107,12 +134,12 @@ class PlaylistTests(unittest.TestCase):
         with self.assertRaises(app.Failure):
             app.MusicBrainz(MagicMock(), "잘못된에이전트")
 
-    def test_mb_offset_never_exceeds_500_result_ceiling(self):
-        """MusicBrainz count가 백만 건을 넘어도 offset + limit <= 500 한도를 절대 넘지 않아야 한다."""
-        seen_offsets = []
+    def test_mb_offset_never_exceeds_500_and_uses_qdur_slicing(self):
+        """MusicBrainz count가 백만 건을 넘어도 offset + limit <= 500 한도를 지키고 qdur 세분화를 사용해야 한다."""
+        seen_calls = []
 
         def fake_search(query, *, limit=app.MB_PAGE, offset=0):
-            seen_offsets.append((offset, limit))
+            seen_calls.append((query, offset, limit))
             return {
                 "count": 1_285_993,
                 "recordings": [{"id": MBID_1, "length": 180000, "isrcs": [ISRC]}],
@@ -124,8 +151,9 @@ class PlaylistTests(unittest.TestCase):
         for _ in range(50):
             app.pick_mb_batch(mb, make_cfg(), rng)
 
-        self.assertTrue(len(seen_offsets) >= 50)
-        for offset, limit in seen_offsets:
+        self.assertTrue(len(seen_calls) >= 50)
+        self.assertTrue(any("qdur:" in q for q, _, _ in seen_calls))
+        for _, offset, limit in seen_calls:
             self.assertLessEqual(offset + limit, app.MB_RESULT_LIMIT)
 
     def test_find_by_isrc_requires_exact_match(self):
@@ -178,27 +206,32 @@ class PlaylistTests(unittest.TestCase):
         self.assertEqual(selected, ["spotify:track:trk_ok"])
 
     @patch("update_playlist.time.sleep", return_value=None)
-    def test_candidates_falls_back_to_isrc_lookup_on_mb_search_503(self, _sleep):
-        """MusicBrainz Solr 검색이 503 과부하일 때 중단하지 않고 Spotify 추첨 + MB ISRC 검증으로 폴백해야 한다."""
+    def test_candidates_waits_and_retries_mb_on_503_without_spotify_discovery(self, mock_sleep):
+        """MusicBrainz 503 과부하 시 Spotify 검색으로 우회하지 않고 대기 후 MusicBrainz에 재시도해야 한다."""
+        calls = {"mb": 0}
+
+        def flaky_search(query, *, limit=app.MB_PAGE, offset=0):
+            calls["mb"] += 1
+            if calls["mb"] <= 2:
+                raise app.TransientMBFailure("MusicBrainz HTTP 503. 재시도 한도를 초과했습니다.")
+            return {
+                "count": 1,
+                "recordings": [{"id": MBID_1, "length": 180000, "isrcs": [ISRC]}],
+            }
+
         mb = MagicMock()
-        mb.search_recordings.side_effect = app.TransientMBFailure("MusicBrainz HTTP 503. 재시도 한도를 초과했습니다.")
-        mb.lookup_isrc.return_value = frozenset({MBID_1})
+        mb.search_recordings.side_effect = flaky_search
+        mb.lookup_recording.return_value = {"id": MBID_1, "releases": [{"status": "Official"}], "tags": []}
 
-        env = {
-            "SPOTIFY_CLIENT_ID": "cid",
-            "SPOTIFY_CLIENT_SECRET": "sec",
-            "SPOTIFY_REFRESH_TOKEN": "ref",
-        }
-        with patch.dict(os.environ, env, clear=True):
-            sp = app.Spotify(MagicMock())
-        sp.search = MagicMock(return_value={
-            "total": 1,
-            "items": [make_track("trk_fb", "art_fb", "Fallback Singer", ISRC)],
-        })
+        sp = MagicMock()
+        sp.find_by_isrc.return_value = make_track("trk_mb_only", "art_1", "Pure MB Artist", ISRC)
 
-        selected = app.candidates(sp, mb, make_cfg(count=1, batches=4), random.Random(0))
-        self.assertEqual(selected, ["spotify:track:trk_fb"])
-        mb.lookup_isrc.assert_called_once_with(ISRC)
+        selected = app.candidates(sp, mb, make_cfg(count=1, batches=1), random.Random(0))
+        self.assertEqual(selected, ["spotify:track:trk_mb_only"])
+        # 2번의 503 쿨다운이 batch 1회를 소모하지 않고 MusicBrainz 재시도로 성공해야 함
+        self.assertEqual(calls["mb"], 3)
+        self.assertEqual(mock_sleep.call_count, 2)
+        sp.search.assert_not_called()
 
     def test_candidates_blocks_duplicate_artist(self):
         mb = MagicMock()
@@ -288,7 +321,6 @@ class PlaylistTests(unittest.TestCase):
         def fake_api(method, path, *, params=None, body=None, missing=False):
             if method == "GET" and path == f"/playlists/{PLAYLIST_ID}":
                 if state["desc_reads_after_put"] == 1:
-                    # 첫 GET에서는 캐시 지연으로 이전 설명 반환 시뮬레이션
                     state["desc_reads_after_put"] += 1
                     return {"snapshot_id": state["snapshot_id"], "description": "old desc"}
                 return {"snapshot_id": state["snapshot_id"], "description": state["description"]}
@@ -309,7 +341,6 @@ class PlaylistTests(unittest.TestCase):
         sp = MagicMock()
         sp.api.side_effect = fake_api
 
-        # 스냅샷 충돌 시 중단
         with self.assertRaises(app.Failure):
             app.publish(
                 sp,
@@ -319,7 +350,6 @@ class PlaylistTests(unittest.TestCase):
             )
         self.assertEqual(state["uris"], ["spotify:track:old1"])
 
-        # 설명 캐시가 1회 지연되더라도 재확인 폴링으로 정상 완료
         app.publish(
             sp,
             f"/playlists/{PLAYLIST_ID}",
@@ -327,7 +357,7 @@ class PlaylistTests(unittest.TestCase):
             ["spotify:track:new1"],
         )
         self.assertEqual(state["uris"], ["spotify:track:new1"])
-        self.assertIn("MusicBrainz 우선 추첨", state["description"])
+        self.assertIn("MusicBrainz 100% 추첨", state["description"])
 
 
 if __name__ == "__main__":
