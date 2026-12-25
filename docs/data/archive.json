@@ -1,5 +1,592 @@
 {
   "version": 2,
-  "updated_at_kst": "",
-  "days": []
+  "updated_at_kst": "2026-12-25T18:43:06+09:00",
+  "days": [
+    {
+      "date": "2026-12-25",
+      "updated_at_kst": "2026-12-25T18:43:06+09:00",
+      "source": "MusicBrainz 100% Random Draw",
+      "count": 30,
+      "tracks": [
+        {
+          "id": "7v93MJkHioTb9VtSsHhN7t",
+          "uri": "spotify:track:7v93MJkHioTb9VtSsHhN7t",
+          "url": "https://open.spotify.com/track/7v93MJkHioTb9VtSsHhN7t",
+          "name": "The Dawn of Chaos",
+          "artists": [
+            "Brewhemoth"
+          ],
+          "album": "Brewhemoth",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02f971eeb50a556860dc8ac91d",
+          "year": 2008,
+          "release_date": "2008-01-01",
+          "country": "US",
+          "isrc": "USCGH0963193",
+          "mbid": "",
+          "duration_ms": 334786,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "5NIiVkLFYEzFFigN4SlO5R",
+          "uri": "spotify:track:5NIiVkLFYEzFFigN4SlO5R",
+          "url": "https://open.spotify.com/track/5NIiVkLFYEzFFigN4SlO5R",
+          "name": "Don't Come Down - Single Version",
+          "artists": [
+            "The Jesus and Mary Chain"
+          ],
+          "album": "The Power of Negative Thinking: B-Sides and Rarities",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02b56fc0d283a4d4c09b86e8f7",
+          "year": 2008,
+          "release_date": "2008-09-30",
+          "country": "GB",
+          "isrc": "GBAHT0700573",
+          "mbid": "",
+          "duration_ms": 161213,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "5VEEcvzcatF9kaERAZ6IF5",
+          "uri": "spotify:track:5VEEcvzcatF9kaERAZ6IF5",
+          "url": "https://open.spotify.com/track/5VEEcvzcatF9kaERAZ6IF5",
+          "name": "You Can Fly! You Can Fly! You Can Fly! - Original",
+          "artists": [
+            "The Cast of Peter Pan"
+          ],
+          "album": "The Disney Collection Vol. 2",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02ac77f90e3969abd7a00dd11a",
+          "year": 2020,
+          "release_date": "2020-10-02",
+          "country": "GB",
+          "isrc": "GBACC2046309",
+          "mbid": "",
+          "duration_ms": 246426,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "5oanr6mWhSj9mMbTb1kd2X",
+          "uri": "spotify:track:5oanr6mWhSj9mMbTb1kd2X",
+          "url": "https://open.spotify.com/track/5oanr6mWhSj9mMbTb1kd2X",
+          "name": "アイ・ワナ・ビー・ラブド・バイ・ユー - Live",
+          "artists": [
+            "Mako Ishino"
+          ],
+          "album": "MAKOライブ I [+9]",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02f3d9ed97f74f252eace81475",
+          "year": 2018,
+          "release_date": "2018-07-11",
+          "country": "JP",
+          "isrc": "JPVI07900410",
+          "mbid": "",
+          "duration_ms": 70200,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "1egunrk84JRBJOjWwty2nM",
+          "uri": "spotify:track:1egunrk84JRBJOjWwty2nM",
+          "url": "https://open.spotify.com/track/1egunrk84JRBJOjWwty2nM",
+          "name": "Creepin' - Remastered",
+          "artists": [
+            "Grand Funk Railroad"
+          ],
+          "album": "30 Years Of Funk: 1969-1999 The Anthology",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02c99253f179319936c4109ae9",
+          "year": 1999,
+          "release_date": "1999-01-01",
+          "country": "US",
+          "isrc": "USCA29900302",
+          "mbid": "",
+          "duration_ms": 422626,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "5KJTwrPeAsAbRYvAbQsupm",
+          "uri": "spotify:track:5KJTwrPeAsAbRYvAbQsupm",
+          "url": "https://open.spotify.com/track/5KJTwrPeAsAbRYvAbQsupm",
+          "name": "Bad News",
+          "artists": [
+            "Emmylou Harris"
+          ],
+          "album": "The 80's Studio Album Collection",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0289aa5224c56f0446b5d86950",
+          "year": 2014,
+          "release_date": "2014-11-04",
+          "country": "US",
+          "isrc": "USWB11100856",
+          "mbid": "",
+          "duration_ms": 106200,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "1A0jGFL2GVyySGmllqcD9F",
+          "uri": "spotify:track:1A0jGFL2GVyySGmllqcD9F",
+          "url": "https://open.spotify.com/track/1A0jGFL2GVyySGmllqcD9F",
+          "name": "Mitternacht-Blues",
+          "artists": [
+            "Karat"
+          ],
+          "album": "Karat - Die große Jubiläums-Edition",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0230d72ad33d5bcc7d02ee2055",
+          "year": 2001,
+          "release_date": "2001-10-01",
+          "country": "DE",
+          "isrc": "DEC739400793",
+          "mbid": "",
+          "duration_ms": 363400,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "7rmvu0VVDggpKlhQz9QVy6",
+          "uri": "spotify:track:7rmvu0VVDggpKlhQz9QVy6",
+          "url": "https://open.spotify.com/track/7rmvu0VVDggpKlhQz9QVy6",
+          "name": "Ballistic Endorphine",
+          "artists": [
+            "Vectrolab"
+          ],
+          "album": "The Clubber's Guide to Goa Trance",
+          "cover": "https://i.scdn.co/image/ab67616d00001e025e61a532de6c4aed02515475",
+          "year": 2003,
+          "release_date": "2003-01-01",
+          "country": "US",
+          "isrc": "US4N80621044",
+          "mbid": "",
+          "duration_ms": 349228,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "4hJd0vxEAGpupCPMEhk7cl",
+          "uri": "spotify:track:4hJd0vxEAGpupCPMEhk7cl",
+          "url": "https://open.spotify.com/track/4hJd0vxEAGpupCPMEhk7cl",
+          "name": "Watch Your Back",
+          "artists": [
+            "Hkb Finn"
+          ],
+          "album": "Light In The Shade Of Darkness",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0278a005d18768e5f2231b8309",
+          "year": 2008,
+          "release_date": "2008-02-11",
+          "country": "GB",
+          "isrc": "GBLXK0800013",
+          "mbid": "",
+          "duration_ms": 400933,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "3YpUZfCKQfd67VTs7eeHHS",
+          "uri": "spotify:track:3YpUZfCKQfd67VTs7eeHHS",
+          "url": "https://open.spotify.com/track/3YpUZfCKQfd67VTs7eeHHS",
+          "name": "En las Cúpulas",
+          "artists": [
+            "Almendra"
+          ],
+          "album": "Almendra",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02d12accf8f6dd1c444cf35ffe",
+          "year": 1970,
+          "release_date": "1970-09-01",
+          "country": "AR",
+          "isrc": "ARF037000003",
+          "mbid": "",
+          "duration_ms": 280306,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "03aTA6nl1gK4fqlWcXkx2K",
+          "uri": "spotify:track:03aTA6nl1gK4fqlWcXkx2K",
+          "url": "https://open.spotify.com/track/03aTA6nl1gK4fqlWcXkx2K",
+          "name": "Hunde sind Familie",
+          "artists": [
+            "Geier Sturzflug"
+          ],
+          "album": "Comeback (Die letzte Runde)",
+          "cover": "https://i.scdn.co/image/ab67616d00001e021d4a4ab25c75626807c83b8e",
+          "year": 2026,
+          "release_date": "2026-06-26",
+          "country": "DE",
+          "isrc": "DE1RX2600052",
+          "mbid": "",
+          "duration_ms": 141818,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "3xiU0ZehMJ8hnhsxiP68U6",
+          "uri": "spotify:track:3xiU0ZehMJ8hnhsxiP68U6",
+          "url": "https://open.spotify.com/track/3xiU0ZehMJ8hnhsxiP68U6",
+          "name": "Money (That's What I Want)",
+          "artists": [
+            "Bloodstone"
+          ],
+          "album": "Detroit Soul Covers",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0266cc9d2d7b1db4c8daab7408",
+          "year": 2020,
+          "release_date": "2020-04-10",
+          "country": "US",
+          "isrc": "USRH10721699",
+          "mbid": "",
+          "duration_ms": 291293,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "1PcANFoqnDsexSHXpWrn8Q",
+          "uri": "spotify:track:1PcANFoqnDsexSHXpWrn8Q",
+          "url": "https://open.spotify.com/track/1PcANFoqnDsexSHXpWrn8Q",
+          "name": "Adderall",
+          "artists": [
+            "Slipknot"
+          ],
+          "album": "The End, So Far",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0292e0ce2dd51b98fee0e4937a",
+          "year": 2022,
+          "release_date": "2022-09-30",
+          "country": "NL",
+          "isrc": "NLA322200086",
+          "mbid": "",
+          "duration_ms": 340400,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "45LMmUeZRp8sbCO8XanQyU",
+          "uri": "spotify:track:45LMmUeZRp8sbCO8XanQyU",
+          "url": "https://open.spotify.com/track/45LMmUeZRp8sbCO8XanQyU",
+          "name": "Day Dream",
+          "artists": [
+            "Yuji Toriyama"
+          ],
+          "album": "Yuji Toriyama",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0297aaa12032086c5aba2f00d5",
+          "year": 2002,
+          "release_date": "2002-03-20",
+          "country": "JP",
+          "isrc": "JPPC08355192",
+          "mbid": "",
+          "duration_ms": 150333,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "0nz0xcsU45ISjlbHKLtZT0",
+          "uri": "spotify:track:0nz0xcsU45ISjlbHKLtZT0",
+          "url": "https://open.spotify.com/track/0nz0xcsU45ISjlbHKLtZT0",
+          "name": "Concerto grosso in F Major, Op. 6, No. 9: IV. Gavotta (Allegro)",
+          "artists": [
+            "Arcangelo Corelli",
+            "Tafelmusik Baroque Orchestra",
+            "Jeanne Lamon"
+          ],
+          "album": "Corelli: Concerti Grossi, opus 6 - Baroque Esprit Series",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02aac1194c9f3351bf686b5665",
+          "year": 1989,
+          "release_date": "1989",
+          "country": "DE",
+          "isrc": "DEE478900543",
+          "mbid": "",
+          "duration_ms": 55400,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "3Gk1cS8FMbKCVMkclsrsov",
+          "uri": "spotify:track:3Gk1cS8FMbKCVMkclsrsov",
+          "url": "https://open.spotify.com/track/3Gk1cS8FMbKCVMkclsrsov",
+          "name": "Sleeping Eyes",
+          "artists": [
+            "John Klemmer"
+          ],
+          "album": "Touch",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02dd47e42bb00c19c98c325af9",
+          "year": 1975,
+          "release_date": "1975-01-01",
+          "country": "US",
+          "isrc": "USMC17553582",
+          "mbid": "",
+          "duration_ms": 415293,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "5pHQ6CoG6SNUpqLFDDMXaW",
+          "uri": "spotify:track:5pHQ6CoG6SNUpqLFDDMXaW",
+          "url": "https://open.spotify.com/track/5pHQ6CoG6SNUpqLFDDMXaW",
+          "name": "Hard Headed Woman",
+          "artists": [
+            "Wanda Jackson"
+          ],
+          "album": "The Ultimate Collection",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02e69027c344ebaa13d1345e89",
+          "year": 2007,
+          "release_date": "2007-01-01",
+          "country": "US",
+          "isrc": "USCN16000040",
+          "mbid": "",
+          "duration_ms": 119200,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "42GCfFvZKOWtwHnMxCAoIs",
+          "uri": "spotify:track:42GCfFvZKOWtwHnMxCAoIs",
+          "url": "https://open.spotify.com/track/42GCfFvZKOWtwHnMxCAoIs",
+          "name": "Please, Please, Please, Let Me Get What I Want - 2008 Remaster",
+          "artists": [
+            "The Smiths"
+          ],
+          "album": "The Sound of the Smiths (Deluxe; 2008 Remaster)",
+          "cover": "https://i.scdn.co/image/ab67616d00001e028c755b653e9d84e08004f881",
+          "year": 2008,
+          "release_date": "2008-11-11",
+          "country": "GB",
+          "isrc": "GBCRL0800353",
+          "mbid": "",
+          "duration_ms": 112280,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "6YUHuVchRuNdLksUk178sa",
+          "uri": "spotify:track:6YUHuVchRuNdLksUk178sa",
+          "url": "https://open.spotify.com/track/6YUHuVchRuNdLksUk178sa",
+          "name": "Beyond Hypocrisy",
+          "artists": [
+            "Genocide Organ",
+            "The Grey Wolves"
+          ],
+          "album": "Absolute Truth",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02316c107e892026ddec04a6b0",
+          "year": 2014,
+          "release_date": "2014-06-05",
+          "country": "US",
+          "isrc": "US6R21413587",
+          "mbid": "",
+          "duration_ms": 341120,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "6F7ubjFMuWPwfYYLMZMrFu",
+          "uri": "spotify:track:6F7ubjFMuWPwfYYLMZMrFu",
+          "url": "https://open.spotify.com/track/6F7ubjFMuWPwfYYLMZMrFu",
+          "name": "Brandenburg Concerto No. 3 in G, BWV 1048: 1. (Allegro)",
+          "artists": [
+            "Johann Sebastian Bach",
+            "I Musici"
+          ],
+          "album": "Bach, J.S.: Brandenburg Concertos",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02e2bdbe2aa8add9f6e81586aa",
+          "year": 1985,
+          "release_date": "1985-07-23",
+          "country": "NL",
+          "isrc": "NLA508309808",
+          "mbid": "",
+          "duration_ms": 349000,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "6YlJ52gjRL9YkujjODXMbE",
+          "uri": "spotify:track:6YlJ52gjRL9YkujjODXMbE",
+          "url": "https://open.spotify.com/track/6YlJ52gjRL9YkujjODXMbE",
+          "name": "E.T.",
+          "artists": [
+            "Michel Banabila"
+          ],
+          "album": "and felt like...",
+          "cover": "https://i.scdn.co/image/ab67616d00001e029ef6a7ffde1cae4671d3a4c3",
+          "year": 2021,
+          "release_date": "2021-06-28",
+          "country": "NL",
+          "isrc": "NLN910700003",
+          "mbid": "",
+          "duration_ms": 178213,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "50am7VFI5YnUVI5NCeiyvf",
+          "uri": "spotify:track:50am7VFI5YnUVI5NCeiyvf",
+          "url": "https://open.spotify.com/track/50am7VFI5YnUVI5NCeiyvf",
+          "name": "melt",
+          "artists": [
+            "paint in watercolour"
+          ],
+          "album": "unknown",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0278d6e0e6891ab5bae110862b",
+          "year": 1992,
+          "release_date": "1992-07-22",
+          "country": "JP",
+          "isrc": "JPVI09207050",
+          "mbid": "",
+          "duration_ms": 399033,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "50AWetJZJrqObcQ0AuJ7La",
+          "uri": "spotify:track:50AWetJZJrqObcQ0AuJ7La",
+          "url": "https://open.spotify.com/track/50AWetJZJrqObcQ0AuJ7La",
+          "name": "Headful of Birds",
+          "artists": [
+            "Mike Vickers",
+            "Standard Music Library"
+          ],
+          "album": "From Sci-Fi To Space - Electronic Music",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02f702a0a528c297e2b9e07d1a",
+          "year": 2023,
+          "release_date": "2023-10-27",
+          "country": "GB",
+          "isrc": "GBADG1417222",
+          "mbid": "",
+          "duration_ms": 292693,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "0xQJ45cSxPDAH3uMN7bvbW",
+          "uri": "spotify:track:0xQJ45cSxPDAH3uMN7bvbW",
+          "url": "https://open.spotify.com/track/0xQJ45cSxPDAH3uMN7bvbW",
+          "name": "Toxic",
+          "artists": [
+            "itstribe"
+          ],
+          "album": "Toxic",
+          "cover": "https://i.scdn.co/image/ab67616d00001e026e0c7878f3ba52447baf6145",
+          "year": 2021,
+          "release_date": "2021-11-12",
+          "country": "DE",
+          "isrc": "DEZC62132022",
+          "mbid": "",
+          "duration_ms": 155897,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "0iFBteOCssWxyO4fhmY0Q9",
+          "uri": "spotify:track:0iFBteOCssWxyO4fhmY0Q9",
+          "url": "https://open.spotify.com/track/0iFBteOCssWxyO4fhmY0Q9",
+          "name": "Building Up And Tearing England Down",
+          "artists": [
+            "The Dubliners"
+          ],
+          "album": "The Dubliners",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0238b5bc1c257c04657e0ec960",
+          "year": 2007,
+          "release_date": "2007-06-01",
+          "country": "IE",
+          "isrc": "IEAOF0500041",
+          "mbid": "",
+          "duration_ms": 217866,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "3ZgzIJPAhHVlBz6KlwWuIP",
+          "uri": "spotify:track:3ZgzIJPAhHVlBz6KlwWuIP",
+          "url": "https://open.spotify.com/track/3ZgzIJPAhHVlBz6KlwWuIP",
+          "name": "Dreams",
+          "artists": [
+            "The Game"
+          ],
+          "album": "Dreams",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02d5b8271d41d53b22ac58d5d1",
+          "year": 2005,
+          "release_date": "2005-01-01",
+          "country": "US",
+          "isrc": "USIR10401119",
+          "mbid": "",
+          "duration_ms": 287746,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "3YXUfn4kljfJ41eKvhQmg1",
+          "uri": "spotify:track:3YXUfn4kljfJ41eKvhQmg1",
+          "url": "https://open.spotify.com/track/3YXUfn4kljfJ41eKvhQmg1",
+          "name": "Alapuzha Sandhayila",
+          "artists": [
+            "G. V. Prakash",
+            "Ken Karunaas",
+            "Karunaas",
+            "Grace Karunaas"
+          ],
+          "album": "Youth (Original Motion Picture Soundtrack)",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02fb1b54f7e77148701250118f",
+          "year": 2026,
+          "release_date": "2026-03-25",
+          "country": "IN",
+          "isrc": "IND292508871",
+          "mbid": "",
+          "duration_ms": 122823,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "5orWVy0G1ByPiZqmn5QX1A",
+          "uri": "spotify:track:5orWVy0G1ByPiZqmn5QX1A",
+          "url": "https://open.spotify.com/track/5orWVy0G1ByPiZqmn5QX1A",
+          "name": "Chapel Street Etc.",
+          "artists": [
+            "Something For Kate"
+          ],
+          "album": "Elsewhere For Eight Minutes (Deluxe Edition)",
+          "cover": "https://i.scdn.co/image/ab67616d00001e028861a432d262942a3f8010d6",
+          "year": 1997,
+          "release_date": "1997",
+          "country": "AU",
+          "isrc": "AUSM09700056",
+          "mbid": "",
+          "duration_ms": 273760,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "3NMwSmJn72l8FAF3X7EwPx",
+          "uri": "spotify:track:3NMwSmJn72l8FAF3X7EwPx",
+          "url": "https://open.spotify.com/track/3NMwSmJn72l8FAF3X7EwPx",
+          "name": "スピーチ・バルーン",
+          "artists": [
+            "大滝詠一"
+          ],
+          "album": "A LONG VACATION",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0202dbd34372e6f84b2ec7e562",
+          "year": 2021,
+          "release_date": "2021-03-21",
+          "country": "JP",
+          "isrc": "JPU902002917",
+          "mbid": "",
+          "duration_ms": 237893,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "4KATCbzeQaUY9MhIrePgXz",
+          "uri": "spotify:track:4KATCbzeQaUY9MhIrePgXz",
+          "url": "https://open.spotify.com/track/4KATCbzeQaUY9MhIrePgXz",
+          "name": "Mama Told Me Not to Come",
+          "artists": [
+            "The Wolfgang Press"
+          ],
+          "album": "Queer",
+          "cover": "https://i.scdn.co/image/ab67616d00001e026c144944ff9c53267eca8247",
+          "year": 1991,
+          "release_date": "1991-08-05",
+          "country": "GB",
+          "isrc": "GBAFL9100014",
+          "mbid": "",
+          "duration_ms": 192360,
+          "popularity": null,
+          "tags": []
+        }
+      ]
+    }
+  ]
 }
