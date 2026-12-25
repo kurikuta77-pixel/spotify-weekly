@@ -1,4 +1,4 @@
-"""MusicBrainz에서 100% 무작위로 추첨하고 Spotify에서 정확 일치 곡만 찾아 매일 재생목록을 교체합니다."""
+"""MusicBrainz에서 100% 무작위로 추첨하고 Spotify에서 정확 일치 곡만 찾아 매일 재생목록과 아카이브를 갱신합니다."""
 from __future__ import annotations
 
 import os
@@ -15,6 +15,8 @@ from functools import lru_cache
 
 import requests
 
+import archive
+
 KST = timezone(timedelta(hours=9), "KST")
 SPOTIFY = "https://api.spotify.com/v1"
 TOKEN_URL = "https://accounts.spotify.com/api/token"
@@ -28,6 +30,7 @@ MB_OVERLOAD_WAITS = (25, 45, 75, 110)  # MusicBrainz 503 시 Spotify로 우회�
 MAX_RUNTIME_SEC = 150 * 60  # 워크플로 timeout(180분) 이전에 안전 종료
 RETRIES = 5
 TIMEOUT = (10, 30)
+DEFAULT_ARCHIVE_PATH = "docs/data/archive.json"
 
 # 대륙·언어권별 고른 분포를 위한 ISO 3166-1 alpha-2 국가 코드 + 전 세계(XW) / 유럽(XE)
 COUNTRIES = (
@@ -46,6 +49,7 @@ ALLOWED_SPOTIFY_QUERY = re.compile(r'^(?:isrc:[A-Z0-9]{12}|track:"[^"]+" artist:
 
 UUID_RE = re.compile(r"[a-fA-F0-9-]{36}")
 ISRC_RE = re.compile(r"[A-Z]{2}[A-Z0-9]{3}[0-9]{7}")
+DESC_DATE_RE = re.compile(r"최근 갱신\s+(20\d{2}-\d{2}-\d{2})")
 AI_TAG = re.compile(
     r"(?<![a-z0-9])(?:a[.\s]*i|gen\s*ai|aigc|suno|udio|boomy|aiva|soundraw|"
     r"generative\s*ai|artificial\s+intelligence)(?![a-z0-9])|"
@@ -93,6 +97,7 @@ class Settings:
     followers: int
     batches: int
     dry_run: bool
+    archive_path: str = DEFAULT_ARCHIVE_PATH
 
     @classmethod
     def load(cls):
@@ -106,6 +111,7 @@ class Settings:
         dry = os.getenv("DRY_RUN", "true").strip().lower()
         if dry not in {"true", "false"}:
             raise Failure("DRY_RUN에는 true 또는 false를 지정하세요.")
+        arch = os.getenv("ARCHIVE_PATH", DEFAULT_ARCHIVE_PATH).strip()
         return cls(
             playlist,
             count,
@@ -116,6 +122,7 @@ class Settings:
             number("MIN_FOLLOWERS", 0, 0),
             number("MAX_BATCHES", max(100, count * 12), count),
             dry == "true",
+            arch,
         )
 
 
@@ -458,7 +465,7 @@ class MusicBrainz:
             MB + "/recording/" + rid,
             before=self.throttle,
             retries=RETRIES,
-            params={"fmt": "json", "inc": "isrcs artist-credits releases tags"},
+            params={"fmt": "json", "inc": "isrcs artist-credits releases tags genres"},
             headers={"User-Agent": self.agent, "Accept": "application/json"},
         )
         self.last_end = time.monotonic()
@@ -466,13 +473,33 @@ class MusicBrainz:
             return None
         return json_object(r, "MusicBrainz 상세")
 
+    def lookup_isrc(self, isrc):
+        """아카이브 동기화 시 기존 플레이리스트 곡의 MBID·국가·장르 태그를 보강(실패해도 None 반환)."""
+        try:
+            r = request(
+                self.session,
+                "GET",
+                MB + "/isrc/" + isrc,
+                before=self.throttle,
+                retries=1,
+                params={"fmt": "json", "inc": "releases tags genres"},
+                headers={"User-Agent": self.agent, "Accept": "application/json"},
+            )
+            self.last_end = time.monotonic()
+            if r.status_code != 200:
+                return None
+            data = json_object(r, "MusicBrainz ISRC")
+            recs = data.get("recordings") or []
+            for rec in recs:
+                if isinstance(rec, dict) and has_official_release(rec):
+                    return rec
+            return recs[0] if recs and isinstance(recs[0], dict) else None
+        except Failure:
+            return None
+
 
 def pick_mb_batch(mb, cfg, rng):
-    """MusicBrainz에서 무작위 연도·국가·재생시간 버킷(qdur)으로 녹음 후보 1배치 추첨.
-
-    - MusicBrainz 하드 제한(offset + limit <= 500)을 준수하면서도 인기곡 상위 500건 편중을 막기 위해
-      곡 길이(qdur, 2초 단위)로 모수를 수백 건 규모로 세분화하여 비주류·무명곡까지 균등하게 도달합니다.
-    """
+    """MusicBrainz에서 무작위 연도·국가·재생시간 버킷(qdur)으로 녹음 후보 1배치 추첨."""
     year = rng.randint(cfg.year_min, cfg.year_max)
     q_min = max(25, (cfg.duration + 1999) // 2000)
     q_max = max(q_min + 10, 210)  # 최대 약 7분(420초) 구간
@@ -488,7 +515,6 @@ def pick_mb_batch(mb, cfg, rng):
     first = mb.search_recordings(query, limit=MB_PAGE, offset=0)
     count = first.get("count") or 0
 
-    # 소규모 국가·오래된 연도의 좁은 qdur 구간이 비어 있으면 같은 국가/연도 전체로 MusicBrainz 내부에서만 완화
     if count <= 0 and use_country:
         query = f"firstreleasedate:{year} AND country:{country} AND status:official"
         first = mb.search_recordings(query, limit=MB_PAGE, offset=0)
@@ -531,9 +557,9 @@ def track_keys(rid, track, isrc=""):
     return keys
 
 
-def candidates(sp, mb, cfg, rng):
-    """100% MusicBrainz 추첨으로만 후보를 수집합니다. 503 과부하 시에도 Spotify 검색으로 우회하지 않습니다."""
-    result, seen = [], set()
+def candidates_with_records(sp, mb, cfg, rng):
+    """100% MusicBrainz 추첨으로 후보 URI와 아카이브용 메타데이터 레코드를 함께 수집합니다."""
+    pairs, seen = [], set()
     rejected = Counter()
     deadline = time.monotonic() + MAX_RUNTIME_SEC
     overload_streak = 0
@@ -542,7 +568,7 @@ def candidates(sp, mb, cfg, rng):
     while batch < cfg.batches:
         if time.monotonic() >= deadline:
             raise Failure(
-                f"실행 시간 상한({MAX_RUNTIME_SEC // 60}분) 도달 · {len(result)}/{cfg.count}곡. "
+                f"실행 시간 상한({MAX_RUNTIME_SEC // 60}분) 도달 · {len(pairs)}/{cfg.count}곡. "
                 f"기존 목록을 유지합니다. 제외 집계 {dict(rejected)}"
             )
 
@@ -554,7 +580,7 @@ def candidates(sp, mb, cfg, rng):
             rejected["MB 일시 과부하(대기)"] += 1
             print(
                 f"MusicBrainz 검색 일시 과부하 · {wait_sec}초 대기 후 재시도 "
-                f"(현재 선곡 {len(result)}/{cfg.count}곡)",
+                f"(현재 선곡 {len(pairs)}/{cfg.count}곡)",
                 flush=True,
             )
             time.sleep(wait_sec)
@@ -566,7 +592,7 @@ def candidates(sp, mb, cfg, rng):
         if not recs:
             rejected["MB 결과 없음"] += 1
             if batch % 5 == 0:
-                print(f"진행 중 · 배치 {batch}회 · 선곡 {len(result)}/{cfg.count}곡 · 제외 {dict(rejected)}", flush=True)
+                print(f"진행 중 · 배치 {batch}회 · 선곡 {len(pairs)}/{cfg.count}곡 · 제외 {dict(rejected)}", flush=True)
             continue
 
         matched = False
@@ -620,7 +646,6 @@ def candidates(sp, mb, cfg, rng):
             if seen & keys:
                 continue
 
-            # Spotify 매칭에 성공한 최종 후보만 MusicBrainz 상세 조회로 Official·AI 태그 재확인
             try:
                 detail = mb.lookup_recording(rid)
             except TransientMBFailure:
@@ -635,28 +660,36 @@ def candidates(sp, mb, cfg, rng):
                 continue
 
             seen.update(keys)
-            result.append("spotify:track:" + track["id"])
-            print(f"검색 {batch}회 · 선곡 {len(result)}/{cfg.count}곡", flush=True)
+            uri = "spotify:track:" + track["id"]
+            record = archive.build_track_record(track, detail=detail, mbid=rid, isrc=matched_isrc)
+            pairs.append((uri, record))
+            print(f"검색 {batch}회 · 선곡 {len(pairs)}/{cfg.count}곡", flush=True)
             matched = True
             break
 
-        if len(result) == cfg.count:
-            rng.shuffle(result)
-            return result
+        if len(pairs) == cfg.count:
+            rng.shuffle(pairs)
+            return [u for u, _ in pairs], [r for _, r in pairs]
 
         if not matched and batch % 5 == 0:
-            print(f"진행 중 · 배치 {batch}회 · 선곡 {len(result)}/{cfg.count}곡 · 제외 {dict(rejected)}", flush=True)
+            print(f"진행 중 · 배치 {batch}회 · 선곡 {len(pairs)}/{cfg.count}곡 · 제외 {dict(rejected)}", flush=True)
 
     raise Failure(
-        f"{cfg.batches}회 검색 후 {len(result)}/{cfg.count}곡. 목록을 변경하지 않았습니다. "
+        f"{cfg.batches}회 검색 후 {len(pairs)}/{cfg.count}곡. 목록을 변경하지 않았습니다. "
         f"MAX_BATCHES 또는 연도 범위를 늘려 보세요. 제외 집계 {dict(rejected)}"
     )
 
 
-def read_items(sp, path):
-    uris = []
+def candidates(sp, mb, cfg, rng):
+    """기존 인터페이스 호환용: 선곡된 Spotify URI 목록만 반환합니다."""
+    uris, _ = candidates_with_records(sp, mb, cfg, rng)
+    return uris
+
+
+def read_track_objects(sp, path):
+    tracks = []
     while True:
-        page = sp.api("GET", path + "/items", params={"limit": 50, "offset": len(uris)})
+        page = sp.api("GET", path + "/items", params={"limit": 50, "offset": len(tracks)})
         items = page.get("items")
         total = page.get("total")
         if not isinstance(items, list) or type(total) is not int:
@@ -666,11 +699,15 @@ def read_items(sp, path):
             uri = item.get("uri") if isinstance(item, dict) else None
             if not uri or not uri.startswith("spotify:track:") or item.get("is_local"):
                 raise Failure("복구할 수 없는 로컬 곡, 삭제된 곡 또는 에피소드가 있습니다. 전용 목록을 사용하세요.")
-            uris.append(uri)
-        if len(uris) == total:
-            return uris
-        if not items or len(uris) > total:
+            tracks.append(item)
+        if len(tracks) == total:
+            return tracks
+        if not items or len(tracks) > total:
             raise Failure("플레이리스트 페이지와 총 곡 수가 일치하지 않습니다.")
+
+
+def read_items(sp, path):
+    return [t["uri"] for t in read_track_objects(sp, path)]
 
 
 def write_items(sp, path, uris):
@@ -728,6 +765,40 @@ def publish(sp, path, old_info, new_uris):
     print(description)
 
 
+def sync_live_archive(sp, mb, cfg):
+    """현재 Spotify 플레이리스트에 이미 담긴 곡들을 읽어 아카이브에 기록합니다(Spotify 쓰기 없음)."""
+    if not cfg.archive_path:
+        raise Failure("ARCHIVE_PATH가 비어 있습니다.")
+    path = "/playlists/" + cfg.playlist
+    me = sp.api("GET", "/me")
+    info = sp.api("GET", path)
+    if not me.get("id") or me["id"] != (info.get("owner") or {}).get("id"):
+        raise Failure("로그인한 사용자가 만든 플레이리스트인지 확인하세요.")
+    tracks = read_track_objects(sp, path)
+    if not tracks:
+        raise Failure("현재 플레이리스트가 비어 있어 아카이브를 동기화할 수 없습니다.")
+    desc = info.get("description") or ""
+    m = DESC_DATE_RE.search(desc)
+    date_str = m.group(1) if m else f"{now_kst():%Y-%m-%d}"
+
+    records = []
+    for idx, t in enumerate(tracks, 1):
+        isrc = normalize_isrc((t.get("external_ids") or {}).get("isrc"))
+        detail = mb.lookup_isrc(isrc) if (mb and isrc) else None
+        records.append(archive.build_track_record(t, detail=detail, isrc=isrc))
+        if idx % 10 == 0 or idx == len(tracks):
+            print(f"아카이브 메타데이터 정리 {idx}/{len(tracks)}곡", flush=True)
+
+    archive.upsert_day(
+        cfg.archive_path,
+        date_str,
+        records,
+        source="MusicBrainz 100% Random Draw",
+        updated_at=now_kst(),
+    )
+    print(f"아카이브 동기화 완료 · {date_str} · {len(records)}곡 → {cfg.archive_path}")
+
+
 def run(sp, mb, cfg, rng):
     path = "/playlists/" + cfg.playlist
     me = sp.api("GET", "/me")
@@ -736,20 +807,34 @@ def run(sp, mb, cfg, rng):
         raise Failure("로그인한 사용자가 만든 플레이리스트인지 확인하세요.")
     if not info.get("snapshot_id"):
         raise Failure("목록의 snapshot_id를 확인할 수 없습니다.")
-    new_uris = candidates(sp, mb, cfg, rng)
+    new_uris, records = candidates_with_records(sp, mb, cfg, rng)
     if cfg.dry_run:
         read_items(sp, path)
         print(f"DRY_RUN 완료. {len(new_uris)}곡을 선곡하고 목록 읽기를 확인했습니다. 쓰기 요청은 보내지 않았습니다.")
         return
     publish(sp, path, info, new_uris)
+    if cfg.archive_path:
+        now = now_kst()
+        archive.upsert_day(
+            cfg.archive_path,
+            f"{now:%Y-%m-%d}",
+            records,
+            source="MusicBrainz 100% Random Draw",
+            updated_at=now,
+        )
+        print(f"아카이브 저장 완료 · {now:%Y-%m-%d} · {len(records)}곡 → {cfg.archive_path}")
 
 
 def main():
     cfg = Settings.load()
+    sync_only = "--sync-archive" in sys.argv[1:] or os.getenv("SYNC_ARCHIVE_ONLY", "false").strip().lower() == "true"
     with requests.Session() as session:
         sp = Spotify(session)
         mb = MusicBrainz(session, required("MB_USER_AGENT"))
-        run(sp, mb, cfg, random.SystemRandom())
+        if sync_only:
+            sync_live_archive(sp, mb, cfg)
+        else:
+            run(sp, mb, cfg, random.SystemRandom())
         if sp.rotated:
             print("::warning::다음 실행 전에 SPOTIFY_REFRESH_TOKEN을 다시 등록하세요.")
 

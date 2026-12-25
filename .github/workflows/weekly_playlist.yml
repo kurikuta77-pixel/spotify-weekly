@@ -3,6 +3,10 @@ name: Daily Spotify Playlist
 on:
   schedule:
     - cron: '17 0 * * *'  # 매일 00:17 UTC (한국 시간 09:17 · UTC 자정 정각 글로벌 트래픽 혼잡 회피)
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -10,9 +14,16 @@ on:
         type: boolean
         required: true
         default: true
+      sync_archive_only:
+        description: '현재 Spotify 플레이리스트만 아카이브에 동기화 (재추첨 없음)'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
-  contents: read
+  contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: spotify-weekly-playlist
@@ -20,12 +31,15 @@ concurrency:
 
 jobs:
   refresh:
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    outputs:
+      should_deploy: ${{ steps.commit_archive.outputs.should_deploy }}
     steps:
       - uses: actions/checkout@v7
         with:
-          persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
@@ -47,5 +61,44 @@ jobs:
           MIN_POPULARITY: ${{ vars.MIN_POPULARITY || '0' }}
           MIN_FOLLOWERS: ${{ vars.MIN_FOLLOWERS || '0' }}
           MAX_BATCHES: ${{ vars.MAX_BATCHES }}
-          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
+          ARCHIVE_PATH: docs/data/archive.json
+          SYNC_ARCHIVE_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.sync_archive_only && 'true' || 'false' }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && !inputs.sync_archive_only && 'true' || 'false' }}
         run: python -u update_playlist.py
+      - name: Commit and push updated archive
+        id: commit_archive
+        run: |
+          if git diff --quiet docs/data/archive.json; then
+            echo "아카이브 변경 사항 없음"
+            echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/archive.json
+          DATE_KST=$(TZ=Asia/Seoul date +%Y-%m-%d)
+          git commit -m "chore(archive): update daily playlist archive (${DATE_KST}) [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+
+  deploy-pages:
+    needs: [refresh]
+    if: always() && (github.event_name == 'push' || (needs.refresh.result == 'success' && (needs.refresh.outputs.should_deploy == 'true' || (github.event_name == 'workflow_dispatch' && inputs.sync_archive_only))))
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload docs artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

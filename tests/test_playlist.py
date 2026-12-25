@@ -1,10 +1,13 @@
-"""순수 MusicBrainz 100% 추첨(500건 한도 준수·qdur 세분화·503 대기 재시도) 및 Spotify 자유 검색 차단 테스트."""
+"""순수 MusicBrainz 100% 추첨(500건 한도 준수·qdur 세분화·503 대기 재시도), Spotify 자유 검색 차단, 아카이브 저장 테스트."""
 from __future__ import annotations
 
+import json
 import os
 import random
 import sys
+import tempfile
 import unittest
+from datetime import datetime
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
@@ -12,9 +15,10 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+import archive
 import update_playlist as app
 
-PLAYLIST_ID = "3tEu34UCVkXmeS2WrZmhu2"
+PLAYLIST_ID = "0123456789ABCDEFGHIJKL"
 ISRC = "USABC2200001"
 ISRC_2 = "KRXYZ2300002"
 MBID_1 = "11111111-1111-1111-1111-111111111111"
@@ -44,6 +48,7 @@ def make_cfg(**overrides):
         followers=0,
         batches=5,
         dry_run=True,
+        archive_path="",
     )
     defaults.update(overrides)
     return app.Settings(**defaults)
@@ -52,11 +57,19 @@ def make_cfg(**overrides):
 def make_track(tid: str, aid: str, artist_name: str, isrc: str, duration_ms: int = 180000):
     return {
         "id": tid,
+        "uri": "spotify:track:" + tid,
+        "name": "Track " + tid,
         "is_local": False,
         "is_playable": True,
         "duration_ms": duration_ms,
         "popularity": 10,
         "external_ids": {"isrc": isrc},
+        "external_urls": {"spotify": "https://open.spotify.com/track/" + tid},
+        "album": {
+            "name": "Album " + tid,
+            "release_date": "2019-05-01",
+            "images": [{"url": "https://i.scdn.co/image/test300", "width": 300}],
+        },
         "artists": [{"id": aid, "name": artist_name}],
     }
 
@@ -77,6 +90,7 @@ class PlaylistTests(unittest.TestCase):
         self.assertEqual(cfg.year_min, 1990)
         self.assertEqual(cfg.year_max, 2020)
         self.assertFalse(cfg.dry_run)
+        self.assertEqual(cfg.archive_path, app.DEFAULT_ARCHIVE_PATH)
 
         with patch.dict(os.environ, {"SPOTIFY_PLAYLIST_ID": "https://open.spotify.com/playlist/" + PLAYLIST_ID}, clear=True):
             with self.assertRaises(app.Failure):
@@ -87,7 +101,6 @@ class PlaylistTests(unittest.TestCase):
                 app.Settings.load()
 
     def test_spotify_search_blocks_discovery_queries_to_prevent_taste_bias(self):
-        """취향 편향 방지: Spotify.search는 정확 일치(isrc 또는 track+artist, offset=0) 외 모든 자유 검색을 차단해야 한다."""
         env = {
             "SPOTIFY_CLIENT_ID": "cid",
             "SPOTIFY_CLIENT_SECRET": "sec",
@@ -97,7 +110,6 @@ class PlaylistTests(unittest.TestCase):
             sp = app.Spotify(MagicMock())
         sp.api = MagicMock(return_value={"tracks": {"items": []}})
 
-        # 자유 검색 및 offset > 0은 모두 차단
         for bad_query, bad_offset in [
             ("a year:2020", 0),
             ("사랑 year:2023", 0),
@@ -108,7 +120,6 @@ class PlaylistTests(unittest.TestCase):
                 sp.search(bad_query, bad_offset)
         sp.api.assert_not_called()
 
-        # 정확 일치 조회만 허용
         sp.search(f"isrc:{ISRC}", 0)
         sp.search('track:"Hello" artist:"World"', 0)
         self.assertEqual(sp.api.call_count, 2)
@@ -135,7 +146,6 @@ class PlaylistTests(unittest.TestCase):
             app.MusicBrainz(MagicMock(), "잘못된에이전트")
 
     def test_mb_offset_never_exceeds_500_and_uses_qdur_slicing(self):
-        """MusicBrainz count가 백만 건을 넘어도 offset + limit <= 500 한도를 지키고 qdur 세분화를 사용해야 한다."""
         seen_calls = []
 
         def fake_search(query, *, limit=app.MB_PAGE, offset=0):
@@ -191,7 +201,7 @@ class PlaylistTests(unittest.TestCase):
         def lookup(rid):
             if rid == MBID_2:
                 return {"id": rid, "isrcs": [ISRC], "releases": [{"status": "Bootleg"}], "tags": []}
-            return {"id": rid, "isrcs": [ISRC_2], "releases": [{"status": "Official"}], "tags": []}
+            return {"id": rid, "isrcs": [ISRC_2], "releases": [{"status": "Official", "country": "KR"}], "tags": [{"name": "indie", "count": 2}]}
 
         mb.lookup_recording.side_effect = lookup
 
@@ -202,12 +212,14 @@ class PlaylistTests(unittest.TestCase):
             else make_track("trk_ok", "art_ok", "Real Artist", ISRC_2)
         )
 
-        selected = app.candidates(sp, mb, make_cfg(count=1), random.Random(0))
-        self.assertEqual(selected, ["spotify:track:trk_ok"])
+        uris, records = app.candidates_with_records(sp, mb, make_cfg(count=1), random.Random(0))
+        self.assertEqual(uris, ["spotify:track:trk_ok"])
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0]["country"], "KR")
+        self.assertEqual(records[0]["tags"], ["indie"])
 
     @patch("update_playlist.time.sleep", return_value=None)
     def test_candidates_waits_and_retries_mb_on_503_without_spotify_discovery(self, mock_sleep):
-        """MusicBrainz 503 과부하 시 Spotify 검색으로 우회하지 않고 대기 후 MusicBrainz에 재시도해야 한다."""
         calls = {"mb": 0}
 
         def flaky_search(query, *, limit=app.MB_PAGE, offset=0):
@@ -228,7 +240,6 @@ class PlaylistTests(unittest.TestCase):
 
         selected = app.candidates(sp, mb, make_cfg(count=1, batches=1), random.Random(0))
         self.assertEqual(selected, ["spotify:track:trk_mb_only"])
-        # 2번의 503 쿨다운이 batch 1회를 소모하지 않고 MusicBrainz 재시도로 성공해야 함
         self.assertEqual(calls["mb"], 3)
         self.assertEqual(mock_sleep.call_count, 2)
         sp.search.assert_not_called()
@@ -358,6 +369,68 @@ class PlaylistTests(unittest.TestCase):
         )
         self.assertEqual(state["uris"], ["spotify:track:new1"])
         self.assertIn("MusicBrainz 100% 추첨", state["description"])
+
+    def test_archive_record_and_upsert_sorting(self):
+        track = make_track("trk_jp", "art_jp", "Yamashita", "JPXYZ9800001")
+        detail = {
+            "id": MBID_1,
+            "first-release-date": "1998-07-15",
+            "releases": [{"status": "Official", "country": "JP", "date": "1998-07-15"}],
+            "genres": [{"name": "city pop", "count": 5}],
+            "tags": [{"name": "jazz", "count": 2}, {"name": "city pop", "count": 1}],
+        }
+        rec = archive.build_track_record(track, detail=detail, isrc="JPXYZ9800001")
+        self.assertEqual(rec["year"], 1998)
+        self.assertEqual(rec["country"], "JP")
+        self.assertEqual(rec["tags"], ["city pop", "jazz"])
+        self.assertEqual(rec["cover"], "https://i.scdn.co/image/test300")
+
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "archive.json"
+            t1 = datetime(2026, 12, 24, 9, 17, tzinfo=archive.KST)
+            t2 = datetime(2026, 12, 25, 9, 17, tzinfo=archive.KST)
+            archive.upsert_day(p, "2026-12-24", [rec], updated_at=t1)
+            archive.upsert_day(p, "2026-12-25", [rec, rec], updated_at=t2)
+            # 동일 날짜 재저장 시 덮어쓰기(중복 날짜 금지)
+            archive.upsert_day(p, "2026-12-25", [rec], updated_at=t2)
+
+            saved = json.loads(p.read_text(encoding="utf-8"))
+            self.assertEqual([d["date"] for d in saved["days"]], ["2026-12-25", "2026-12-24"])
+            self.assertEqual(saved["days"][0]["count"], 1)
+
+    def test_sync_live_archive_reads_playlist_without_writing_spotify(self):
+        t1 = make_track("trk_live", "art_1", "Live Artist", ISRC_2)
+
+        def fake_api(method, path, *, params=None, body=None, missing=False):
+            self.assertEqual(method, "GET")
+            if path == "/me":
+                return {"id": "owner1"}
+            if path == f"/playlists/{PLAYLIST_ID}":
+                return {
+                    "owner": {"id": "owner1"},
+                    "description": "완전 랜덤 플레이리스트 · 최근 갱신 2026-12-25 (KST) · 1곡",
+                }
+            if path == f"/playlists/{PLAYLIST_ID}/items":
+                return {"total": 1, "items": [{"item": t1}]}
+            raise AssertionError(f"Unexpected call: {method} {path}")
+
+        sp = MagicMock()
+        sp.api.side_effect = fake_api
+        mb = MagicMock()
+        mb.lookup_isrc.return_value = {
+            "id": MBID_3,
+            "releases": [{"status": "Official", "country": "KR"}],
+            "genres": [{"name": "electronic", "count": 3}],
+        }
+
+        with tempfile.TemporaryDirectory() as td:
+            arch_file = Path(td) / "docs" / "data" / "archive.json"
+            cfg = make_cfg(dry_run=False, archive_path=str(arch_file))
+            app.sync_live_archive(sp, mb, cfg)
+            saved = json.loads(arch_file.read_text(encoding="utf-8"))
+            self.assertEqual(saved["days"][0]["date"], "2026-12-25")
+            self.assertEqual(saved["days"][0]["tracks"][0]["country"], "KR")
+            self.assertEqual(saved["days"][0]["tracks"][0]["tags"], ["electronic"])
 
 
 if __name__ == "__main__":

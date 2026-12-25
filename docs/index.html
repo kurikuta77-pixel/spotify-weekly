@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daily Crate · 100% MusicBrainz 랜덤 음악 아카이브</title>
+  <meta name="description" content="알고리즘 취향 편향 없이 매일 MusicBrainz에서 100% 무작위 추첨되는 Spotify 데일리 플레이리스트 아카이브" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand">
+        <span class="vinyl-dot" aria-hidden="true"></span>
+        <div>
+          <p class="eyebrow">100% PURE MUSICBRAINZ RANDOM DRAW · DAILY ARCHIVE</p>
+          <h1>Daily Crate</h1>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button id="btn-roulette" class="btn btn-primary" type="button">🎲 랜덤 1곡 디깅</button>
+        <button id="btn-favorites-view" class="btn btn-ghost" type="button">★ 내 보관함 <span id="fav-badge" class="pill-count">0</span></button>
+      </div>
+    </div>
+    <p class="subtitle">
+      Spotify 추천 알고리즘을 완전히 배제하고, 매일 09:17(KST) MusicBrainz 전체 정식 발매 DB에서 무작위로 뽑은 30곡을 기록합니다.
+      <span id="last-updated" class="updated-chip">불러오는 중...</span>
+    </p>
+
+    <section class="kpi-grid" aria-label="아카이브 요약 통계">
+      <article class="kpi-card">
+        <span class="kpi-label">누적 기록일</span>
+        <strong id="kpi-days" class="kpi-value">-</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">누적 선곡</span>
+        <strong id="kpi-tracks" class="kpi-value">-</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">발견한 국가</span>
+        <strong id="kpi-countries" class="kpi-value">-</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">발매 연도 범위</span>
+        <strong id="kpi-years" class="kpi-value">-</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">평균 인기도 (0~100)</span>
+        <strong id="kpi-popularity" class="kpi-value">-</strong>
+      </article>
+    </section>
+  </header>
+
+  <main class="container">
+    <section class="day-bar-wrap" aria-label="날짜 선택">
+      <div id="day-bar" class="day-bar"></div>
+    </section>
+
+    <section id="fav-toolbar" class="fav-toolbar hidden" aria-label="보관함 도구">
+      <div class="fav-toolbar-text">
+        <strong>★ 내 보관함</strong>
+        <span>브라우저에 저장된 마음에 든 곡들입니다. URI를 복사해 Spotify 데스크톱 플레이리스트에 그대로 Ctrl+V로 붙여넣을 수 있습니다.</span>
+      </div>
+      <div class="fav-toolbar-actions">
+        <button id="btn-copy-uris" class="btn btn-primary" type="button">📋 Spotify URI 복사</button>
+        <button id="btn-export-fav" class="btn btn-ghost" type="button">⬇ JSON 저장</button>
+      </div>
+    </section>
+
+    <section class="analytics-grid" aria-label="통계 차트">
+      <article class="panel">
+        <div class="panel-head">
+          <h2>연대별 분포</h2>
+          <span class="panel-hint">막대 클릭 시 필터</span>
+        </div>
+        <div id="chart-decades" class="bar-chart"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h2>국가별 분포 TOP 10</h2>
+          <span class="panel-hint">국가 클릭 시 필터</span>
+        </div>
+        <div id="chart-countries" class="rank-list"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h2>인기도 &amp; 장르 태그</h2>
+          <span class="panel-hint">태그 클릭 시 필터</span>
+        </div>
+        <div id="chart-popularity" class="pop-tiers"></div>
+        <div id="tag-cloud" class="tag-cloud"></div>
+      </article>
+    </section>
+
+    <section class="controls" aria-label="검색 및 정렬">
+      <div class="search-box">
+        <input id="search-input" type="search" placeholder="곡명, 아티스트, 앨범, 국가, 연도, 태그 검색..." autocomplete="off" />
+      </div>
+      <div class="sort-box">
+        <label for="sort-select" class="sr-only">정렬</label>
+        <select id="sort-select">
+          <option value="order">기본 (추첨 순서)</option>
+          <option value="obscure">숨은 명곡순 (인기도 낮은순)</option>
+          <option value="popular">인기도 높은순</option>
+          <option value="oldest">발매 연도 오래된순</option>
+          <option value="newest">발매 연도 최신순</option>
+          <option value="duration">재생시간 긴순</option>
+        </select>
+      </div>
+      <span id="result-count" class="result-count">0곡</span>
+    </section>
+
+    <div id="active-filters" class="active-filters hidden"></div>
+
+    <section id="track-list" class="track-grid" aria-live="polite"></section>
+  </main>
+
+  <footer class="footer">
+    <p>Pure MusicBrainz 100% Random Selection · AI-tag Filtered · Built with GitHub Actions &amp; Pages</p>
+  </footer>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
