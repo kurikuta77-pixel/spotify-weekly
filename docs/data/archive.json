@@ -1,7 +1,643 @@
 {
   "version": 2,
-  "updated_at_kst": "2026-12-25T18:43:06+09:00",
+  "updated_at_kst": "2026-12-26T11:05:33+09:00",
   "days": [
+    {
+      "date": "2026-12-26",
+      "updated_at_kst": "2026-12-26T11:05:33+09:00",
+      "source": "MusicBrainz 100% Random Draw",
+      "count": 30,
+      "tracks": [
+        {
+          "id": "6NeAIRfxWSgswRvkuehQrv",
+          "uri": "spotify:track:6NeAIRfxWSgswRvkuehQrv",
+          "url": "https://open.spotify.com/track/6NeAIRfxWSgswRvkuehQrv",
+          "name": "Treat Your Lady Right",
+          "artists": [
+            "Don Cherry"
+          ],
+          "album": "Home Boy, Sister Out",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02d0e97890eb0f9c82cbd3b29e",
+          "year": 1985,
+          "release_date": "1985",
+          "country": "FR",
+          "isrc": "UKCHV1500088",
+          "mbid": "e5768593-f5b8-4d02-9925-1652a8b7467e",
+          "duration_ms": 367613,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "2bzvwaTycUkb5M1lDv73Qr",
+          "uri": "spotify:track:2bzvwaTycUkb5M1lDv73Qr",
+          "url": "https://open.spotify.com/track/2bzvwaTycUkb5M1lDv73Qr",
+          "name": "It's Uncanny",
+          "artists": [
+            "Daryl Hall & John Oates"
+          ],
+          "album": "She's Gone - 100 Yacht Rock Supreme",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02d702f570b0731ce852b15592",
+          "year": 1977,
+          "release_date": "1977",
+          "country": "US",
+          "isrc": "USAT21500797",
+          "mbid": "08ace6e8-4ad1-4b2e-888a-de387f14ae82",
+          "duration_ms": 224453,
+          "popularity": null,
+          "tags": [
+            "pop",
+            "aor"
+          ]
+        },
+        {
+          "id": "2WWXnbBkdIX3QAcKZ29jNC",
+          "uri": "spotify:track:2WWXnbBkdIX3QAcKZ29jNC",
+          "url": "https://open.spotify.com/track/2WWXnbBkdIX3QAcKZ29jNC",
+          "name": "Where You're At",
+          "artists": [
+            "Fatboy Slim"
+          ],
+          "album": "Everybody Needs a 303 (Everybody Loves a Carnival)",
+          "cover": "https://i.scdn.co/image/ab67616d00001e029c84f7b5db9f3e98e3c4113c",
+          "year": 1997,
+          "release_date": "1997",
+          "country": "GB",
+          "isrc": "GBBMQ9700052",
+          "mbid": "49f9bbcf-399d-439c-9d62-bbcc1163ba67",
+          "duration_ms": 362653,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "0KH2U7xEVTmlpGQLOfuTPu",
+          "uri": "spotify:track:0KH2U7xEVTmlpGQLOfuTPu",
+          "url": "https://open.spotify.com/track/0KH2U7xEVTmlpGQLOfuTPu",
+          "name": "Pandora",
+          "artists": [
+            "Austin Fray",
+            "Skip Armstrong"
+          ],
+          "album": "Building Cinematic Tension",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02ad23e781014ea5fb505fe78b",
+          "year": 2016,
+          "release_date": "2016-07-25",
+          "country": "AF",
+          "isrc": "GBBGL1602464",
+          "mbid": "424580b0-b3cb-46c7-97dd-82051eccb3f0",
+          "duration_ms": 128420,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "3hZTUqso4G9zicauTFR6zU",
+          "uri": "spotify:track:3hZTUqso4G9zicauTFR6zU",
+          "url": "https://open.spotify.com/track/3hZTUqso4G9zicauTFR6zU",
+          "name": "Remind Me Of",
+          "artists": [
+            "Hoodie Allen"
+          ],
+          "album": "Happy Camper",
+          "cover": "https://i.scdn.co/image/ab67616d00001e026bfcfd587676118df9b710a1",
+          "year": 2016,
+          "release_date": "2016-01-22",
+          "country": "FR",
+          "isrc": "TCACL1649577",
+          "mbid": "1ecea8a0-97e4-4b43-8660-f2668d76f1c3",
+          "duration_ms": 186573,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "5rG8lY4tHbiYgGjW8EDFcw",
+          "uri": "spotify:track:5rG8lY4tHbiYgGjW8EDFcw",
+          "url": "https://open.spotify.com/track/5rG8lY4tHbiYgGjW8EDFcw",
+          "name": "Things Gonna Change Some",
+          "artists": [
+            "Sugarloaf"
+          ],
+          "album": "Sugarloaf",
+          "cover": "https://i.scdn.co/image/ab67616d00001e025935b470e0686c7774eeefef",
+          "year": 1970,
+          "release_date": "1970",
+          "country": "JP",
+          "isrc": "USCA27000217",
+          "mbid": "7eb588d0-a3b3-4eb5-bc2c-b5a7bcd48d85",
+          "duration_ms": 401293,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "4PMwKrHTpAIrdt9eri90Xk",
+          "uri": "spotify:track:4PMwKrHTpAIrdt9eri90Xk",
+          "url": "https://open.spotify.com/track/4PMwKrHTpAIrdt9eri90Xk",
+          "name": "Bread Of Life - Outro",
+          "artists": [
+            "2nd Chapter Of Acts"
+          ],
+          "album": "Rejoice",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0211ce2a554f7af927946c8b84",
+          "year": 1981,
+          "release_date": "1981",
+          "country": "US",
+          "isrc": "USSP39157989",
+          "mbid": "44bf7e14-8e65-43a5-9344-4260f341841f",
+          "duration_ms": 68333,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "3i5kK6LnmYKonHZVrcXhfT",
+          "uri": "spotify:track:3i5kK6LnmYKonHZVrcXhfT",
+          "url": "https://open.spotify.com/track/3i5kK6LnmYKonHZVrcXhfT",
+          "name": "Shadow Dancing",
+          "artists": [
+            "Andy Gibb"
+          ],
+          "album": "70s Halloween Hits",
+          "cover": "https://i.scdn.co/image/ab67616d00001e022ce42894f39f5571939a13ab",
+          "year": 1978,
+          "release_date": "1978",
+          "country": "US",
+          "isrc": "NLF057890050",
+          "mbid": "fad43619-25b9-4024-aed7-944aadda5815",
+          "duration_ms": 275533,
+          "popularity": null,
+          "tags": [
+            "pop",
+            "disco",
+            "contemporary pop/rock",
+            "soft rock",
+            "ballad"
+          ]
+        },
+        {
+          "id": "5jdMUZR3VFuOx12Uvq6JnH",
+          "uri": "spotify:track:5jdMUZR3VFuOx12Uvq6JnH",
+          "url": "https://open.spotify.com/track/5jdMUZR3VFuOx12Uvq6JnH",
+          "name": "L' histoire sans fin",
+          "artists": [
+            "Limahl"
+          ],
+          "album": "Stress Melt: 80's Pop",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02067b2e6e07887818f4306958",
+          "year": 2014,
+          "release_date": "2014-08-11",
+          "country": "GB",
+          "isrc": "GBAYE1400644",
+          "mbid": "164494b2-3778-4160-bbe8-47bde17b09ac",
+          "duration_ms": 215986,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "6xkFsdWqlpiTyJsaSFAI5L",
+          "uri": "spotify:track:6xkFsdWqlpiTyJsaSFAI5L",
+          "url": "https://open.spotify.com/track/6xkFsdWqlpiTyJsaSFAI5L",
+          "name": "No One Could Ever",
+          "artists": [
+            "Hudson Mohawke"
+          ],
+          "album": "Butter",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02f8fea2a0427e22a64dc405b3",
+          "year": 2009,
+          "release_date": "2009-10-10",
+          "country": "JP",
+          "isrc": "GBBPW0900211",
+          "mbid": "7f9264e2-be8e-4e8e-a58e-04026d096a85",
+          "duration_ms": 138960,
+          "popularity": null,
+          "tags": [
+            "electronic",
+            "glitch",
+            "bass music",
+            "broken beat",
+            "chamber pop"
+          ]
+        },
+        {
+          "id": "6zfczP87XO2SxWlQtnjFNa",
+          "uri": "spotify:track:6zfczP87XO2SxWlQtnjFNa",
+          "url": "https://open.spotify.com/track/6zfczP87XO2SxWlQtnjFNa",
+          "name": "The Look",
+          "artists": [
+            "Metronomy"
+          ],
+          "album": "The English Riviera",
+          "cover": "https://i.scdn.co/image/ab67616d00001e028ca7d89456553e4bbbf3c981",
+          "year": 2011,
+          "release_date": "2011-04-08",
+          "country": "GB",
+          "isrc": "GBMVH1100040",
+          "mbid": "b17970a0-db3d-4d37-a31f-9b6a6c5ee7e7",
+          "duration_ms": 277653,
+          "popularity": null,
+          "tags": [
+            "electronic",
+            "electropop",
+            "elektro",
+            "experimental",
+            "electro"
+          ]
+        },
+        {
+          "id": "5BykfMghqmbEiBedGaWPGe",
+          "uri": "spotify:track:5BykfMghqmbEiBedGaWPGe",
+          "url": "https://open.spotify.com/track/5BykfMghqmbEiBedGaWPGe",
+          "name": "藍戰士",
+          "artists": [
+            "Blue Jeans"
+          ],
+          "album": "母忘我系列 2 男女之間",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0273c127f82f15ef138477eb18",
+          "year": 1988,
+          "release_date": "1988",
+          "country": "HK",
+          "isrc": "HKA418800031",
+          "mbid": "94125088-6feb-4b76-b733-5efeea650626",
+          "duration_ms": 293066,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "2Xeye8JahmR3LmSRPrywG7",
+          "uri": "spotify:track:2Xeye8JahmR3LmSRPrywG7",
+          "url": "https://open.spotify.com/track/2Xeye8JahmR3LmSRPrywG7",
+          "name": "All Revved Up With No Place To Go - Live From The Beacon Theatre, New York, U.S.A./1995",
+          "artists": [
+            "Meat Loaf"
+          ],
+          "album": "Welcome To The Neighbourhood",
+          "cover": "https://i.scdn.co/image/ab67616d00001e026fe5282882cb14e14558f697",
+          "year": 2011,
+          "release_date": "2011-07-22",
+          "country": "AF",
+          "isrc": "GBAAA9400576",
+          "mbid": "a22875ae-d52d-47fd-8d49-7b2a28bf6b28",
+          "duration_ms": 407506,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "6tfIbO0PxJka5F3GF83z3e",
+          "uri": "spotify:track:6tfIbO0PxJka5F3GF83z3e",
+          "url": "https://open.spotify.com/track/6tfIbO0PxJka5F3GF83z3e",
+          "name": "Bang - Extended Version; 2012 Remaster",
+          "artists": [
+            "Blur"
+          ],
+          "album": "Leisure (Special Edition)",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02a355f0a8cd8324394ac166c0",
+          "year": 1991,
+          "release_date": "1991-07-29",
+          "country": "GB",
+          "isrc": "GBAYE1200520",
+          "mbid": "c3b91c5b-621d-4cc8-906f-b34396c59125",
+          "duration_ms": 265853,
+          "popularity": null,
+          "tags": [
+            "britpop",
+            "rock",
+            "alternative rock",
+            "indie",
+            "indie rock"
+          ]
+        },
+        {
+          "id": "4zQQv8pN2YqkKBb5sSw3St",
+          "uri": "spotify:track:4zQQv8pN2YqkKBb5sSw3St",
+          "url": "https://open.spotify.com/track/4zQQv8pN2YqkKBb5sSw3St",
+          "name": "Whose Side Are You On?",
+          "artists": [
+            "Matt Bianco"
+          ],
+          "album": "Never Ending 80's",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0257052c7139bf90974ac8308e",
+          "year": 1990,
+          "release_date": "1990",
+          "country": "DE",
+          "isrc": "GBAHS0500172",
+          "mbid": "24155282-6ea0-464f-ac73-2e7998b9ed77",
+          "duration_ms": 203893,
+          "popularity": null,
+          "tags": [
+            "jazz",
+            "pop",
+            "acid jazz",
+            "alternative rock",
+            "electronic"
+          ]
+        },
+        {
+          "id": "42GP0xKtkolBnmqQRvSllO",
+          "uri": "spotify:track:42GP0xKtkolBnmqQRvSllO",
+          "url": "https://open.spotify.com/track/42GP0xKtkolBnmqQRvSllO",
+          "name": "Welcome Home",
+          "artists": [
+            "Coheed and Cambria"
+          ],
+          "album": "Good Apollo I'm Burning Star IV Volume One: From Fear Through The Eyes Of Madness",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02b7ded75d35cf4364ba3f5267",
+          "year": 2005,
+          "release_date": "2005-09-20",
+          "country": "US",
+          "isrc": "USSM10504239",
+          "mbid": "09a1e5a5-fd97-486f-b83d-4b2d4f224e31",
+          "duration_ms": 374973,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "7bQlnx3lcowQsZqrSEuFNb",
+          "uri": "spotify:track:7bQlnx3lcowQsZqrSEuFNb",
+          "url": "https://open.spotify.com/track/7bQlnx3lcowQsZqrSEuFNb",
+          "name": "Sonata No. 11 in B Minor RV 79, Op. 1: I. Preludio. Andante",
+          "artists": [
+            "Antonio Vivaldi",
+            "L'Archicembalo"
+          ],
+          "album": "Vivaldi: Complete Sonatas for 2 Violins and B.C.",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02a254ed9bf9672490a93d8b8a",
+          "year": 2021,
+          "release_date": "2021-08-27",
+          "country": "XW",
+          "isrc": "NLY332100918",
+          "mbid": "0af43010-b3d6-49e9-982e-03d01e5acd8b",
+          "duration_ms": 307426,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "64lo5RLgn8vbELApV0iVhZ",
+          "uri": "spotify:track:64lo5RLgn8vbELApV0iVhZ",
+          "url": "https://open.spotify.com/track/64lo5RLgn8vbELApV0iVhZ",
+          "name": "Sunflower - Looper Version",
+          "artists": [
+            "Seiji Igusa"
+          ],
+          "album": "Mellow Songs",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0259a61d7adfc8c06dabf685d3",
+          "year": 2020,
+          "release_date": "2020-03-12",
+          "country": "AF",
+          "isrc": "TCJPK2064948",
+          "mbid": "968724a7-7450-4de5-ad40-52a4481c89ab",
+          "duration_ms": 293067,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "37O5phPvMfJZBIscgXlw4a",
+          "uri": "spotify:track:37O5phPvMfJZBIscgXlw4a",
+          "url": "https://open.spotify.com/track/37O5phPvMfJZBIscgXlw4a",
+          "name": "Darker Still",
+          "artists": [
+            "Parkway Drive"
+          ],
+          "album": "Darker Still",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02e4551f6b8bdde8aaeaed85cd",
+          "year": 2022,
+          "release_date": "2022-09-09",
+          "country": "DZ",
+          "isrc": "USEP42215005",
+          "mbid": "5b280be9-075d-4aa8-9527-b4d85a4060b6",
+          "duration_ms": 410773,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "4SHGsWd9bBFTgIoeSdIQJ4",
+          "uri": "spotify:track:4SHGsWd9bBFTgIoeSdIQJ4",
+          "url": "https://open.spotify.com/track/4SHGsWd9bBFTgIoeSdIQJ4",
+          "name": "Musician (It's Not an Easy Life)",
+          "artists": [
+            "Silver"
+          ],
+          "album": "Silver",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0251d98ff76da5ca1f82c8cbc8",
+          "year": 1976,
+          "release_date": "1976",
+          "country": "GB",
+          "isrc": "USAR17600173",
+          "mbid": "a49cf26b-df82-48d3-a59b-10fedab1e5fc",
+          "duration_ms": 288853,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "1kzCo5RIir1RtbelkQFb6d",
+          "uri": "spotify:track:1kzCo5RIir1RtbelkQFb6d",
+          "url": "https://open.spotify.com/track/1kzCo5RIir1RtbelkQFb6d",
+          "name": "Voodoo King Blues (with James Fraser & Joel Sattler)",
+          "artists": [
+            "Zippy Kid"
+          ],
+          "album": "Voodoo King Blues (with James Fraser & Joel Sattler)",
+          "cover": "https://i.scdn.co/image/ab67616d00001e022c90af53fc30b5a5c1a717d2",
+          "year": 2014,
+          "release_date": "2014-09-22",
+          "country": "AF",
+          "isrc": "USE830949721",
+          "mbid": "04135dec-d5c5-45c7-aa33-113cce6b3387",
+          "duration_ms": 363728,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "6oVNw7EGqSRdJi1x63pQi9",
+          "uri": "spotify:track:6oVNw7EGqSRdJi1x63pQi9",
+          "url": "https://open.spotify.com/track/6oVNw7EGqSRdJi1x63pQi9",
+          "name": "You and the Night and the Music",
+          "artists": [
+            "Jim Snidero"
+          ],
+          "album": "Standards + Plus",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02c6dffcdc0e5f3e5165d35af0",
+          "year": 1997,
+          "release_date": "1997",
+          "country": "US",
+          "isrc": "USYND0700276",
+          "mbid": "9abe0122-71f0-4b0e-a512-84ab0311947d",
+          "duration_ms": 415000,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "6ZcptSWYkxZd4vOMw4otYw",
+          "uri": "spotify:track:6ZcptSWYkxZd4vOMw4otYw",
+          "url": "https://open.spotify.com/track/6ZcptSWYkxZd4vOMw4otYw",
+          "name": "Coulibaly",
+          "artists": [
+            "Amadou & Mariam"
+          ],
+          "album": "Dimanche à Bamako",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02327e9ad7b605baf87dbb03ba",
+          "year": 2004,
+          "release_date": "2004-08-02",
+          "country": "AU",
+          "isrc": "FR91P0400030",
+          "mbid": "d1905306-2540-4104-8887-37d0662b2812",
+          "duration_ms": 198266,
+          "popularity": null,
+          "tags": [
+            "african",
+            "afrobeat",
+            "traditional"
+          ]
+        },
+        {
+          "id": "5e5JN8MC7wlIL4yCqhGpBw",
+          "uri": "spotify:track:5e5JN8MC7wlIL4yCqhGpBw",
+          "url": "https://open.spotify.com/track/5e5JN8MC7wlIL4yCqhGpBw",
+          "name": "Bei Dir",
+          "artists": [
+            "CRO"
+          ],
+          "album": "Whatever (Maxi Edition)",
+          "cover": "https://i.scdn.co/image/ab67616d00001e027fd86bc39653d1115cdae6a4",
+          "year": 2013,
+          "release_date": "2013-07-05",
+          "country": "DZ",
+          "isrc": "DEW921300234",
+          "mbid": "f5548935-eede-469a-9fd7-883480e06d28",
+          "duration_ms": 139604,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "2r6mdPuHeIMppalpVFHZi6",
+          "uri": "spotify:track:2r6mdPuHeIMppalpVFHZi6",
+          "url": "https://open.spotify.com/track/2r6mdPuHeIMppalpVFHZi6",
+          "name": "(We Got) Telepathy",
+          "artists": [
+            "Al Jarreau"
+          ],
+          "album": "L Is for Lover",
+          "cover": "https://i.scdn.co/image/ab67616d00001e025019dfc4e52281d32ad0e14e",
+          "year": 1986,
+          "release_date": "1986",
+          "country": "US",
+          "isrc": "USRH10801311",
+          "mbid": "ed58bc37-fffc-49bd-89c7-5ba2be120359",
+          "duration_ms": 266000,
+          "popularity": null,
+          "tags": [
+            "jazz",
+            "jazz pop",
+            "jazz-funk",
+            "pop soul"
+          ]
+        },
+        {
+          "id": "29n597ZkbiUIqVzgIP4EbC",
+          "uri": "spotify:track:29n597ZkbiUIqVzgIP4EbC",
+          "url": "https://open.spotify.com/track/29n597ZkbiUIqVzgIP4EbC",
+          "name": "Rotor Rooter - Live",
+          "artists": [
+            "Erwin Lehn Big Band"
+          ],
+          "album": "Heidelberger Jazz Tage 72 (The Authentic Live Recording)",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02d2d8f84518f0686aec2f7698",
+          "year": 1973,
+          "release_date": "1973",
+          "country": "DE",
+          "isrc": "DEPI81503324",
+          "mbid": "c556843b-2b03-42e7-8e8a-2f8718b43c72",
+          "duration_ms": 346845,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "1ilHCYJ0Bqh31dK6KpksuO",
+          "uri": "spotify:track:1ilHCYJ0Bqh31dK6KpksuO",
+          "url": "https://open.spotify.com/track/1ilHCYJ0Bqh31dK6KpksuO",
+          "name": "Dream Of The Archer - Live At The Backstage, Seattle, WA./1994",
+          "artists": [
+            "Heart"
+          ],
+          "album": "The Road Home",
+          "cover": "https://i.scdn.co/image/ab67616d00001e023796dadf93e88979293e2021",
+          "year": 1995,
+          "release_date": "1995-08-09",
+          "country": "JP",
+          "isrc": "USCA29501002",
+          "mbid": "ff985900-1bac-4a1b-ab92-92c197e3cd58",
+          "duration_ms": 349533,
+          "popularity": null,
+          "tags": [
+            "hard rock",
+            "rock"
+          ]
+        },
+        {
+          "id": "2UIdfW0uK6gFeiPbz4KPx6",
+          "uri": "spotify:track:2UIdfW0uK6gFeiPbz4KPx6",
+          "url": "https://open.spotify.com/track/2UIdfW0uK6gFeiPbz4KPx6",
+          "name": "Cold Blooded",
+          "artists": [
+            "Rick James"
+          ],
+          "album": "Love Funk",
+          "cover": "https://i.scdn.co/image/ab67616d00001e021bc33ae945339b6cc106cf59",
+          "year": 1983,
+          "release_date": "1983-08-05",
+          "country": "US",
+          "isrc": "USMO18300056",
+          "mbid": "b9b3f53d-0725-41a3-b577-8acbf20c90e3",
+          "duration_ms": 356360,
+          "popularity": null,
+          "tags": [
+            "funk",
+            "soul",
+            "pop",
+            "r&b",
+            "classic soul"
+          ]
+        },
+        {
+          "id": "1frDA1Z0aIjFAEhLiUUMFz",
+          "uri": "spotify:track:1frDA1Z0aIjFAEhLiUUMFz",
+          "url": "https://open.spotify.com/track/1frDA1Z0aIjFAEhLiUUMFz",
+          "name": "Everytime We Say Goodbye",
+          "artists": [
+            "Betty Carter"
+          ],
+          "album": "Whatever Happened To Love?",
+          "cover": "https://i.scdn.co/image/ab67616d00001e026b50cae4a1e90582713ed4b3",
+          "year": 1990,
+          "release_date": "1990",
+          "country": "US",
+          "isrc": "USF068225050",
+          "mbid": "60c99c50-fc5c-4822-8af7-59f025725186",
+          "duration_ms": 348146,
+          "popularity": null,
+          "tags": [
+            "jazz",
+            "jazz vocals",
+            "jazz: jazz vocals",
+            "vocal jazz"
+          ]
+        },
+        {
+          "id": "5LNHkP7yYKHlkp4LNFJjU8",
+          "uri": "spotify:track:5LNHkP7yYKHlkp4LNFJjU8",
+          "url": "https://open.spotify.com/track/5LNHkP7yYKHlkp4LNFJjU8",
+          "name": "Spider-Punk (Hobie Brown)",
+          "artists": [
+            "Daniel Pemberton"
+          ],
+          "album": "Spider-Man: Across the Spider-Verse (Original Score)",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0229b94c1a0668cc1cb6d61b95",
+          "year": 2023,
+          "release_date": "2023-06-02",
+          "country": "AF",
+          "isrc": "US4DG2300418",
+          "mbid": "96daa32d-51b0-40f7-af59-d5be5ca672a5",
+          "duration_ms": 129946,
+          "popularity": null,
+          "tags": []
+        }
+      ]
+    },
     {
       "date": "2026-12-25",
       "updated_at_kst": "2026-12-25T18:43:06+09:00",
