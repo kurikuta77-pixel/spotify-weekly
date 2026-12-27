@@ -1,7 +1,615 @@
 {
   "version": 2,
-  "updated_at_kst": "2026-12-26T11:05:33+09:00",
+  "updated_at_kst": "2026-12-27T11:14:47+09:00",
   "days": [
+    {
+      "date": "2026-12-27",
+      "updated_at_kst": "2026-12-27T11:14:47+09:00",
+      "source": "MusicBrainz 100% Random Draw",
+      "count": 30,
+      "tracks": [
+        {
+          "id": "2UgAQHmE3E6gP7JtuniEMF",
+          "uri": "spotify:track:2UgAQHmE3E6gP7JtuniEMF",
+          "url": "https://open.spotify.com/track/2UgAQHmE3E6gP7JtuniEMF",
+          "name": "The Raven",
+          "artists": [
+            "Lesley Rae Dowling"
+          ],
+          "album": "Lesley Rae Dowling",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02096de47b9c8c7c6f385e4ada",
+          "year": 1981,
+          "release_date": "1981",
+          "country": "NL",
+          "isrc": "DEG851100899",
+          "mbid": "9bd1b126-9cb8-4615-8c61-02d164113c0d",
+          "duration_ms": 156813,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "0bkaNj3JcdBjbkTFvivnfJ",
+          "uri": "spotify:track:0bkaNj3JcdBjbkTFvivnfJ",
+          "url": "https://open.spotify.com/track/0bkaNj3JcdBjbkTFvivnfJ",
+          "name": "Shock! - Extended Mix",
+          "artists": [
+            "Neja"
+          ],
+          "album": "Shock!",
+          "cover": "https://i.scdn.co/image/ab67616d00001e029d537237612afc0e7afa6f3b",
+          "year": 1998,
+          "release_date": "1998",
+          "country": "IT",
+          "isrc": "ITQ039800055",
+          "mbid": "be1fa8a0-57b0-4bb6-9d2b-5fe62a6536ef",
+          "duration_ms": 346240,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "3ZjJh0AOchDYaQ67jsExDC",
+          "uri": "spotify:track:3ZjJh0AOchDYaQ67jsExDC",
+          "url": "https://open.spotify.com/track/3ZjJh0AOchDYaQ67jsExDC",
+          "name": "Easy Living",
+          "artists": [
+            "George Benson"
+          ],
+          "album": "George Benson & Jack McDuff [2-fer]",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02e6c453c1ab7c6b4a726f78ad",
+          "year": 1977,
+          "release_date": "1977",
+          "country": "AD",
+          "isrc": "USFI86400043",
+          "mbid": "32baeba2-7cd3-4b64-9928-2e89169a292c",
+          "duration_ms": 399266,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "3zIJabVPbZ4mpl1b98vzTF",
+          "uri": "spotify:track:3zIJabVPbZ4mpl1b98vzTF",
+          "url": "https://open.spotify.com/track/3zIJabVPbZ4mpl1b98vzTF",
+          "name": "Nuit de folie",
+          "artists": [
+            "Didier Super"
+          ],
+          "album": "La merde des autres",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02d3fb813455651c00d0866fac",
+          "year": 2009,
+          "release_date": "2009-10-19",
+          "country": "FR",
+          "isrc": "DGA062016872",
+          "mbid": "7558a7de-275b-47aa-804c-1feb5f233fb6",
+          "duration_ms": 190328,
+          "popularity": null,
+          "tags": [
+            "punk",
+            "rock"
+          ]
+        },
+        {
+          "id": "7DUbopbY0bwdM06Wk6RDhH",
+          "uri": "spotify:track:7DUbopbY0bwdM06Wk6RDhH",
+          "url": "https://open.spotify.com/track/7DUbopbY0bwdM06Wk6RDhH",
+          "name": "Under the Wings Of",
+          "artists": [
+            "Frontier Scouts"
+          ],
+          "album": "Amateurism 1980-87",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02c0f296e7c35a012518c942bb",
+          "year": 1983,
+          "release_date": "1983",
+          "country": "AU",
+          "isrc": "AUCI19902810",
+          "mbid": "5f0a7c6e-1aa9-440d-9de2-d3fffccd51d8",
+          "duration_ms": 229493,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "7fOLUmk19tTV9XgY2AYdup",
+          "uri": "spotify:track:7fOLUmk19tTV9XgY2AYdup",
+          "url": "https://open.spotify.com/track/7fOLUmk19tTV9XgY2AYdup",
+          "name": "So Far Out To Sea",
+          "artists": [
+            "Chicane"
+          ],
+          "album": "Giants",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02c0b61eb6b29594c81b8bcf17",
+          "year": 2010,
+          "release_date": "2010-08-06",
+          "country": "AF",
+          "isrc": "GBRDU1000013",
+          "mbid": "f1e5f7d0-e117-4c71-b2a0-2a71d99781d0",
+          "duration_ms": 336442,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "0QSVjroiPBXim8IeZNbMpA",
+          "uri": "spotify:track:0QSVjroiPBXim8IeZNbMpA",
+          "url": "https://open.spotify.com/track/0QSVjroiPBXim8IeZNbMpA",
+          "name": "Overweight Poesy",
+          "artists": [
+            "Igorrr"
+          ],
+          "album": "Spirituality and Distortion",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02bee3918143b9d6e5571239b4",
+          "year": 2020,
+          "release_date": "2020-03-27",
+          "country": "NL",
+          "isrc": "USMBR1913992",
+          "mbid": "230c3e3e-1ab8-4805-993c-c4aac760315a",
+          "duration_ms": 350066,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "5kgjvHmLZT7JDz1Hww9naF",
+          "uri": "spotify:track:5kgjvHmLZT7JDz1Hww9naF",
+          "url": "https://open.spotify.com/track/5kgjvHmLZT7JDz1Hww9naF",
+          "name": "Walking In Memphis",
+          "artists": [
+            "Cher"
+          ],
+          "album": "90s Pop Hits",
+          "cover": "https://i.scdn.co/image/ab67616d00001e028d8ca5c846224250621f1da9",
+          "year": 1995,
+          "release_date": "1995-10-05",
+          "country": "GB",
+          "isrc": "GBAHT9500590",
+          "mbid": "2a198833-0dba-4e9e-87ce-4e6cd3fe54b1",
+          "duration_ms": 235493,
+          "popularity": null,
+          "tags": [
+            "pop",
+            "soft rock",
+            "ballad",
+            "contemporary pop/rock",
+            "disco"
+          ]
+        },
+        {
+          "id": "18aXDvbuzeti3PDp2p3jpx",
+          "uri": "spotify:track:18aXDvbuzeti3PDp2p3jpx",
+          "url": "https://open.spotify.com/track/18aXDvbuzeti3PDp2p3jpx",
+          "name": "小鎮",
+          "artists": [
+            "Lowell Lo"
+          ],
+          "album": "小鎮",
+          "cover": "https://i.scdn.co/image/ab67616d00001e022079ef8ac0c3c82ca603c85e",
+          "year": 1983,
+          "release_date": "1983",
+          "country": "HK",
+          "isrc": "HKB128301018",
+          "mbid": "c82d3724-bb6b-4d91-9c08-3d2218c2ba6a",
+          "duration_ms": 247920,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "2SHRGbFTFHcJMmrbUCdyoe",
+          "uri": "spotify:track:2SHRGbFTFHcJMmrbUCdyoe",
+          "url": "https://open.spotify.com/track/2SHRGbFTFHcJMmrbUCdyoe",
+          "name": "Kulleritova",
+          "artists": [
+            "Garmarna"
+          ],
+          "album": "Vittrad",
+          "cover": "https://i.scdn.co/image/ab67616d00001e021ed990820556fbbf87241af0",
+          "year": 1994,
+          "release_date": "1994-04-18",
+          "country": "US",
+          "isrc": "SELIA9402040",
+          "mbid": "678cb0aa-4e48-4767-a1e5-f6fd7f538f8d",
+          "duration_ms": 55826,
+          "popularity": null,
+          "tags": [
+            "folk",
+            "medieval"
+          ]
+        },
+        {
+          "id": "5DDJf23zKdvpWBA2KmgyPW",
+          "uri": "spotify:track:5DDJf23zKdvpWBA2KmgyPW",
+          "url": "https://open.spotify.com/track/5DDJf23zKdvpWBA2KmgyPW",
+          "name": "Płoną góry, płoną lasy",
+          "artists": [
+            "Czerwone Gitary"
+          ],
+          "album": "Najwieksze Przeboje Czerwonych Gitar",
+          "cover": "https://i.scdn.co/image/ab67616d00001e029ca603f536ab7916419425b3",
+          "year": 1971,
+          "release_date": "1971-05-17",
+          "country": "XW",
+          "isrc": "PLA247114598",
+          "mbid": "1ce71287-7006-43ed-976b-2b0b916dc688",
+          "duration_ms": 243866,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "7E5OLMmc40xvlbtTcRZkjL",
+          "uri": "spotify:track:7E5OLMmc40xvlbtTcRZkjL",
+          "url": "https://open.spotify.com/track/7E5OLMmc40xvlbtTcRZkjL",
+          "name": "The City",
+          "artists": [
+            "Palehound"
+          ],
+          "album": "Black Friday",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02e318eb04c3900099e863ad62",
+          "year": 2019,
+          "release_date": "2019-06-07",
+          "country": "US",
+          "isrc": "US3R41938611",
+          "mbid": "fcc14387-25ff-4e33-901d-daef72dea894",
+          "duration_ms": 148023,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "5wIq7r812enHxSTMV6gEJC",
+          "uri": "spotify:track:5wIq7r812enHxSTMV6gEJC",
+          "url": "https://open.spotify.com/track/5wIq7r812enHxSTMV6gEJC",
+          "name": "Going On",
+          "artists": [
+            "ALIBI Music"
+          ],
+          "album": "Methodic Pulses",
+          "cover": "https://i.scdn.co/image/ab67616d00001e024086bb34f1967cca1917cb37",
+          "year": 2020,
+          "release_date": "2020-03-09",
+          "country": "AF",
+          "isrc": "QZHXT2034789",
+          "mbid": "82d9bf10-acd7-42f8-88f2-25232ce38535",
+          "duration_ms": 163000,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "4ZsWtw7WOZPbZnLcRu8DtK",
+          "uri": "spotify:track:4ZsWtw7WOZPbZnLcRu8DtK",
+          "url": "https://open.spotify.com/track/4ZsWtw7WOZPbZnLcRu8DtK",
+          "name": "At The Rainbow's End",
+          "artists": [
+            "Labyrinth"
+          ],
+          "album": "In The Vanishing Echoes Of Goodbye",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02881a7ee5f8efa3081717ecfa",
+          "year": 2025,
+          "release_date": "2025-01-24",
+          "country": "IT",
+          "isrc": "ITG272400945",
+          "mbid": "ec19b60a-1238-4813-9374-14ce04713d07",
+          "duration_ms": 310379,
+          "popularity": null,
+          "tags": [
+            "power metal",
+            "progressive metal",
+            "rock"
+          ]
+        },
+        {
+          "id": "4DvuXVrffrerPGBTyJxaIJ",
+          "uri": "spotify:track:4DvuXVrffrerPGBTyJxaIJ",
+          "url": "https://open.spotify.com/track/4DvuXVrffrerPGBTyJxaIJ",
+          "name": "Attica State - Remastered 2010",
+          "artists": [
+            "John Lennon",
+            "Yoko Ono"
+          ],
+          "album": "Sometime In New York City",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02af53cb3e5e088dea0f0b0e8e",
+          "year": 1972,
+          "release_date": "1972-09-15",
+          "country": "GB",
+          "isrc": "GBAYE1000797",
+          "mbid": "3be9aaf9-a477-4994-8de8-c4bc89350c14",
+          "duration_ms": 176666,
+          "popularity": null,
+          "tags": [
+            "classic rock",
+            "rock",
+            "pop",
+            "pop rock",
+            "psychedelic rock"
+          ]
+        },
+        {
+          "id": "62N0ajQoa2laEsVRh1dZXO",
+          "uri": "spotify:track:62N0ajQoa2laEsVRh1dZXO",
+          "url": "https://open.spotify.com/track/62N0ajQoa2laEsVRh1dZXO",
+          "name": "Variations on a Theme by Joseph Haydn, Op. 56a (St. Antoni): Variation II: Piu vivace",
+          "artists": [
+            "Johannes Brahms",
+            "London Symphony Orchestra",
+            "Michael Tilson Thomas"
+          ],
+          "album": "Music For You: Brahms: Variations on a Theme by Joseph Haydn, Ouvertures, Hungarian Dances",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0285ff655086f6656055b4e1eb",
+          "year": 1992,
+          "release_date": "1992-01-10",
+          "country": "XW",
+          "isrc": "USSM19925515",
+          "mbid": "b55cc44a-c26a-431a-80af-1ecc4de63e2c",
+          "duration_ms": 57133,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "6euU5I8fTMuGERIAnvhmaQ",
+          "uri": "spotify:track:6euU5I8fTMuGERIAnvhmaQ",
+          "url": "https://open.spotify.com/track/6euU5I8fTMuGERIAnvhmaQ",
+          "name": "Ya No Quiero Volver Con Usted",
+          "artists": [
+            "Juan Gabriel"
+          ],
+          "album": "Todo",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02dfb11156d2cb269ecec351ec",
+          "year": 1983,
+          "release_date": "1983-06",
+          "country": "MX",
+          "isrc": "MXF018300117",
+          "mbid": "e062f730-8d20-48ad-aa49-713ce1c50937",
+          "duration_ms": 148520,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "1AVooRuiqfZeqakKtQL2yi",
+          "uri": "spotify:track:1AVooRuiqfZeqakKtQL2yi",
+          "url": "https://open.spotify.com/track/1AVooRuiqfZeqakKtQL2yi",
+          "name": "Cathedral",
+          "artists": [
+            "Gábor Gadó Quartet"
+          ],
+          "album": "Orthodoxia",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02a4667981c6217e85825bc85d",
+          "year": 2002,
+          "release_date": "2002",
+          "country": "HU",
+          "isrc": "HUA150608306",
+          "mbid": "8af22b46-79d1-487c-8a32-841209e1465f",
+          "duration_ms": 360146,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "1MhQa4DQm9qCMVpCejLLEE",
+          "uri": "spotify:track:1MhQa4DQm9qCMVpCejLLEE",
+          "url": "https://open.spotify.com/track/1MhQa4DQm9qCMVpCejLLEE",
+          "name": "Stresstest [Mix Cut] - John Askew Remix",
+          "artists": [
+            "John O'Callaghan",
+            "John Askew"
+          ],
+          "album": "Armada Trance, Vol. 14 (Mixed Version) [36 Trance Hits In The Mix]",
+          "cover": "https://i.scdn.co/image/ab67616d00001e025c8f0d770177ab180eaf15d1",
+          "year": 2012,
+          "release_date": "2012-03-16",
+          "country": "NL",
+          "isrc": "NLF711201733",
+          "mbid": "e6a7af4e-0ec1-4c16-959b-379681a6924f",
+          "duration_ms": 366319,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "3bcJeNWC9IZgKUwIUUa5ck",
+          "uri": "spotify:track:3bcJeNWC9IZgKUwIUUa5ck",
+          "url": "https://open.spotify.com/track/3bcJeNWC9IZgKUwIUUa5ck",
+          "name": "IT WAS YESTERDAY TODAY",
+          "artists": [
+            "フィフィ・ザ・フリー"
+          ],
+          "album": "SOFTROCK DRIVIN' - Utsukushii Hoshi",
+          "cover": "https://i.scdn.co/image/ab67616d00001e022f8369619f95e70adc1f0624",
+          "year": 2006,
+          "release_date": "2006-11-29",
+          "country": "JP",
+          "isrc": "JPAL09604240",
+          "mbid": "f5d08698-d646-4157-822b-85daa0a21123",
+          "duration_ms": 128666,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "2b6gxIalv2HHhzsNfti6EF",
+          "uri": "spotify:track:2b6gxIalv2HHhzsNfti6EF",
+          "url": "https://open.spotify.com/track/2b6gxIalv2HHhzsNfti6EF",
+          "name": "緊緊相繫",
+          "artists": [
+            "City Girls"
+          ],
+          "album": "不見不散",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02f429459b3b7c1530f3016679",
+          "year": 1990,
+          "release_date": "1990-03",
+          "country": "TW",
+          "isrc": "TWA119000702",
+          "mbid": "2e1d52a8-e00b-48f9-96e3-a0df81f316f7",
+          "duration_ms": 267440,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "00k6PeW7t3aU01bz5Td1VI",
+          "uri": "spotify:track:00k6PeW7t3aU01bz5Td1VI",
+          "url": "https://open.spotify.com/track/00k6PeW7t3aU01bz5Td1VI",
+          "name": "Live Every Second",
+          "artists": [
+            "Tokio Hotel"
+          ],
+          "album": "Scream",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0278f7404a4a3c29b76ec5feba",
+          "year": 2007,
+          "release_date": "2007-01-01",
+          "country": "CA",
+          "isrc": "DEUM70706611",
+          "mbid": "7cc254b4-57e7-4628-b506-e384ff4dd3dd",
+          "duration_ms": 229413,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "0MDXSQ4gWGXeucvV1lljWs",
+          "uri": "spotify:track:0MDXSQ4gWGXeucvV1lljWs",
+          "url": "https://open.spotify.com/track/0MDXSQ4gWGXeucvV1lljWs",
+          "name": "Tear The Roof Off",
+          "artists": [
+            "Axel F. feat. Marvwon",
+            "Marv Won",
+            "Axel F"
+          ],
+          "album": "Theme Music",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0242815b0fa09e2dce763cfd15",
+          "year": 2014,
+          "release_date": "2014-11-25",
+          "country": "US",
+          "isrc": "US6680913078",
+          "mbid": "4a0aa69b-93de-475a-9d65-08a4c4b96a1e",
+          "duration_ms": 187757,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "0kUoWgVoWI91yLjWnHvwUI",
+          "uri": "spotify:track:0kUoWgVoWI91yLjWnHvwUI",
+          "url": "https://open.spotify.com/track/0kUoWgVoWI91yLjWnHvwUI",
+          "name": "After Eleven - 2015 Remaster",
+          "artists": [
+            "Laurens van Rooyen"
+          ],
+          "album": "The Romantic Piano (2015 Remaster)",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02d4d095a2f573a9ad326d85bf",
+          "year": 1994,
+          "release_date": "1994",
+          "country": "NL",
+          "isrc": "NLH9T1500006",
+          "mbid": "81c1c7c6-2596-487f-8b68-881d2a090305",
+          "duration_ms": 247910,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "2MO70Bfxe86w1ghX6IxEBS",
+          "uri": "spotify:track:2MO70Bfxe86w1ghX6IxEBS",
+          "url": "https://open.spotify.com/track/2MO70Bfxe86w1ghX6IxEBS",
+          "name": "Sea of Light",
+          "artists": [
+            "Ghastly"
+          ],
+          "album": "Mercurial Passages",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02ffbf5636ce9416d81c010258",
+          "year": 2021,
+          "release_date": "2021-05-28",
+          "country": "AL",
+          "isrc": "USJE72114403",
+          "mbid": "862aa9b1-16de-4819-ba04-3d3e9ad1e878",
+          "duration_ms": 281146,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "78LqmIWXVq8ciksnMMtIWq",
+          "uri": "spotify:track:78LqmIWXVq8ciksnMMtIWq",
+          "url": "https://open.spotify.com/track/78LqmIWXVq8ciksnMMtIWq",
+          "name": "Times Is Drawing Nigh",
+          "artists": [
+            "Ras Michael and The Sons Of Negus"
+          ],
+          "album": "Love Thy Neighbour",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02faf7b7a6754bbb2d147aeef5",
+          "year": 1979,
+          "release_date": "1979",
+          "country": "US",
+          "isrc": "USA560812034",
+          "mbid": "a85ccf26-2cfe-4020-886f-d04ac2fd6e3f",
+          "duration_ms": 318906,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "2NTPP2iMqcnQMIiSQ7W0oF",
+          "uri": "spotify:track:2NTPP2iMqcnQMIiSQ7W0oF",
+          "url": "https://open.spotify.com/track/2NTPP2iMqcnQMIiSQ7W0oF",
+          "name": "Feel My Need",
+          "artists": [
+            "Clout"
+          ],
+          "album": "You've Got All Of Me",
+          "cover": "https://i.scdn.co/image/ab67616d00001e022362f74c0a87370c52d36c5b",
+          "year": 1978,
+          "release_date": "1978",
+          "country": "DE",
+          "isrc": "NLS241800171",
+          "mbid": "386f9e37-6f72-45ed-af20-b0a67ba32193",
+          "duration_ms": 233638,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "7ic8cO0SYfphxsvkKjN384",
+          "uri": "spotify:track:7ic8cO0SYfphxsvkKjN384",
+          "url": "https://open.spotify.com/track/7ic8cO0SYfphxsvkKjN384",
+          "name": "Improvisation",
+          "artists": [
+            "Walter Chappuis"
+          ],
+          "album": "In Praise of the Alphorn",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02363adb91927d2c4582a1580f",
+          "year": 1976,
+          "release_date": "1976",
+          "country": "CH",
+          "isrc": "USA560675589",
+          "mbid": "2b5d805a-e56e-48d3-bf4f-9dd51af063d4",
+          "duration_ms": 59027,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "7sTQFAe39EKFsmBgEbhZfD",
+          "uri": "spotify:track:7sTQFAe39EKFsmBgEbhZfD",
+          "url": "https://open.spotify.com/track/7sTQFAe39EKFsmBgEbhZfD",
+          "name": "Mutiny - 2017 Remaster",
+          "artists": [
+            "Running Wild"
+          ],
+          "album": "Port Royal (Expanded Version - 2017 Remaster)",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02f0dd81f4b572bc2e92a1ca24",
+          "year": 1988,
+          "release_date": "1988-09-16",
+          "country": "DE",
+          "isrc": "GB5KW1701820",
+          "mbid": "e8268105-7ad8-44d6-9a45-35fe54c74f22",
+          "duration_ms": 267413,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "5lkQkN1AYEqBhcUXHzXwZm",
+          "uri": "spotify:track:5lkQkN1AYEqBhcUXHzXwZm",
+          "url": "https://open.spotify.com/track/5lkQkN1AYEqBhcUXHzXwZm",
+          "name": "Silent Treatment",
+          "artists": [
+            "Earl Thomas Conley"
+          ],
+          "album": "Fire & Smoke",
+          "cover": "https://i.scdn.co/image/ab67616d00001e020539294f2e2cbddfaed37a83",
+          "year": 1981,
+          "release_date": "1981",
+          "country": "US",
+          "isrc": "USRN11500560",
+          "mbid": "58fda196-8449-4105-aa2a-1c6938fa39b2",
+          "duration_ms": 191466,
+          "popularity": null,
+          "tags": [
+            "country pop"
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-26",
       "updated_at_kst": "2026-12-26T11:05:33+09:00",
