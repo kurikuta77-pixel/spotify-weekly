@@ -1,7 +1,644 @@
 {
   "version": 2,
-  "updated_at_kst": "2026-12-27T11:14:47+09:00",
+  "updated_at_kst": "2026-12-28T12:29:04+09:00",
   "days": [
+    {
+      "date": "2026-12-28",
+      "updated_at_kst": "2026-12-28T12:29:04+09:00",
+      "source": "MusicBrainz 100% Random Draw",
+      "count": 30,
+      "tracks": [
+        {
+          "id": "1V15umtKJkIoaj9cbX2eAM",
+          "uri": "spotify:track:1V15umtKJkIoaj9cbX2eAM",
+          "url": "https://open.spotify.com/track/1V15umtKJkIoaj9cbX2eAM",
+          "name": "Mazurka No. 48 in C Major, Op. 68 No. 1: Vivace (II)",
+          "artists": [
+            "Frédéric Chopin",
+            "Arturo Benedetti Michelangeli"
+          ],
+          "album": "\"Cadenza - Classical Essentials\"",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0223b187352bb9e329fdea7faa",
+          "year": 1972,
+          "release_date": "1972",
+          "country": "FR",
+          "isrc": "DEF057100400",
+          "mbid": "a4516542-0416-4125-a560-c0e7a39c1cfd",
+          "duration_ms": 90560,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "02OSjpMop27BLNBUBfOxRK",
+          "uri": "spotify:track:02OSjpMop27BLNBUBfOxRK",
+          "url": "https://open.spotify.com/track/02OSjpMop27BLNBUBfOxRK",
+          "name": "For Earth Below - 2025 Remaster",
+          "artists": [
+            "Robin Trower"
+          ],
+          "album": "For Earth Below [50th Anniversary Edition]",
+          "cover": "https://i.scdn.co/image/ab67616d00001e023cee5d722c8eabd7e808f0d6",
+          "year": 1975,
+          "release_date": "1975-02",
+          "country": "US",
+          "isrc": "UKKP22500418",
+          "mbid": "9f971795-8401-4c62-bd3b-2b82100382ed",
+          "duration_ms": 366173,
+          "popularity": null,
+          "tags": [
+            "classic rock",
+            "blues rock",
+            "hard rock",
+            "progressive rock",
+            "rock"
+          ]
+        },
+        {
+          "id": "558Ylqdr7h3ySegJyDnfnk",
+          "uri": "spotify:track:558Ylqdr7h3ySegJyDnfnk",
+          "url": "https://open.spotify.com/track/558Ylqdr7h3ySegJyDnfnk",
+          "name": "Der ligger to hoser",
+          "artists": [
+            "Niels Hausgaard"
+          ],
+          "album": "Han Tog Realen Med",
+          "cover": "https://i.scdn.co/image/ab67616d00001e021240467a1136abea838e9a2d",
+          "year": 1983,
+          "release_date": "1983",
+          "country": "DK",
+          "isrc": "DKABA1000038",
+          "mbid": "871a30cd-5b30-4cf1-8a5d-06dd95099e67",
+          "duration_ms": 127733,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "6aiTHgZXPBs57ezS7KmmZx",
+          "uri": "spotify:track:6aiTHgZXPBs57ezS7KmmZx",
+          "url": "https://open.spotify.com/track/6aiTHgZXPBs57ezS7KmmZx",
+          "name": "Irving Berlin Medley - Live at Carnegie Hall, New York, NY - 9/20/84",
+          "artists": [
+            "Peter Allen"
+          ],
+          "album": "Peter Allen Captured Live at Carnegie Hall",
+          "cover": "https://i.scdn.co/image/ab67616d00001e021503afcc66bc25ae33978d56",
+          "year": 1985,
+          "release_date": "1985",
+          "country": "US",
+          "isrc": "USAR18500011",
+          "mbid": "3c125e3b-387f-4c86-9e76-b22c365bbb27",
+          "duration_ms": 173426,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "1VOOxKabS0wkXqBzRy6dkA",
+          "uri": "spotify:track:1VOOxKabS0wkXqBzRy6dkA",
+          "url": "https://open.spotify.com/track/1VOOxKabS0wkXqBzRy6dkA",
+          "name": "Feeling Like I Wanna Cry",
+          "artists": [
+            "Ane Brun"
+          ],
+          "album": "After The Great Storm",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02bdb7f66a8790c6549cbab03c",
+          "year": 2020,
+          "release_date": "2020-04-17",
+          "country": "AF",
+          "isrc": "SEVVQ2000104",
+          "mbid": "c20c0651-f1f0-408e-800c-f9d30428f41d",
+          "duration_ms": 248951,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "6C1dOFvC82R4EEaRddNtNW",
+          "uri": "spotify:track:6C1dOFvC82R4EEaRddNtNW",
+          "url": "https://open.spotify.com/track/6C1dOFvC82R4EEaRddNtNW",
+          "name": "45 Seconds Of Ecstasy",
+          "artists": [
+            "Meat Loaf"
+          ],
+          "album": "Welcome To The Neighbourhood",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02121f535d2c43aab966ff78bf",
+          "year": 1995,
+          "release_date": "1995-10-30",
+          "country": "GB",
+          "isrc": "GBAAA9500147",
+          "mbid": "4e401841-e054-4e25-9833-e84e4cf7561b",
+          "duration_ms": 66780,
+          "popularity": null,
+          "tags": [
+            "hard rock",
+            "classic rock",
+            "rock",
+            "album rock",
+            "aor classic rock"
+          ]
+        },
+        {
+          "id": "0SjIyM5mHEAV6KpuL3Oznl",
+          "uri": "spotify:track:0SjIyM5mHEAV6KpuL3Oznl",
+          "url": "https://open.spotify.com/track/0SjIyM5mHEAV6KpuL3Oznl",
+          "name": "Back Against the Wall - Unpeeled",
+          "artists": [
+            "Cage The Elephant"
+          ],
+          "album": "Unpeeled",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0271ab374ece29e088dada2c6d",
+          "year": 2017,
+          "release_date": "2017-07-27",
+          "country": "US",
+          "isrc": "USRC11701305",
+          "mbid": "4c70e1a5-a64c-4eb0-92b7-2408f61c0dfb",
+          "duration_ms": 226816,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "362aL9JA3F4f3wZru96T8h",
+          "uri": "spotify:track:362aL9JA3F4f3wZru96T8h",
+          "url": "https://open.spotify.com/track/362aL9JA3F4f3wZru96T8h",
+          "name": "To Remember Me, Beloved / Countdown - From The Episode \"The Demon's Quest, Pt. 2\"",
+          "artists": [
+            "Harvey R. Cohen"
+          ],
+          "album": "Batman: The Animated Series, Vol. 5 (Original Soundtrack from the Warner Bros. Television Series)",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02db80a1314ca1460aa6ee0a50",
+          "year": 2014,
+          "release_date": "2014",
+          "country": "US",
+          "isrc": "USNLR1400562",
+          "mbid": "53875a21-95d1-4031-8bc1-90a9c4c8e056",
+          "duration_ms": 104293,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "4elvdDz9Ou5pkdeodGziuw",
+          "uri": "spotify:track:4elvdDz9Ou5pkdeodGziuw",
+          "url": "https://open.spotify.com/track/4elvdDz9Ou5pkdeodGziuw",
+          "name": "Pictures at an Exhibition (Orch. Ravel): I. Gnomus",
+          "artists": [
+            "Modest Mussorgsky",
+            "Chicago Symphony Orchestra",
+            "Carlo Maria Giulini"
+          ],
+          "album": "Mussorgsky: Pictures at an Exhibition",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0274d8d8708c5ff1207b65024d",
+          "year": 1976,
+          "release_date": "1976",
+          "country": "DE",
+          "isrc": "DEF057600173",
+          "mbid": "a02a8dd4-718d-44f0-bc1b-0099daaf6577",
+          "duration_ms": 159786,
+          "popularity": null,
+          "tags": [
+            "romantic"
+          ]
+        },
+        {
+          "id": "0get5EfcUk3BwfJNGpgOuF",
+          "uri": "spotify:track:0get5EfcUk3BwfJNGpgOuF",
+          "url": "https://open.spotify.com/track/0get5EfcUk3BwfJNGpgOuF",
+          "name": "Hunger-Food-Nausea",
+          "artists": [
+            "Asphixiation"
+          ],
+          "album": "\"What Is This Thing Called 'Disco'?\"",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02322d4334677f31ee08175eaf",
+          "year": 1981,
+          "release_date": "1981-12",
+          "country": "AU",
+          "isrc": "AUCI11713705",
+          "mbid": "53f02c88-ad76-4dce-b3dc-fe69caf49875",
+          "duration_ms": 177360,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "50kvADgvVpSjbWnpvXIB7r",
+          "uri": "spotify:track:50kvADgvVpSjbWnpvXIB7r",
+          "url": "https://open.spotify.com/track/50kvADgvVpSjbWnpvXIB7r",
+          "name": "Después De La Guerra",
+          "artists": [
+            "Sandro"
+          ],
+          "album": "Quiero Llenarme de Ti (Vibración y Ritmo)",
+          "cover": "https://i.scdn.co/image/ab67616d00001e026cbe3e4f21b07ff0bf3d9d70",
+          "year": 1991,
+          "release_date": "1991",
+          "country": "AR",
+          "isrc": "ARF100400239",
+          "mbid": "49759294-9e61-497f-8618-018659bb5ccc",
+          "duration_ms": 251106,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "5fdeLPGjo3gqfmUmQL8LCS",
+          "uri": "spotify:track:5fdeLPGjo3gqfmUmQL8LCS",
+          "url": "https://open.spotify.com/track/5fdeLPGjo3gqfmUmQL8LCS",
+          "name": "You've Got to Live - Live",
+          "artists": [
+            "Kalapana"
+          ],
+          "album": "Japan Jam Live",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0283f01f6335db3734b59189ec",
+          "year": 1980,
+          "release_date": "1980",
+          "country": "JP",
+          "isrc": "USQE11810244",
+          "mbid": "733d62ea-78f5-4281-853d-56c5d685645d",
+          "duration_ms": 298986,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "1PObe8cZXSAYUNm59ifOw0",
+          "uri": "spotify:track:1PObe8cZXSAYUNm59ifOw0",
+          "url": "https://open.spotify.com/track/1PObe8cZXSAYUNm59ifOw0",
+          "name": "Tea for Two",
+          "artists": [
+            "Malo Mazurié",
+            "Westalk Quartet"
+          ],
+          "album": "Chet & Gerry",
+          "cover": "https://i.scdn.co/image/ab67616d00001e027832d025d5397f5a66412a49",
+          "year": 2010,
+          "release_date": "2010-01-01",
+          "country": "XW",
+          "isrc": "USDY42385228",
+          "mbid": "9cf20c7b-80a2-44d9-b1dc-d3426af6d235",
+          "duration_ms": 176026,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "6COxJZ7hS0aRhQAX4WfZF8",
+          "uri": "spotify:track:6COxJZ7hS0aRhQAX4WfZF8",
+          "url": "https://open.spotify.com/track/6COxJZ7hS0aRhQAX4WfZF8",
+          "name": "Plattenspieler",
+          "artists": [
+            "Die Fantastischen Vier"
+          ],
+          "album": "Vier gewinnt - Jubiläums-Edition",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02f059c62dfdba6ff01fe17712",
+          "year": 1992,
+          "release_date": "1992-08-28",
+          "country": "DE",
+          "isrc": "DEE869200236",
+          "mbid": "eccfdf8c-2615-4786-8260-31cfea446923",
+          "duration_ms": 77906,
+          "popularity": null,
+          "tags": [
+            "hip hop",
+            "hip-hop",
+            "pop rap"
+          ]
+        },
+        {
+          "id": "6QOxw4RTzI1OztTcoDGBKL",
+          "uri": "spotify:track:6QOxw4RTzI1OztTcoDGBKL",
+          "url": "https://open.spotify.com/track/6QOxw4RTzI1OztTcoDGBKL",
+          "name": "Money Lender",
+          "artists": [
+            "Ian Gillan Band"
+          ],
+          "album": "Clear Air Turbulance",
+          "cover": "https://i.scdn.co/image/ab67616d00001e024472ed6a4205e8d9f31ba238",
+          "year": 1977,
+          "release_date": "1977-04",
+          "country": "GB",
+          "isrc": "GBCBR0401209",
+          "mbid": "4fd7c418-021e-4233-8ba6-4a0ead95197b",
+          "duration_ms": 338133,
+          "popularity": null,
+          "tags": [
+            "rock"
+          ]
+        },
+        {
+          "id": "4cKoFvIkCA88axbQ6hfbRC",
+          "uri": "spotify:track:4cKoFvIkCA88axbQ6hfbRC",
+          "url": "https://open.spotify.com/track/4cKoFvIkCA88axbQ6hfbRC",
+          "name": "Problem Child",
+          "artists": [
+            "AC/DC"
+          ],
+          "album": "Dirty Deeds Done Dirt Cheap",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02dfce70698f4d925525383c7c",
+          "year": 1976,
+          "release_date": "1976-09-20",
+          "country": "CA",
+          "isrc": "AUAP07600049",
+          "mbid": "0d7aa1c8-b0fa-4526-aead-2e6f9319c992",
+          "duration_ms": 347260,
+          "popularity": null,
+          "tags": [
+            "hard rock",
+            "rock",
+            "album rock",
+            "arena rock",
+            "aussie rock"
+          ]
+        },
+        {
+          "id": "3WsuLIDOTXmEggkkHEV9D4",
+          "uri": "spotify:track:3WsuLIDOTXmEggkkHEV9D4",
+          "url": "https://open.spotify.com/track/3WsuLIDOTXmEggkkHEV9D4",
+          "name": "Mary Jane",
+          "artists": [
+            "Rick James"
+          ],
+          "album": "The Definitive Collection",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02ce157c10d102b988397245ae",
+          "year": 1978,
+          "release_date": "1978-04-20",
+          "country": "US",
+          "isrc": "USMO17800017",
+          "mbid": "ef8b530a-b811-4384-8b00-cd552ad2892d",
+          "duration_ms": 295160,
+          "popularity": null,
+          "tags": [
+            "disco",
+            "funk",
+            "pop",
+            "r&b",
+            "rnb swing"
+          ]
+        },
+        {
+          "id": "6hOf3hT0kgfksnvirjXmHp",
+          "uri": "spotify:track:6hOf3hT0kgfksnvirjXmHp",
+          "url": "https://open.spotify.com/track/6hOf3hT0kgfksnvirjXmHp",
+          "name": "Defekt",
+          "artists": [
+            "OOMPH!"
+          ],
+          "album": "Defekt",
+          "cover": "https://i.scdn.co/image/ab67616d00001e026f3b64a8639522f3e387adb6",
+          "year": 2004,
+          "release_date": "2004-04-05",
+          "country": "DE",
+          "isrc": "GB5KW1802444",
+          "mbid": "fba038aa-b187-4cc3-b7e4-264409e204fd",
+          "duration_ms": 428333,
+          "popularity": null,
+          "tags": [
+            "electronic",
+            "heavy metal",
+            "industrial",
+            "rock"
+          ]
+        },
+        {
+          "id": "1F10hpkS0xntdnTZ4bIjTp",
+          "uri": "spotify:track:1F10hpkS0xntdnTZ4bIjTp",
+          "url": "https://open.spotify.com/track/1F10hpkS0xntdnTZ4bIjTp",
+          "name": "The Song Is Over",
+          "artists": [
+            "The Who"
+          ],
+          "album": "Who's Next (Deluxe Edition)",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02fe24dcd263c08c6dd84b6e8c",
+          "year": 1971,
+          "release_date": "1971-08-14",
+          "country": "US",
+          "isrc": "GBAKW7100098",
+          "mbid": "5e624a2f-a22a-478d-bf70-f07910d6025f",
+          "duration_ms": 376613,
+          "popularity": null,
+          "tags": [
+            "rock",
+            "hard rock",
+            "classic rock",
+            "album rock",
+            "ambient"
+          ]
+        },
+        {
+          "id": "7hK32jVayMpRNGRnJPE424",
+          "uri": "spotify:track:7hK32jVayMpRNGRnJPE424",
+          "url": "https://open.spotify.com/track/7hK32jVayMpRNGRnJPE424",
+          "name": "Spritfest",
+          "artists": [
+            "Fredrik Lindström"
+          ],
+          "album": "www . matapa . nu",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02ec8673511d1aa0a88642c57e",
+          "year": 1999,
+          "release_date": "1999",
+          "country": "SE",
+          "isrc": "SELFA9911100",
+          "mbid": "147193f0-d6b6-4d80-866f-ef03d8923a4e",
+          "duration_ms": 173906,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "5CjCqIEmOiwUWMayb85MOw",
+          "uri": "spotify:track:5CjCqIEmOiwUWMayb85MOw",
+          "url": "https://open.spotify.com/track/5CjCqIEmOiwUWMayb85MOw",
+          "name": "Lapuyade",
+          "artists": [
+            "Louis Camblor"
+          ],
+          "album": "France Régions",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0247fbc5de85aa4cdd05e33c72",
+          "year": 1978,
+          "release_date": "1978",
+          "country": "FR",
+          "isrc": "FR8E47000013",
+          "mbid": "90c4c57a-8e31-4efb-b1d8-028ef979845e",
+          "duration_ms": 106906,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "2js8NowViEYaaR01Mt8AZX",
+          "uri": "spotify:track:2js8NowViEYaaR01Mt8AZX",
+          "url": "https://open.spotify.com/track/2js8NowViEYaaR01Mt8AZX",
+          "name": "Terrapin - 2010 Remaster",
+          "artists": [
+            "Syd Barrett"
+          ],
+          "album": "An Introduction To Syd Barrett",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02d284ccc0c1729d5404020ca3",
+          "year": 1970,
+          "release_date": "1970-01-03",
+          "country": "GB",
+          "isrc": "GBAYE1000715",
+          "mbid": "719aa04c-931f-4efe-b1f3-2779ab9a51ed",
+          "duration_ms": 303369,
+          "popularity": null,
+          "tags": [
+            "psychedelic rock",
+            "psychedelic/garage",
+            "rock",
+            "acoustic",
+            "acoustic rock"
+          ]
+        },
+        {
+          "id": "17fOeFIhvknnAdan4jTyFt",
+          "uri": "spotify:track:17fOeFIhvknnAdan4jTyFt",
+          "url": "https://open.spotify.com/track/17fOeFIhvknnAdan4jTyFt",
+          "name": "Cendres de lune",
+          "artists": [
+            "Mylène Farmer"
+          ],
+          "album": "Cendres De Lune",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0215a85b27ed45c62cebcb4b6a",
+          "year": 1986,
+          "release_date": "1986-04-01",
+          "country": "FR",
+          "isrc": "FRY538680060",
+          "mbid": "3c41da85-cfd5-44e8-a658-65b4c2259c38",
+          "duration_ms": 107973,
+          "popularity": null,
+          "tags": [
+            "pop",
+            "synth-pop",
+            "chanson",
+            "chanson française",
+            "corsican polyphony"
+          ]
+        },
+        {
+          "id": "2Hjnp1NDuTK1SKZJYj8MnR",
+          "uri": "spotify:track:2Hjnp1NDuTK1SKZJYj8MnR",
+          "url": "https://open.spotify.com/track/2Hjnp1NDuTK1SKZJYj8MnR",
+          "name": "Walking On Thin Ice (Fuzzdub)",
+          "artists": [
+            "Fuzzbox"
+          ],
+          "album": "Hipsters 80s",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02a21f648401a98f3bb2d76128",
+          "year": 1986,
+          "release_date": "1986",
+          "country": "GB",
+          "isrc": "GBAHT1200766",
+          "mbid": "ceaa1547-bcf2-49ad-b191-2cd5bba8a2c2",
+          "duration_ms": 379413,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "1jrL2zfAHd2rsvksie2xmE",
+          "uri": "spotify:track:1jrL2zfAHd2rsvksie2xmE",
+          "url": "https://open.spotify.com/track/1jrL2zfAHd2rsvksie2xmE",
+          "name": "Booksmart",
+          "artists": [
+            "Vic Firecracker"
+          ],
+          "album": "Mixed Not Mastered",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02c60a0ff8dde0e3221bd5f92e",
+          "year": 1998,
+          "release_date": "1998-10-01",
+          "country": "KE",
+          "isrc": "US4JE9801405",
+          "mbid": "8877241b-dcf5-494e-9cd6-11400aa6da87",
+          "duration_ms": 246440,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "12j8UWZCgWdjwJf2sIQOUO",
+          "uri": "spotify:track:12j8UWZCgWdjwJf2sIQOUO",
+          "url": "https://open.spotify.com/track/12j8UWZCgWdjwJf2sIQOUO",
+          "name": "Ein Gesicht In Der Menge",
+          "artists": [
+            "Howard Carpendale"
+          ],
+          "album": "Anthologie Vol. 11: Erfolge - Special Edition Teil 1 / Teil 2",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02f8e2834573c27c3d1eba4488",
+          "year": 1981,
+          "release_date": "1981",
+          "country": "DE",
+          "isrc": "DEA340501358",
+          "mbid": "16f7fc07-3b63-4bb3-9d36-c1ebc5f239bb",
+          "duration_ms": 202026,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "59kyvhQNg7ulYkN8vXJfrH",
+          "uri": "spotify:track:59kyvhQNg7ulYkN8vXJfrH",
+          "url": "https://open.spotify.com/track/59kyvhQNg7ulYkN8vXJfrH",
+          "name": "An was ich denk'",
+          "artists": [
+            "Roy Black"
+          ],
+          "album": "Eine Liebesgeschichte",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02e425c282f603ff01e7ea8aeb",
+          "year": 1971,
+          "release_date": "1971",
+          "country": "AF",
+          "isrc": "DEF067102510",
+          "mbid": "77f9b38c-bac3-490c-9cef-f9c4f0b6e316",
+          "duration_ms": 248706,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "3dPtnl0vaEuRNbSS5qK7hC",
+          "uri": "spotify:track:3dPtnl0vaEuRNbSS5qK7hC",
+          "url": "https://open.spotify.com/track/3dPtnl0vaEuRNbSS5qK7hC",
+          "name": "Altar of the Dead",
+          "artists": [
+            "Nunslaughter"
+          ],
+          "album": "Devils Conjuries Vol_3, Vol. 2",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02ad22658429d1378307098758",
+          "year": 2004,
+          "release_date": "2004",
+          "country": "DK",
+          "isrc": "QZHN32132603",
+          "mbid": "687a8d0f-2c14-4eee-9f6f-e1f41d6197fd",
+          "duration_ms": 83586,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "6SEwAaInzbO7AzRKS6vQrm",
+          "uri": "spotify:track:6SEwAaInzbO7AzRKS6vQrm",
+          "url": "https://open.spotify.com/track/6SEwAaInzbO7AzRKS6vQrm",
+          "name": "Nada Puedo Hacer",
+          "artists": [
+            "Grupo Galé"
+          ],
+          "album": "15° Aniversario",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0246c43996c861d6154c136905",
+          "year": 2004,
+          "release_date": "2004-04-12",
+          "country": "XW",
+          "isrc": "COC010626421",
+          "mbid": "1e0005ba-4985-411d-bee4-d34ca1bfb21f",
+          "duration_ms": 310172,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "453dlMcDIIcXmA8ADjeHGy",
+          "uri": "spotify:track:453dlMcDIIcXmA8ADjeHGy",
+          "url": "https://open.spotify.com/track/453dlMcDIIcXmA8ADjeHGy",
+          "name": "Prins van de Vrede",
+          "artists": [
+            "Reyer"
+          ],
+          "album": "Prins van de Vrede",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02e41de1163fe844ae302ec57e",
+          "year": 2020,
+          "release_date": "2020-03-27",
+          "country": "AF",
+          "isrc": "NL1YX2000017",
+          "mbid": "62ae1036-1b91-481d-85b6-f322c1776d68",
+          "duration_ms": 342324,
+          "popularity": null,
+          "tags": []
+        }
+      ]
+    },
     {
       "date": "2026-12-27",
       "updated_at_kst": "2026-12-27T11:14:47+09:00",
