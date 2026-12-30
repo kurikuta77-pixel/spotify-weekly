@@ -1,7 +1,650 @@
 {
   "version": 2,
-  "updated_at_kst": "2026-12-28T12:29:04+09:00",
+  "updated_at_kst": "2026-12-30T12:18:27+09:00",
   "days": [
+    {
+      "date": "2026-12-30",
+      "updated_at_kst": "2026-12-30T12:18:27+09:00",
+      "source": "MusicBrainz 100% Random Draw",
+      "count": 30,
+      "tracks": [
+        {
+          "id": "5FRHq53PcoKsoOKGPOIEzV",
+          "uri": "spotify:track:5FRHq53PcoKsoOKGPOIEzV",
+          "url": "https://open.spotify.com/track/5FRHq53PcoKsoOKGPOIEzV",
+          "name": "O Surdo",
+          "artists": [
+            "Alcione"
+          ],
+          "album": "Pure Brazil II - Samba Social Club (The Ladies Session)",
+          "cover": "https://i.scdn.co/image/ab67616d00001e028cb6b7ef3b125bbeaa75065c",
+          "year": 1993,
+          "release_date": "1993",
+          "country": "BR",
+          "isrc": "BRPGD9800565",
+          "mbid": "d72cb3dd-bf3f-485f-9807-3196a3551365",
+          "duration_ms": 169200,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "4m0E4tnE5Q4P23zFmYEUDo",
+          "uri": "spotify:track:4m0E4tnE5Q4P23zFmYEUDo",
+          "url": "https://open.spotify.com/track/4m0E4tnE5Q4P23zFmYEUDo",
+          "name": "Ashes Rain From The Sky",
+          "artists": [
+            "Odyssey"
+          ],
+          "album": "Objects In Space",
+          "cover": "https://i.scdn.co/image/ab67616d00001e025daaf9cd45489c153294105f",
+          "year": 2009,
+          "release_date": "2009-09-05",
+          "country": "US",
+          "isrc": "USEG41010119",
+          "mbid": "f781b593-d3bc-4a22-9e14-750066164fc8",
+          "duration_ms": 421640,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "4ozjiwufOuavkj9SX355Oa",
+          "uri": "spotify:track:4ozjiwufOuavkj9SX355Oa",
+          "url": "https://open.spotify.com/track/4ozjiwufOuavkj9SX355Oa",
+          "name": "Costa Blanca - Remastered",
+          "artists": [
+            "Fantastique"
+          ],
+          "album": "Fantastique (Remastered & Expanded)",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0237726942640e5c8a07e6f596",
+          "year": 1982,
+          "release_date": "1982",
+          "country": "NL",
+          "isrc": "NLC282400315",
+          "mbid": "6c192fd5-1051-4a4d-b547-8f77e0b60ab0",
+          "duration_ms": 326981,
+          "popularity": null,
+          "tags": [
+            "disco",
+            "electronic"
+          ]
+        },
+        {
+          "id": "4sbYH6w79QFLsN6D96qBKu",
+          "uri": "spotify:track:4sbYH6w79QFLsN6D96qBKu",
+          "url": "https://open.spotify.com/track/4sbYH6w79QFLsN6D96qBKu",
+          "name": "Wail",
+          "artists": [
+            "The Jon Spencer Blues Explosion"
+          ],
+          "album": "Now I Got Worry (Deluxe)",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0270d55963e7fb54da5efbcb52",
+          "year": 1996,
+          "release_date": "1996-09-11",
+          "country": "US",
+          "isrc": "USSE91031739",
+          "mbid": "505049cf-02b4-4d44-aaf9-22a0e72ab3d2",
+          "duration_ms": 188960,
+          "popularity": null,
+          "tags": [
+            "punk blues",
+            "rock",
+            "blues",
+            "blues rock",
+            "punk"
+          ]
+        },
+        {
+          "id": "6SXKzWR7SFByYrhL2QxvfS",
+          "uri": "spotify:track:6SXKzWR7SFByYrhL2QxvfS",
+          "url": "https://open.spotify.com/track/6SXKzWR7SFByYrhL2QxvfS",
+          "name": "Ceremony - Live at The Fillmore, San Francisco, CA - December 2000",
+          "artists": [
+            "Joe Satriani"
+          ],
+          "album": "Live In San Francisco",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02c2a7074ab94d38feb1cde884",
+          "year": 2001,
+          "release_date": "2001-06-19",
+          "country": "US",
+          "isrc": "USSM10103648",
+          "mbid": "bbb582ba-e36a-41cd-b0ac-f2b0a4e39fc7",
+          "duration_ms": 357266,
+          "popularity": null,
+          "tags": [
+            "contemporary pop/rock",
+            "fusion",
+            "guitar virtuoso",
+            "hard rock",
+            "instrumental rock"
+          ]
+        },
+        {
+          "id": "1KAwJkshdIuuaDwVoOIYIG",
+          "uri": "spotify:track:1KAwJkshdIuuaDwVoOIYIG",
+          "url": "https://open.spotify.com/track/1KAwJkshdIuuaDwVoOIYIG",
+          "name": "Dreaming of Castles",
+          "artists": [
+            "Naeveth"
+          ],
+          "album": "Dreaming of Castles",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02e6139b106cc587de9a50d84f",
+          "year": 2026,
+          "release_date": "2026-02-28",
+          "country": "UA",
+          "isrc": "CAHQJ2651630",
+          "mbid": "86a56d29-8b96-4986-a15b-890abd60f419",
+          "duration_ms": 410070,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "7avKzHTLxFO1M45sJsJSBn",
+          "uri": "spotify:track:7avKzHTLxFO1M45sJsJSBn",
+          "url": "https://open.spotify.com/track/7avKzHTLxFO1M45sJsJSBn",
+          "name": "19 Minuets K.103: No. 7 in D",
+          "artists": [
+            "Wolfgang Amadeus Mozart",
+            "Wiener Mozart Ensemble",
+            "Willi Boskovsky"
+          ],
+          "album": "Mozart: Complete Edition Vol.2: Serenades, Dances & Marches",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02af38aa32b7d9b0a6b3b81943",
+          "year": 1990,
+          "release_date": "1990-12-10",
+          "country": "US",
+          "isrc": "GBBBA6570707",
+          "mbid": "f249cd6c-d586-454d-ac3c-64722fc7d0b1",
+          "duration_ms": 150000,
+          "popularity": null,
+          "tags": [
+            "classical",
+            "orchestral"
+          ]
+        },
+        {
+          "id": "71pqDmbcUsb4XgCw01I2Ii",
+          "uri": "spotify:track:71pqDmbcUsb4XgCw01I2Ii",
+          "url": "https://open.spotify.com/track/71pqDmbcUsb4XgCw01I2Ii",
+          "name": "Dr. Darkness - Live",
+          "artists": [
+            "Goose"
+          ],
+          "album": "Live at The Capitol Theatre",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02644e5b72d8ac70c131ea6ace",
+          "year": 2024,
+          "release_date": "2024-05-31",
+          "country": "AF",
+          "isrc": "QMB622429015",
+          "mbid": "a37c7afe-0f45-40e9-aaf9-a85afa257e04",
+          "duration_ms": 422638,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "6AEiot4dG6NvytvdQLvAGO",
+          "uri": "spotify:track:6AEiot4dG6NvytvdQLvAGO",
+          "url": "https://open.spotify.com/track/6AEiot4dG6NvytvdQLvAGO",
+          "name": "I'm Organized",
+          "artists": [
+            "Black Disco"
+          ],
+          "album": "Discovery 1975-1976",
+          "cover": "https://i.scdn.co/image/ab67616d00001e029ae1558d7386b12753ce4333",
+          "year": 1975,
+          "release_date": "1975-07-14",
+          "country": "ZA",
+          "isrc": "ZAHZA2100076",
+          "mbid": "96f69378-e2ef-48e8-8810-4ad07e0b208f",
+          "duration_ms": 381740,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "6qjTHO0SdKOR89KRqe2f3f",
+          "uri": "spotify:track:6qjTHO0SdKOR89KRqe2f3f",
+          "url": "https://open.spotify.com/track/6qjTHO0SdKOR89KRqe2f3f",
+          "name": "Watch Out - Max Lean & Avaro Remix",
+          "artists": [
+            "The Disco Boys",
+            "Cuebrick"
+          ],
+          "album": "Watch Out",
+          "cover": "https://i.scdn.co/image/ab67616d00001e021bda0998efe8bbb4c74c542a",
+          "year": 2013,
+          "release_date": "2013-12-20",
+          "country": "GB",
+          "isrc": "DEL711310343",
+          "mbid": "f5ecb820-560e-4497-b9cb-8bdb3067555d",
+          "duration_ms": 408750,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "57kJY89zGFybo9CXGBwPYf",
+          "uri": "spotify:track:57kJY89zGFybo9CXGBwPYf",
+          "url": "https://open.spotify.com/track/57kJY89zGFybo9CXGBwPYf",
+          "name": "Boyz-N-The-Hood - Remix",
+          "artists": [
+            "Eazy-E",
+            "Ice Cube",
+            "DJ Yella"
+          ],
+          "album": "Angry Rap",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02b41a447adbc8d67b9bdae375",
+          "year": 1988,
+          "release_date": "1988-09-13",
+          "country": "US",
+          "isrc": "USPO10000853",
+          "mbid": "c0e2dd1c-d4ae-42ee-99a2-81f4a508bc00",
+          "duration_ms": 379733,
+          "popularity": null,
+          "tags": [
+            "gangsta rap",
+            "g-funk",
+            "hip hop",
+            "united states",
+            "hardcore hip hop"
+          ]
+        },
+        {
+          "id": "7ku2L7GaEyhROcw8bMNjcL",
+          "uri": "spotify:track:7ku2L7GaEyhROcw8bMNjcL",
+          "url": "https://open.spotify.com/track/7ku2L7GaEyhROcw8bMNjcL",
+          "name": "I Feel A Whole Lot Better",
+          "artists": [
+            "Screamin' Jay Hawkins"
+          ],
+          "album": "Lawdy Miss Clawdy",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02bb4dd23762e074e25ba233bb",
+          "year": 1979,
+          "release_date": "1979",
+          "country": "US",
+          "isrc": "US4K80404946",
+          "mbid": "7dd8969e-c825-4943-9cbf-78da98b4cdc0",
+          "duration_ms": 179801,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "73HVgj1xXW9vuiRsFAKwyr",
+          "uri": "spotify:track:73HVgj1xXW9vuiRsFAKwyr",
+          "url": "https://open.spotify.com/track/73HVgj1xXW9vuiRsFAKwyr",
+          "name": "Ain't No Fun (Waiting Round to Be a Millionaire)",
+          "artists": [
+            "AC/DC"
+          ],
+          "album": "Dirty Deeds Done Dirt Cheap",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02dfce70698f4d925525383c7c",
+          "year": 1980,
+          "release_date": "1980",
+          "country": "DE",
+          "isrc": "AUAP07600047",
+          "mbid": "1094951b-7dff-4388-b4e8-71007dfc2eb0",
+          "duration_ms": 418406,
+          "popularity": null,
+          "tags": [
+            "hard rock",
+            "rock",
+            "classic rock",
+            "arena rock",
+            "blues rock"
+          ]
+        },
+        {
+          "id": "7DHOhRDeyTWeVWcKUQ9W7q",
+          "uri": "spotify:track:7DHOhRDeyTWeVWcKUQ9W7q",
+          "url": "https://open.spotify.com/track/7DHOhRDeyTWeVWcKUQ9W7q",
+          "name": "Ladies In Mercedes",
+          "artists": [
+            "Carla Bley",
+            "Steve Swallow"
+          ],
+          "album": "Duets",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02eb8b7e2c9cc3a622d3ad0583",
+          "year": 1988,
+          "release_date": "1988-06",
+          "country": "DE",
+          "isrc": "DED548802004",
+          "mbid": "2700ef89-e187-46db-ba51-dff6f2c87ccd",
+          "duration_ms": 341600,
+          "popularity": null,
+          "tags": [
+            "fusion",
+            "jazz"
+          ]
+        },
+        {
+          "id": "1f7Ff5cRgE49Xz6gExTspk",
+          "uri": "spotify:track:1f7Ff5cRgE49Xz6gExTspk",
+          "url": "https://open.spotify.com/track/1f7Ff5cRgE49Xz6gExTspk",
+          "name": "風",
+          "artists": [
+            "Minako Yoshida"
+          ],
+          "album": "LIGHT'N UP",
+          "cover": "https://i.scdn.co/image/ab67616d00001e024dad65819b72ff8d71fb3633",
+          "year": 1982,
+          "release_date": "1982-09-21",
+          "country": "JP",
+          "isrc": "JPAL08201160",
+          "mbid": "48dc4ea6-5944-442d-bef2-f0a220262c9d",
+          "duration_ms": 412600,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "6yfjX1OLiDL4Q9dHxcnqfg",
+          "uri": "spotify:track:6yfjX1OLiDL4Q9dHxcnqfg",
+          "url": "https://open.spotify.com/track/6yfjX1OLiDL4Q9dHxcnqfg",
+          "name": "Ole Jacob's Ide",
+          "artists": [
+            "Thorgeir Stubø"
+          ],
+          "album": "Notice + Live at Jazz Alive",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02e3fefec8533afc174ad1bac7",
+          "year": 1981,
+          "release_date": "1981",
+          "country": "NO",
+          "isrc": "NOFUA8101020",
+          "mbid": "431e7e1e-0e41-4da4-a0ad-47b4ca5afce2",
+          "duration_ms": 364146,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "6OI3HsS2yghwec9lonTrF0",
+          "uri": "spotify:track:6OI3HsS2yghwec9lonTrF0",
+          "url": "https://open.spotify.com/track/6OI3HsS2yghwec9lonTrF0",
+          "name": "D-O-G Me Out - Dogapella",
+          "artists": [
+            "Guy",
+            "Teddy Riley",
+            "Aqil Davidson",
+            "Markell Riley"
+          ],
+          "album": "The Future (Expanded Edition)",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02cda6becf49dc2aeaf0af3f71",
+          "year": 1991,
+          "release_date": "1991",
+          "country": "AF",
+          "isrc": "USUM72201595",
+          "mbid": "7166e91d-c748-45d6-adcc-3eddf4fb3918",
+          "duration_ms": 386693,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "675qT5ZF2jBPFyge8uAFdn",
+          "uri": "spotify:track:675qT5ZF2jBPFyge8uAFdn",
+          "url": "https://open.spotify.com/track/675qT5ZF2jBPFyge8uAFdn",
+          "name": "Mind Idea",
+          "artists": [
+            "Jeremy Enigk"
+          ],
+          "album": "OK Bear",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02511d2ef9dfde580dc59a4af7",
+          "year": 2009,
+          "release_date": "2009-05-12",
+          "country": "US",
+          "isrc": "US3EB0900001",
+          "mbid": "f1f2b9a0-201b-48e4-a2c0-3cf37bff3df1",
+          "duration_ms": 157786,
+          "popularity": null,
+          "tags": [
+            "alternative rock",
+            "rock",
+            "emo",
+            "indie",
+            "indie rock"
+          ]
+        },
+        {
+          "id": "2BK2pHOEjGqOoQottD00UK",
+          "uri": "spotify:track:2BK2pHOEjGqOoQottD00UK",
+          "url": "https://open.spotify.com/track/2BK2pHOEjGqOoQottD00UK",
+          "name": "Ave Maria - Live at New Bethel Baptist Church, Detroit, MI - July 1987",
+          "artists": [
+            "Aretha Franklin"
+          ],
+          "album": "One Lord, One Faith, One Baptism",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02737a2b945816c24a06c7bb5e",
+          "year": 1987,
+          "release_date": "1987",
+          "country": "DE",
+          "isrc": "USAR10000497",
+          "mbid": "3f3a0e2e-445f-42f8-a564-8e91e30b2969",
+          "duration_ms": 409868,
+          "popularity": null,
+          "tags": [
+            "gospel",
+            "soul"
+          ]
+        },
+        {
+          "id": "3Hx1XD1OiL3BRwsE2THXch",
+          "uri": "spotify:track:3Hx1XD1OiL3BRwsE2THXch",
+          "url": "https://open.spotify.com/track/3Hx1XD1OiL3BRwsE2THXch",
+          "name": "Long Gone",
+          "artists": [
+            "Angela Bofill"
+          ],
+          "album": "Intuition",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02d5d129ff434b9e903563e8ce",
+          "year": 1988,
+          "release_date": "1988-10-12",
+          "country": "US",
+          "isrc": "USCA28800952",
+          "mbid": "237c7947-e7e9-422d-a91f-b63bdca71711",
+          "duration_ms": 366013,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "0ga5rD7tBtByFYhRZEZPCZ",
+          "uri": "spotify:track:0ga5rD7tBtByFYhRZEZPCZ",
+          "url": "https://open.spotify.com/track/0ga5rD7tBtByFYhRZEZPCZ",
+          "name": "Because You Move Me - Jan Oberlaender Remix",
+          "artists": [
+            "Tinlicker",
+            "Helsloot",
+            "Jan Oberlaender"
+          ],
+          "album": "Armada Record Box - REMIXED I",
+          "cover": "https://i.scdn.co/image/ab67616d00001e026903433b9679a56ed10c1c64",
+          "year": 2018,
+          "release_date": "2018-08-20",
+          "country": "AT",
+          "isrc": "NLF711808693",
+          "mbid": "bd676518-93fe-4c14-83fd-b5cc5b702d48",
+          "duration_ms": 221618,
+          "popularity": null,
+          "tags": [
+            "afro house"
+          ]
+        },
+        {
+          "id": "6fVJCHCPtDvTak4DflV9Vs",
+          "uri": "spotify:track:6fVJCHCPtDvTak4DflV9Vs",
+          "url": "https://open.spotify.com/track/6fVJCHCPtDvTak4DflV9Vs",
+          "name": "Make Me Feel",
+          "artists": [
+            "John Mellencamp"
+          ],
+          "album": "Nothin' Matters And What If It Did",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02926bc2de09bda2f1978390f8",
+          "year": 1980,
+          "release_date": "1980-09-15",
+          "country": "US",
+          "isrc": "USJM10500003",
+          "mbid": "d311fa19-2e55-4aaf-af43-97aeafd82061",
+          "duration_ms": 247333,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "4VW9nRIq8i32OlaH1TE8rC",
+          "uri": "spotify:track:4VW9nRIq8i32OlaH1TE8rC",
+          "url": "https://open.spotify.com/track/4VW9nRIq8i32OlaH1TE8rC",
+          "name": "Na'aleh",
+          "artists": [
+            "Neginah Orchestra"
+          ],
+          "album": "Dance with Neginah, Vol. 1",
+          "cover": "https://i.scdn.co/image/ab67616d00001e021179152e7ad67a264ffdefaa",
+          "year": 1988,
+          "release_date": "1988",
+          "country": "US",
+          "isrc": "USHM81085292",
+          "mbid": "3e81297b-d758-414c-8c36-803f65c953e7",
+          "duration_ms": 215240,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "64vJj4Hdf7YTJl07TGQftP",
+          "uri": "spotify:track:64vJj4Hdf7YTJl07TGQftP",
+          "url": "https://open.spotify.com/track/64vJj4Hdf7YTJl07TGQftP",
+          "name": "Patterns",
+          "artists": [
+            "Ahmad Jamal Trio"
+          ],
+          "album": "The Awakening",
+          "cover": "https://i.scdn.co/image/ab67616d00001e022eceabbc54b316b88e0bd8e7",
+          "year": 1970,
+          "release_date": "1970-07",
+          "country": "US",
+          "isrc": "USMC17052098",
+          "mbid": "d44cf1c4-79d1-41f5-a3e3-d3c054117b4e",
+          "duration_ms": 378426,
+          "popularity": null,
+          "tags": [
+            "jazz",
+            "cool jazz",
+            "post-bop"
+          ]
+        },
+        {
+          "id": "4acWy8IjMD17hTmP5LsYse",
+          "uri": "spotify:track:4acWy8IjMD17hTmP5LsYse",
+          "url": "https://open.spotify.com/track/4acWy8IjMD17hTmP5LsYse",
+          "name": "For My Two J.B.'s - Live",
+          "artists": [
+            "The Terje Rypdal Group"
+          ],
+          "album": "Gittin' to Know Y'all",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02272002a39370cbf7df9f2822",
+          "year": 1970,
+          "release_date": "1970",
+          "country": "FR",
+          "isrc": "DEPI81401801",
+          "mbid": "d343672d-b731-4b00-b691-7d3211a75f74",
+          "duration_ms": 69718,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "20hPAKyD6JoPNOeTRZxqHL",
+          "uri": "spotify:track:20hPAKyD6JoPNOeTRZxqHL",
+          "url": "https://open.spotify.com/track/20hPAKyD6JoPNOeTRZxqHL",
+          "name": "Stundenschlag",
+          "artists": [
+            "Stern-Combo Meißen"
+          ],
+          "album": "Good Bye DDR - Ost Rock",
+          "cover": "https://i.scdn.co/image/ab67616d00001e029a25439985af69c4611a397e",
+          "year": 1981,
+          "release_date": "1981",
+          "country": "XG",
+          "isrc": "DEC739600090",
+          "mbid": "1a4f2d4d-612d-434d-8cfe-e60c3fcc9b6a",
+          "duration_ms": 303933,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "2xq5OPU1AdLDHYxYuQJ0PF",
+          "uri": "spotify:track:2xq5OPU1AdLDHYxYuQJ0PF",
+          "url": "https://open.spotify.com/track/2xq5OPU1AdLDHYxYuQJ0PF",
+          "name": "All Right",
+          "artists": [
+            "East Side Beat"
+          ],
+          "album": "East Side Beat (The Album) Deluxe Edition",
+          "cover": "https://i.scdn.co/image/ab67616d00001e027a1d19ea75d57e13f12b06cd",
+          "year": 1993,
+          "release_date": "1993",
+          "country": "FR",
+          "isrc": "DEA310909987",
+          "mbid": "46b34564-fb35-47fc-a7cb-4dd49919e3d8",
+          "duration_ms": 251626,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "3kPn5MXh4X9ZPQeILP8Ujl",
+          "uri": "spotify:track:3kPn5MXh4X9ZPQeILP8Ujl",
+          "url": "https://open.spotify.com/track/3kPn5MXh4X9ZPQeILP8Ujl",
+          "name": "Base 6",
+          "artists": [
+            "Felipe Peña"
+          ],
+          "album": "Bases para MC's",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02c6fca9473300ffbd14404c3c",
+          "year": 2024,
+          "release_date": "2024-09-20",
+          "country": "XW",
+          "isrc": "QZPJ32410491",
+          "mbid": "746357f9-8c06-4d89-b02b-100bc8d1f29d",
+          "duration_ms": 158733,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "6VWX2Oo530IT3uC1lq4qoA",
+          "uri": "spotify:track:6VWX2Oo530IT3uC1lq4qoA",
+          "url": "https://open.spotify.com/track/6VWX2Oo530IT3uC1lq4qoA",
+          "name": "I Feel Love - Live At Universal Amphitheatre, Los Angeles/1978",
+          "artists": [
+            "Donna Summer"
+          ],
+          "album": "Live And More",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0276b6ab592f9fa861caf347f1",
+          "year": 1978,
+          "release_date": "1978",
+          "country": "GB",
+          "isrc": "USIR20300156",
+          "mbid": "2d49e752-8c5e-49f5-8738-ff861a72187c",
+          "duration_ms": 414704,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "6g4vHtdGqD5eEgpf7nKISk",
+          "uri": "spotify:track:6g4vHtdGqD5eEgpf7nKISk",
+          "url": "https://open.spotify.com/track/6g4vHtdGqD5eEgpf7nKISk",
+          "name": "Don't Ask Me Why",
+          "artists": [
+            "Billy Joel"
+          ],
+          "album": "Glass Houses",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02f753fddb6af9c9476ed02c9e",
+          "year": 1980,
+          "release_date": "1980-03-12",
+          "country": "US",
+          "isrc": "USSM18000289",
+          "mbid": "af7ca798-221f-4f62-ac89-a1d7ef8da665",
+          "duration_ms": 179448,
+          "popularity": null,
+          "tags": [
+            "rock",
+            "pop",
+            "pop rock",
+            "classic rock",
+            "singer-songwriter"
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-28",
       "updated_at_kst": "2026-12-28T12:29:04+09:00",
