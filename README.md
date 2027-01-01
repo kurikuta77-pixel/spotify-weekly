@@ -136,7 +136,7 @@ MusicBrainz에 전달할 User-Agent는 영문 ASCII 문자로 작성합니다. �
 | `MIN_DURATION_MS` | 45000 | 45초 미만 제외. 1분이면 60000 |
 | `MIN_POPULARITY` | 0 | 0~100. 응답에 값이 있을 때만 적용 |
 | `MIN_FOLLOWERS` | 0 | 0이면 아티스트 추가 조회 생략. 양수면 팔로워 정보가 있을 때만 적용 |
-| `MAX_BATCHES` | 100과 목표 곡 수 × 12 중 큰 값 | 최대 검색 배치 수. 목표 곡 수 이상으로 입력 |
+| `MAX_BATCHES` | 200과 목표 곡 수 × 20 중 큰 값 | 최대 검색 배치 수. 목표 곡 수 이상으로 입력. 3단계 폴백까지 0건인 빈 버킷은 별도 상한까지 차감하지 않음 |
 
 개인 취향에 따른 제한을 두지 않으려면 인기도와 팔로워 기준을 0으로 유지합니다. 1970년 이전 곡까지 포함하려면 `YEAR_MIN`을 낮추세요. 오래된 시대에는 ISRC와 정식 발매 DB가 드물어 더 오래 걸릴 수 있습니다.
 
@@ -146,7 +146,7 @@ MusicBrainz에 전달할 User-Agent는 영문 ASCII 문자로 작성합니다. �
 2. 실행 항목에서 **refresh → Select and update**를 엽니다. `DRY_RUN 완료`와 목표 곡 수를 확인하세요. 이 단계에서 목록이 비어 있는 것이 정상입니다. 시간을 줄이려면 테스트 전에 `TARGET_TRACK_COUNT`를 3으로 설정해도 됩니다.
 3. 실사용 곡 수를 확인합니다. 3으로 시험했다면 해당 변수를 삭제하거나 30으로 변경하세요. **Run workflow**에서 이번에는 **체크를 해제**하고 다시 실행합니다. 선곡은 매번 새로 하므로 시험 결과와 다를 수 있습니다.
 4. Spotify에서 같은 전용 목록을 다시 열어 실제 곡 수, 중복 여부, 설명의 한국 날짜를 확인합니다. 예시로 `완전 랜덤 플레이리스트 · 최근 갱신 2026-12-14 (KST) · 30곡 · MusicBrainz 정식 발매 및 AI 태그 필터 적용`처럼 표시됩니다.
-5. 예약 실행은 매일 오전 9시(한국 시간)에 실제로 곡을 교체합니다. cron은 `0 0 * * *`로 매일 UTC 00시입니다. 기본 브랜치의 워크플로가 활성화돼 있어야 합니다. 정각 혼잡으로 지연되거나 누락될 수 있으므로 [GitHub 예약 실행 안내](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)를 참고하세요. 누락되면 수동으로 실행합니다.
+5. 예약 실행은 하루 3회 보완 구조입니다. `17 0 * * *`(09:17 KST, 1차), `17 3 * * *`(12:17 KST), `17 6 * * *`(15:17 KST)에 실행되며, 오늘(KST) 날짜가 이미 `docs/data/archive.json`에 기록돼 있으면 선곡·갱신 없이 즉시 정상 종료합니다(멱등성 가드). 따라서 1차가 실패한 날에만 2·3차가 실제로 다시 추첨합니다. 같은 날 강제로 다시 추첨하려면 **Run workflow**에서 **오늘 기록이 이미 있어도 강제로 다시 추첨**(`force_refresh` → `FORCE_REFRESH=true`)을 켭니다. `DRY_RUN`과 아카이브 동기화 실행은 가드 대상이 아닙니다. 기본 브랜치의 워크플로가 활성화돼 있어야 하며, 예약 실행은 지연될 수 있습니다. [GitHub 예약 실행 안내](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
 6. 일시 중단하려면 **Actions → Daily Spotify Playlist → ⋯ → Disable workflow**를 누릅니다. 완전히 중단하려면 저장소 Secrets를 삭제하고 [Spotify 앱 관리](https://www.spotify.com/account/apps/)에서 권한을 해제합니다. 이미 만든 목록은 Spotify에 남습니다.
 
 ## 인증을 유지하는 방법
@@ -174,7 +174,7 @@ Spotify의 [Refresh Tokens 문서](https://developer.spotify.com/personal/docume
 | 8888 포트 오류 | 먼저 실행한 토큰 발급 창이 있으면 종료하고 한 번만 실행하세요. |
 | 401 또는 `invalid_grant` | 3단계에서 다시 발급한 값으로 Secret을 교체합니다. |
 | 403 또는 404 | Premium 유지 여부, 앱에 로그인한 계정, 직접 만든 전용 목록의 ID와 재생목록 권한을 확인합니다. |
-| 429 또는 503 | 자동 대기가 끝날 때까지 기다립니다. 반복 실패 시 서비스를 쉬게 한 뒤 재시도합니다. |
+| 429 또는 503 | MusicBrainz는 짧은 재시도 2회 뒤 15·30·50·75초 쿨다운, Spotify는 10·20·40·60초 쿨다운 후 계속합니다. Spotify `Retry-After`가 30분을 넘으면 기존 목록을 유지한 채 종료하고 다음 보완 예약 실행이 다시 시도합니다. |
 | 목표 미달 | `MAX_BATCHES`를 늘리거나 연도 범위를 넓힙니다. 엄격한 보조 기준은 0으로 낮출 수 있습니다. 기존 목록은 유지합니다. |
 | Actions 탭에 실행 버튼이 없음 | 저장소 기본 브랜치의 `.github/workflows/weekly_playlist.yml` 경로와 Actions 활성화 상태를 확인합니다. |
 | 실행 성공인데 빈 목록 | 수동 실행에서 쓰기 생략 체크를 해제했는지 확인합니다. |

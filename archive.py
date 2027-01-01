@@ -161,6 +161,15 @@ def load_archive(path: Path) -> dict:
     return {"version": 2, "updated_at_kst": "", "days": []}
 
 
+def has_day(archive_path: str | Path, date_str: str) -> bool:
+    """해당 날짜(YYYY-MM-DD, KST)의 선곡 기록이 이미 아카이브에 있는지 확인합니다(스키마 변경 없음)."""
+    data = load_archive(Path(archive_path))
+    return any(
+        isinstance(day, dict) and day.get("date") == date_str and day.get("tracks")
+        for day in data.get("days", [])
+    )
+
+
 def upsert_day(
     archive_path: str | Path,
     date_str: str,
