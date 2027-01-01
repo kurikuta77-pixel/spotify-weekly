@@ -1,7 +1,632 @@
 {
   "version": 2,
-  "updated_at_kst": "2026-12-30T12:18:27+09:00",
+  "updated_at_kst": "2027-01-01T12:16:55+09:00",
   "days": [
+    {
+      "date": "2027-01-01",
+      "updated_at_kst": "2027-01-01T12:16:55+09:00",
+      "source": "MusicBrainz 100% Random Draw",
+      "count": 30,
+      "tracks": [
+        {
+          "id": "2UPGcdcKbgnv5iqmAFto3w",
+          "uri": "spotify:track:2UPGcdcKbgnv5iqmAFto3w",
+          "url": "https://open.spotify.com/track/2UPGcdcKbgnv5iqmAFto3w",
+          "name": "Suburbia - Club Vocal Mix",
+          "artists": [
+            "Pet Shop Boys",
+            "Arthur Baker"
+          ],
+          "album": "Suburbia (Arthur Baker 1986 Remixes)",
+          "cover": "https://i.scdn.co/image/ab67616d00001e020cbd1aeb5d50e9882dbab90c",
+          "year": 2023,
+          "release_date": "2023-06-12",
+          "country": "AF",
+          "isrc": "GBAYE2300459",
+          "mbid": "e4e37968-c26a-43ef-ae30-70a649456526",
+          "duration_ms": 426501,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "54RXPecZy0kGnUQvu2yOVC",
+          "uri": "spotify:track:54RXPecZy0kGnUQvu2yOVC",
+          "url": "https://open.spotify.com/track/54RXPecZy0kGnUQvu2yOVC",
+          "name": "You've Changed",
+          "artists": [
+            "Alex de Grassi"
+          ],
+          "album": "Bolivian Blues Bar",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02c822ca1dcb94b0ebb467d9a4",
+          "year": 1999,
+          "release_date": "1999-10-19",
+          "country": "US",
+          "isrc": "USNA19916852",
+          "mbid": "badccb1c-95c6-4d1d-bde3-4a213d5f9074",
+          "duration_ms": 243493,
+          "popularity": null,
+          "tags": [
+            "jazz"
+          ]
+        },
+        {
+          "id": "6DfwPbOreTEk5oMR7irDgU",
+          "uri": "spotify:track:6DfwPbOreTEk5oMR7irDgU",
+          "url": "https://open.spotify.com/track/6DfwPbOreTEk5oMR7irDgU",
+          "name": "Land Rush Stampede",
+          "artists": [
+            "Michael Small"
+          ],
+          "album": "Wagons East! (Original Motion Picture Soundtrack)",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02b69fc7ee5952454a8fb85d32",
+          "year": 1994,
+          "release_date": "1994",
+          "country": "US",
+          "isrc": "US3M59453317",
+          "mbid": "e89e1bb3-4c53-4f35-86f9-6308dd1e24f3",
+          "duration_ms": 60493,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "3HVOuGrTwGAl6k3Ifr63tB",
+          "uri": "spotify:track:3HVOuGrTwGAl6k3Ifr63tB",
+          "url": "https://open.spotify.com/track/3HVOuGrTwGAl6k3Ifr63tB",
+          "name": "I Would Find You",
+          "artists": [
+            "Journey"
+          ],
+          "album": "Next",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02ac127070aec87a7c9061307c",
+          "year": 1977,
+          "release_date": "1977",
+          "country": "US",
+          "isrc": "USSM10025403",
+          "mbid": "1e2cf549-4047-49c8-b119-2918cc17dcb5",
+          "duration_ms": 352360,
+          "popularity": null,
+          "tags": [
+            "album rock",
+            "arena rock",
+            "contemporary pop/rock",
+            "extremely bored",
+            "hard rock"
+          ]
+        },
+        {
+          "id": "68aAiQ4VqJBFW7Ztr21oh5",
+          "uri": "spotify:track:68aAiQ4VqJBFW7Ztr21oh5",
+          "url": "https://open.spotify.com/track/68aAiQ4VqJBFW7Ztr21oh5",
+          "name": "Walking To Lolly's",
+          "artists": [
+            "David Shoemaker"
+          ],
+          "album": "Elsa Letterseed Original Score",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02ce60c778d489e3c622494897",
+          "year": 2006,
+          "release_date": "2006-04-26",
+          "country": "AF",
+          "isrc": "USCGJ0637829",
+          "mbid": "0abb3987-97f0-4156-97d3-89028b7689bf",
+          "duration_ms": 146026,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "30ZEjUFXC6RKz15F9W2kMA",
+          "uri": "spotify:track:30ZEjUFXC6RKz15F9W2kMA",
+          "url": "https://open.spotify.com/track/30ZEjUFXC6RKz15F9W2kMA",
+          "name": "Legend Of A Mind",
+          "artists": [
+            "The Moody Blues"
+          ],
+          "album": "In Search Of The Lost Chord",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02eb560d250d2ef6b0f3d5ef04",
+          "year": 1977,
+          "release_date": "1977-06",
+          "country": "US",
+          "isrc": "GBA176800060",
+          "mbid": "16547992-b02f-4021-ab1a-9a9505bb9ef1",
+          "duration_ms": 396613,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "02O5PgtfOUnU6CcO6cXlu4",
+          "uri": "spotify:track:02O5PgtfOUnU6CcO6cXlu4",
+          "url": "https://open.spotify.com/track/02O5PgtfOUnU6CcO6cXlu4",
+          "name": "Pulse - 2015 Remaster",
+          "artists": [
+            "Todd Rundgren"
+          ],
+          "album": "Healing",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0233bce29ca10df742eb5e98fa",
+          "year": 1981,
+          "release_date": "1981",
+          "country": "US",
+          "isrc": "USRH11509632",
+          "mbid": "ec2b871d-132b-43c0-89f6-629417cdc35f",
+          "duration_ms": 190173,
+          "popularity": null,
+          "tags": [
+            "progressive rock"
+          ]
+        },
+        {
+          "id": "46VajdN8pt2PVGkmFZZPmp",
+          "uri": "spotify:track:46VajdN8pt2PVGkmFZZPmp",
+          "url": "https://open.spotify.com/track/46VajdN8pt2PVGkmFZZPmp",
+          "name": "Siempre Me Va Bien",
+          "artists": [
+            "Poncho Sanchez"
+          ],
+          "album": "The Concord Jazz Heritage Series",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02abefdd5630e69ced094adbee",
+          "year": 1985,
+          "release_date": "1985",
+          "country": "DE",
+          "isrc": "USC4R0301179",
+          "mbid": "d2eb820c-d2a6-4e0d-822d-e83bbdcbca24",
+          "duration_ms": 308000,
+          "popularity": null,
+          "tags": [
+            "jazz",
+            "latin jazz"
+          ]
+        },
+        {
+          "id": "7LbY9JjCO19XDc2Utho2j0",
+          "uri": "spotify:track:7LbY9JjCO19XDc2Utho2j0",
+          "url": "https://open.spotify.com/track/7LbY9JjCO19XDc2Utho2j0",
+          "name": "Forever",
+          "artists": [
+            "Kingsway Music"
+          ],
+          "album": "Here I Am To Worship, Vol. 1",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02ed134dd1ebc1d9e5dbd6f388",
+          "year": 2003,
+          "release_date": "2003-01-01",
+          "country": "AF",
+          "isrc": "GBBTM0352402",
+          "mbid": "6b8b3d51-9593-4f55-84e5-654050ce5d32",
+          "duration_ms": 280426,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "64lBbZ0MFZ2lMnSYkZxuGW",
+          "uri": "spotify:track:64lBbZ0MFZ2lMnSYkZxuGW",
+          "url": "https://open.spotify.com/track/64lBbZ0MFZ2lMnSYkZxuGW",
+          "name": "Solitude",
+          "artists": [
+            "Mark Nightingale",
+            "Rias Big Band"
+          ],
+          "album": "Destiny",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02bfa717394e47e1f61553e383",
+          "year": 1997,
+          "release_date": "1997",
+          "country": "DE",
+          "isrc": "DEE289779304",
+          "mbid": "52a36127-e902-44d8-ac86-f087046fa301",
+          "duration_ms": 361226,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "3LuQJiIGEEmGwHT0Lqexs8",
+          "uri": "spotify:track:3LuQJiIGEEmGwHT0Lqexs8",
+          "url": "https://open.spotify.com/track/3LuQJiIGEEmGwHT0Lqexs8",
+          "name": "The Doctor is In!",
+          "artists": [
+            "Neal Fox"
+          ],
+          "album": "Meat Street",
+          "cover": "https://i.scdn.co/image/ab67616d00001e028b41227f34fed6116d8160be",
+          "year": 1997,
+          "release_date": "1997",
+          "country": "US",
+          "isrc": "USHM20544763",
+          "mbid": "819731b0-446e-4996-aca3-257b7e93d735",
+          "duration_ms": 338640,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "4Aacm4yTgasJo7vdv0uiPy",
+          "uri": "spotify:track:4Aacm4yTgasJo7vdv0uiPy",
+          "url": "https://open.spotify.com/track/4Aacm4yTgasJo7vdv0uiPy",
+          "name": "Sue Answer",
+          "artists": [
+            "Chuck Berry"
+          ],
+          "album": "Have Mercy - His Complete Chess Recordings 1969 - 1974",
+          "cover": "https://i.scdn.co/image/ab67616d00001e028d3eb8fc673f257f99bc74c4",
+          "year": 1975,
+          "release_date": "1975",
+          "country": "GB",
+          "isrc": "USMC17202920",
+          "mbid": "861b6d15-53ce-473f-880b-b46cf8c61f28",
+          "duration_ms": 150533,
+          "popularity": null,
+          "tags": [
+            "blues",
+            "rock & roll",
+            "rock and roll"
+          ]
+        },
+        {
+          "id": "4DIrkmj8J3zeHLAkTrdstK",
+          "uri": "spotify:track:4DIrkmj8J3zeHLAkTrdstK",
+          "url": "https://open.spotify.com/track/4DIrkmj8J3zeHLAkTrdstK",
+          "name": "Wabash Cannon Ball - Live at Sevier County High School, Sevierville, TN - April 1970",
+          "artists": [
+            "Dolly Parton"
+          ],
+          "album": "A Real Live Dolly",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02443a8c04536f804333167793",
+          "year": 1970,
+          "release_date": "1970-07",
+          "country": "CA",
+          "isrc": "USRN10900192",
+          "mbid": "2e6be97a-bf4c-4103-b33d-0a6b55507823",
+          "duration_ms": 109426,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "7JQxmLPf1kMD4ZtR62i8EH",
+          "uri": "spotify:track:7JQxmLPf1kMD4ZtR62i8EH",
+          "url": "https://open.spotify.com/track/7JQxmLPf1kMD4ZtR62i8EH",
+          "name": "Go Ahead 'N' Love Me",
+          "artists": [
+            "The Jitters"
+          ],
+          "album": "The Jitters",
+          "cover": "https://i.scdn.co/image/ab67616d00001e020febd1d1fd98f216fd38cb78",
+          "year": 1987,
+          "release_date": "1987-10-08",
+          "country": "CA",
+          "isrc": "CAE158700016",
+          "mbid": "c0b37368-4a1c-40f3-981d-cb07ad00ecc5",
+          "duration_ms": 218160,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "3TRt0nhqVNCm38NlWaCkEZ",
+          "uri": "spotify:track:3TRt0nhqVNCm38NlWaCkEZ",
+          "url": "https://open.spotify.com/track/3TRt0nhqVNCm38NlWaCkEZ",
+          "name": "Sympathy for the Devil (Dem Teufel Zugeneigt)",
+          "artists": [
+            "Laibach"
+          ],
+          "album": "Sympathy for the Devil",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02b2b2da092c3af6e7c0f17592",
+          "year": 1996,
+          "release_date": "1996-08-01",
+          "country": "GB",
+          "isrc": "GBAJH0402603",
+          "mbid": "46d61005-bd66-4152-9b41-47e9262a307e",
+          "duration_ms": 294840,
+          "popularity": null,
+          "tags": [
+            "industrial",
+            "electronic",
+            "dark electro",
+            "ebm",
+            "industrial dance"
+          ]
+        },
+        {
+          "id": "0mszX2Z1pJWa5Hi6t7P4me",
+          "uri": "spotify:track:0mszX2Z1pJWa5Hi6t7P4me",
+          "url": "https://open.spotify.com/track/0mszX2Z1pJWa5Hi6t7P4me",
+          "name": "Albertine D",
+          "artists": [
+            "Williams Traffic"
+          ],
+          "album": "I Man Dub",
+          "cover": "https://i.scdn.co/image/ab67616d00001e020d70a0aafa5b0031aa373386",
+          "year": 2000,
+          "release_date": "2000-01",
+          "country": "FR",
+          "isrc": "FR06S9900450",
+          "mbid": "98553c16-13cb-4af9-a088-a527245067fe",
+          "duration_ms": 408466,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "0fcRlpR3CpN6fq6nhdUDtm",
+          "uri": "spotify:track:0fcRlpR3CpN6fq6nhdUDtm",
+          "url": "https://open.spotify.com/track/0fcRlpR3CpN6fq6nhdUDtm",
+          "name": "Em Acalanto",
+          "artists": [
+            "Ana Mazzotti"
+          ],
+          "album": "Ana Mazzotti",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0215063e843eeddc5c7075fea2",
+          "year": 1977,
+          "release_date": "1977",
+          "country": "DZ",
+          "isrc": "GBDCR1900050",
+          "mbid": "ef1d8bc9-61e1-460b-a8f7-7ab4642e4e63",
+          "duration_ms": 106050,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "5hdLQEwqhw7W2b3HUgBOTF",
+          "uri": "spotify:track:5hdLQEwqhw7W2b3HUgBOTF",
+          "url": "https://open.spotify.com/track/5hdLQEwqhw7W2b3HUgBOTF",
+          "name": "Tell It Like It Is - Live / 1991",
+          "artists": [
+            "Eddy Mitchell",
+            "Aaron Neville"
+          ],
+          "album": "L'album de sa vie (1964-2021) - 50 titres",
+          "cover": "https://i.scdn.co/image/ab67616d00001e025829e3418d9e0c7819a48a84",
+          "year": 1991,
+          "release_date": "1991",
+          "country": "FR",
+          "isrc": "FRZ029101410",
+          "mbid": "40431678-df44-459e-999b-97ec7213bd1d",
+          "duration_ms": 266520,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "3oauq8mxfwN4YnCXrbqaSn",
+          "uri": "spotify:track:3oauq8mxfwN4YnCXrbqaSn",
+          "url": "https://open.spotify.com/track/3oauq8mxfwN4YnCXrbqaSn",
+          "name": "Gavaskar Acid and Polo",
+          "artists": [
+            "Jack Marchment"
+          ],
+          "album": "Corydon & Manjrekar",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02847446125b8f7631702036d6",
+          "year": 2008,
+          "release_date": "2008-05-19",
+          "country": "GB",
+          "isrc": "UK6821408268",
+          "mbid": "58192760-bf5c-4b62-a64c-1eb12fa138a2",
+          "duration_ms": 386426,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "2HYhtRQ5OCTl4GBjvkW9YM",
+          "uri": "spotify:track:2HYhtRQ5OCTl4GBjvkW9YM",
+          "url": "https://open.spotify.com/track/2HYhtRQ5OCTl4GBjvkW9YM",
+          "name": "Boerdo - Original Mix",
+          "artists": [
+            "Oliver Morgenroth"
+          ],
+          "album": "ROCBOTIC",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0261e6e14e7b4bb34cfcb848bd",
+          "year": 2016,
+          "release_date": "2016-04-08",
+          "country": "XW",
+          "isrc": "US83Z1642785",
+          "mbid": "8aa636b1-2103-4059-ad01-ded90da563e9",
+          "duration_ms": 409180,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "2hOPei7BsDts0K6LWwzhGE",
+          "uri": "spotify:track:2hOPei7BsDts0K6LWwzhGE",
+          "url": "https://open.spotify.com/track/2hOPei7BsDts0K6LWwzhGE",
+          "name": "A Letter to Myself",
+          "artists": [
+            "Billy Jones"
+          ],
+          "album": "Birds of the Sea",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0247d961b58e9d5674b9888ed3",
+          "year": 1974,
+          "release_date": "1974-11-28",
+          "country": "NL",
+          "isrc": "NLE321700816",
+          "mbid": "3cf701c6-49c3-4aec-944e-ab2e28529cb1",
+          "duration_ms": 304058,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "03fYLdw7AainVDYC5sIJS5",
+          "uri": "spotify:track:03fYLdw7AainVDYC5sIJS5",
+          "url": "https://open.spotify.com/track/03fYLdw7AainVDYC5sIJS5",
+          "name": "Junai",
+          "artists": [
+            "THE ALFEE"
+          ],
+          "album": "Mugen no Hate ni",
+          "cover": "https://i.scdn.co/image/ab67616d00001e021d68525d15e9cceca0f6e14b",
+          "year": 1995,
+          "release_date": "1995-01-20",
+          "country": "JP",
+          "isrc": "JPPC09432000",
+          "mbid": "83676fa5-2f65-440c-85a9-457db3d70909",
+          "duration_ms": 312800,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "7DhjK06dXnPMqGhMfOe9DN",
+          "uri": "spotify:track:7DhjK06dXnPMqGhMfOe9DN",
+          "url": "https://open.spotify.com/track/7DhjK06dXnPMqGhMfOe9DN",
+          "name": "Lay in a Shimmer",
+          "artists": [
+            "Pantha Du Prince"
+          ],
+          "album": "Lay in a Shimmer",
+          "cover": "https://i.scdn.co/image/ab67616d00001e025eb70cfa7aedb1df1e6a7083",
+          "year": 2009,
+          "release_date": "2009-12",
+          "country": "GB",
+          "isrc": "GBCVZ0902722",
+          "mbid": "aacf9831-8895-4fd7-9626-78f462bcf89b",
+          "duration_ms": 397866,
+          "popularity": null,
+          "tags": [
+            "electronic",
+            "ambient",
+            "minimal",
+            "downtempo",
+            "idm"
+          ]
+        },
+        {
+          "id": "4GuNweoZ8rJ8FnQosRo43K",
+          "uri": "spotify:track:4GuNweoZ8rJ8FnQosRo43K",
+          "url": "https://open.spotify.com/track/4GuNweoZ8rJ8FnQosRo43K",
+          "name": "Moonlight Diner",
+          "artists": [
+            "Johnny B. Morbid"
+          ],
+          "album": "Calling All Monsters",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02ee8aa3f0d7aa8a5da7303d88",
+          "year": 2007,
+          "release_date": "2007",
+          "country": "US",
+          "isrc": "USHM20710888",
+          "mbid": "6597b2ef-36aa-4613-aab3-7b8b12df63ab",
+          "duration_ms": 130800,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "3fABckh0XkvAal5X2Ti8BD",
+          "uri": "spotify:track:3fABckh0XkvAal5X2Ti8BD",
+          "url": "https://open.spotify.com/track/3fABckh0XkvAal5X2Ti8BD",
+          "name": "There Was an Old Man Named Michael Finnegan",
+          "artists": [
+            "The Kiboomers"
+          ],
+          "album": "Top 50 Silly Songs Playlist",
+          "cover": "https://i.scdn.co/image/ab67616d00001e022cf87fdabc639dc527377fa3",
+          "year": 2014,
+          "release_date": "2014-12-05",
+          "country": "AF",
+          "isrc": "QM6MZ1435224",
+          "mbid": "09e6fa4c-6e6c-4286-8fd0-8749b22f894f",
+          "duration_ms": 83506,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "58eQPs5CDTS7wITft4Klta",
+          "uri": "spotify:track:58eQPs5CDTS7wITft4Klta",
+          "url": "https://open.spotify.com/track/58eQPs5CDTS7wITft4Klta",
+          "name": "Mr. Bojangles - Remastered",
+          "artists": [
+            "Nitty Gritty Dirt Band"
+          ],
+          "album": "Uncle Charlie And His Dog Teddy (Remastered)",
+          "cover": "https://i.scdn.co/image/ab67616d00001e025a1ee6137c482878f2e9922f",
+          "year": 1970,
+          "release_date": "1970",
+          "country": "US",
+          "isrc": "USCN10200399",
+          "mbid": "bc23601e-1e90-4c9c-9bae-3e8e3cf8695f",
+          "duration_ms": 216595,
+          "popularity": null,
+          "tags": [
+            "folk",
+            "country rock",
+            "rock"
+          ]
+        },
+        {
+          "id": "6VWX2Oo530IT3uC1lq4qoA",
+          "uri": "spotify:track:6VWX2Oo530IT3uC1lq4qoA",
+          "url": "https://open.spotify.com/track/6VWX2Oo530IT3uC1lq4qoA",
+          "name": "I Feel Love - Live At Universal Amphitheatre, Los Angeles/1978",
+          "artists": [
+            "Donna Summer"
+          ],
+          "album": "Live And More",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0276b6ab592f9fa861caf347f1",
+          "year": 1978,
+          "release_date": "1978",
+          "country": "GB",
+          "isrc": "USIR20300156",
+          "mbid": "2d49e752-8c5e-49f5-8738-ff861a72187c",
+          "duration_ms": 414704,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "7ygww884hGww5Ae7ggqk4W",
+          "uri": "spotify:track:7ygww884hGww5Ae7ggqk4W",
+          "url": "https://open.spotify.com/track/7ygww884hGww5Ae7ggqk4W",
+          "name": "Obsession",
+          "artists": [
+            "Animotion"
+          ],
+          "album": "Animotion",
+          "cover": "https://i.scdn.co/image/ab67616d00001e028fc4d7276d32a0ea52930ee7",
+          "year": 1984,
+          "release_date": "1984",
+          "country": "DE",
+          "isrc": "USPR38407129",
+          "mbid": "51dc41b9-3d5c-445d-a1e5-c47a10bec01a",
+          "duration_ms": 335306,
+          "popularity": null,
+          "tags": [
+            "rock",
+            "new wave",
+            "pop rock",
+            "american",
+            "american rock"
+          ]
+        },
+        {
+          "id": "0x6BU0vejlc6UVdfQJdyLu",
+          "uri": "spotify:track:0x6BU0vejlc6UVdfQJdyLu",
+          "url": "https://open.spotify.com/track/0x6BU0vejlc6UVdfQJdyLu",
+          "name": "My Destination is The Blues",
+          "artists": [
+            "Blue Stew"
+          ],
+          "album": "Destination: the Blues",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02cf14d00d8306a9d0644e72be",
+          "year": 1998,
+          "release_date": "1998",
+          "country": "US",
+          "isrc": "USA370341911",
+          "mbid": "84b50b0d-00c6-4ae7-af59-e705bd0397dd",
+          "duration_ms": 376960,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "686UgZeED9rM1zyVV951CV",
+          "uri": "spotify:track:686UgZeED9rM1zyVV951CV",
+          "url": "https://open.spotify.com/track/686UgZeED9rM1zyVV951CV",
+          "name": "The Well",
+          "artists": [
+            "Damon & Naomi"
+          ],
+          "album": "In the 21st Century",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02bca62f48483a39292cfc76ce",
+          "year": 2007,
+          "release_date": "2007-10-25",
+          "country": "US",
+          "isrc": "US4NL0700002",
+          "mbid": "e1bff367-2d3b-4b79-a5aa-7a91f1afe57e",
+          "duration_ms": 378080,
+          "popularity": null,
+          "tags": [
+            "rock",
+            "indie",
+            "indie rock",
+            "singer-songwriter"
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-30",
       "updated_at_kst": "2026-12-30T12:18:27+09:00",
