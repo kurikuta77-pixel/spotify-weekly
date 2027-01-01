@@ -1,9 +1,12 @@
-"""순수 MusicBrainz 100% 추첨(500건 한도 준수·qdur 세분화·503 대기 재시도), Spotify 자유 검색 차단, 아카이브 저장 테스트."""
+"""순수 MusicBrainz 100% 추첨(500건 한도 준수·qdur 세분화·3단계 국가 폴백·503 쿨다운·상세 조회 폴백),
+Spotify 자유 검색 차단·페이싱·일시 오류 복구, 멱등성 가드, 아카이브 저장 테스트."""
 from __future__ import annotations
 
 import json
 import os
 import random
+import re
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -91,6 +94,7 @@ class PlaylistTests(unittest.TestCase):
         self.assertEqual(cfg.year_max, 2020)
         self.assertFalse(cfg.dry_run)
         self.assertEqual(cfg.archive_path, app.DEFAULT_ARCHIVE_PATH)
+        self.assertEqual(cfg.batches, max(200, 15 * 20))
 
         with patch.dict(os.environ, {"SPOTIFY_PLAYLIST_ID": "https://open.spotify.com/playlist/" + PLAYLIST_ID}, clear=True):
             with self.assertRaises(app.Failure):
@@ -431,6 +435,421 @@ class PlaylistTests(unittest.TestCase):
             self.assertEqual(saved["days"][0]["date"], "2026-12-25")
             self.assertEqual(saved["days"][0]["tracks"][0]["country"], "KR")
             self.assertEqual(saved["days"][0]["tracks"][0]["tags"], ["electronic"])
+
+
+SPOTIFY_ENV = {
+    "SPOTIFY_CLIENT_ID": "cid",
+    "SPOTIFY_CLIENT_SECRET": "sec",
+    "SPOTIFY_REFRESH_TOKEN": "ref",
+}
+MB_AGENT = "WeeklyRandomPlaylist/1.0 (user@example.com)"
+
+
+def make_spotify(session=None):
+    with patch.dict(os.environ, SPOTIFY_ENV, clear=True):
+        return app.Spotify(session or MagicMock())
+
+
+def country_rng(seed=7):
+    """pick_mb_batch가 항상 국가 버킷(3단계 폴백) 경로를 타도록 random()만 고정한 RNG."""
+    rng = random.Random(seed)
+    rng.random = lambda: 0.1
+    return rng
+
+
+class StabilityTests(unittest.TestCase):
+    # 1. 확장된 국가 목록
+    def test_countries_expanded_to_150_plus_valid_unique_iso_codes(self):
+        codes = app.COUNTRIES
+        self.assertGreaterEqual(len(codes), 150)
+        self.assertEqual(len(codes), len(set(codes)), "중복 국가 코드가 있습니다")
+        for code in codes:
+            self.assertRegex(code, r"^[A-Z]{2}$")
+        self.assertIn("XW", codes)
+        self.assertIn("XE", codes)
+        # 기존 61개국은 모두 유지
+        for old in ("US", "GB", "JP", "KR", "BR", "NG", "IR", "IL", "LB", "SN", "ET", "JM", "CU"):
+            self.assertIn(old, codes)
+        # 아프리카·중동·중앙/남/동남아시아·동유럽·발칸·발트·중남미·카리브해·오세아니아
+        for region_sample in (
+            "AO", "CD", "ML", "MG", "TZ",  # 아프리카
+            "OM", "JO", "IQ", "YE", "PS",  # 중동
+            "KZ", "UZ", "KG", "TJ", "TM",  # 중앙아시아
+            "NP", "BD", "LK", "PK", "BT",  # 남아시아
+            "LA", "KH", "MM", "BN", "TL",  # 동남아시아
+            "BY", "MD", "SK", "BG",        # 동유럽
+            "RS", "BA", "ME", "MK", "AL",  # 발칸
+            "EE", "LV", "LT",              # 발트
+            "VE", "EC", "BO", "UY", "GT",  # 중남미
+            "TT", "HT", "DO", "BB", "PR",  # 카리브해
+            "FJ", "PG", "WS", "TO", "VU",  # 오세아니아
+        ):
+            self.assertIn(region_sample, codes)
+
+    # 2. 3단계 국가 폴백 + MB_PAGE=100 offset 경계
+    def test_pick_mb_batch_three_tier_country_fallback(self):
+        calls = []
+        recs = [{"id": MBID_1}, {"id": MBID_2}, {"id": MBID_3}]
+
+        def fake_search(query, *, limit=app.MB_PAGE, offset=0):
+            calls.append((query, limit, offset))
+            if query.startswith("firstreleasedate:["):
+                return {"count": 3, "recordings": list(recs)}
+            return {"count": 0, "recordings": []}
+
+        mb = MagicMock()
+        mb.search_recordings.side_effect = fake_search
+        cfg = make_cfg(year_min=1980, year_max=2024)
+
+        picked = app.pick_mb_batch(mb, cfg, country_rng())
+        self.assertEqual({r["id"] for r in picked}, {MBID_1, MBID_2, MBID_3})
+        self.assertEqual(len(calls), 3)
+
+        q1, q2, q3 = (c[0] for c in calls)
+        m = re.fullmatch(
+            r"firstreleasedate:(\d{4}) AND country:([A-Z]{2}) AND qdur:\[(\d+) TO (\d+)\] AND status:official", q1
+        )
+        self.assertIsNotNone(m, q1)
+        year, country, lo, hi = m.group(1), m.group(2), int(m.group(3)), int(m.group(4))
+        self.assertIn(country, app.COUNTRIES)
+        self.assertEqual(hi - lo, 14)  # 30초 qdur 구간
+        self.assertEqual(q2, f"firstreleasedate:{year} AND country:{country} AND status:official")
+        self.assertEqual(q3, f"firstreleasedate:[1980 TO 2024] AND country:{country} AND status:official")
+        for _, limit, offset in calls:
+            self.assertEqual(limit, 100)
+            self.assertEqual(offset, 0)
+
+        # 2단계에서 결과가 나오면 3단계는 호출하지 않음
+        calls.clear()
+        mb.search_recordings.side_effect = lambda query, *, limit=app.MB_PAGE, offset=0: (
+            calls.append((query, limit, offset))
+            or ({"count": 0, "recordings": []} if "qdur:" in query else {"count": 1, "recordings": [recs[0]]})
+        )
+        self.assertEqual([r["id"] for r in app.pick_mb_batch(mb, cfg, country_rng())], [MBID_1])
+        self.assertEqual(len(calls), 2)
+
+        # 3단계까지 0건이면 빈 버킷
+        calls.clear()
+        mb.search_recordings.side_effect = lambda query, *, limit=app.MB_PAGE, offset=0: (
+            calls.append((query, limit, offset)) or {"count": 0, "recordings": []}
+        )
+        self.assertEqual(app.pick_mb_batch(mb, cfg, country_rng()), [])
+        self.assertEqual(len(calls), 3)
+
+    def test_mb_page_100_offset_boundary_and_first_page_reuse(self):
+        self.assertEqual(app.MB_PAGE, 100)
+        self.assertEqual(app.MB_MAX_OFFSET, 400)
+        self.assertEqual(app.MB_MAX_OFFSET + app.MB_PAGE, app.MB_RESULT_LIMIT)
+
+        for count in (101, 150, 250, 499, 500, 501, 1_285_993):
+            calls = []
+
+            def fake_search(query, *, limit=app.MB_PAGE, offset=0, _count=count):
+                calls.append((offset, limit))
+                return {"count": _count, "recordings": [{"id": MBID_1}]}
+
+            mb = MagicMock()
+            mb.search_recordings.side_effect = fake_search
+            rng = random.Random(count)
+            batches = 200
+            for _ in range(batches):
+                app.pick_mb_batch(mb, make_cfg(), rng)
+            for offset, limit in calls:
+                self.assertEqual(limit, 100)
+                self.assertLessEqual(offset + limit, app.MB_RESULT_LIMIT)
+                self.assertLessEqual(offset, app.MB_MAX_OFFSET)
+                self.assertEqual(offset % app.MB_PAGE, 0)
+                self.assertLess(offset, max(count, 1))
+            # offset 0(1차 응답 재사용)도 후보이므로 2차 호출은 배치 수보다 적어야 함
+            self.assertLess(len(calls) - batches, batches)
+            if count >= 150:
+                self.assertGreater(len(calls) - batches, 0)
+
+        # count <= MB_PAGE 이면 2차 offset 요청 없음
+        calls = []
+        mb = MagicMock()
+        mb.search_recordings.side_effect = lambda query, *, limit=app.MB_PAGE, offset=0: (
+            calls.append(offset) or {"count": 100, "recordings": [{"id": MBID_1}]}
+        )
+        rng = random.Random(3)
+        for _ in range(50):
+            app.pick_mb_batch(mb, make_cfg(), rng)
+        self.assertEqual(len(calls), 50)
+        self.assertTrue(all(o == 0 for o in calls))
+
+    @patch("update_playlist.time.sleep", return_value=None)
+    def test_empty_buckets_do_not_consume_batch_count(self, _sleep):
+        rec = {"id": MBID_1, "length": 180000, "isrcs": [ISRC]}
+        mb = MagicMock()
+        mb.lookup_recording.return_value = {"id": MBID_1, "releases": [{"status": "Official"}], "tags": []}
+        sp = MagicMock()
+        sp.find_by_isrc.return_value = make_track("trk_small", "art_s", "Small Country Artist", ISRC)
+
+        with patch.object(app, "pick_mb_batch", side_effect=[[], [], [], [], [rec]]) as picker:
+            uris = app.candidates(sp, mb, make_cfg(count=1, batches=1), random.Random(0))
+        self.assertEqual(uris, ["spotify:track:trk_small"])
+        self.assertEqual(picker.call_count, 5)
+
+    # 3. lookup_recording 503 → 검색 메타데이터 폴백
+    @patch("update_playlist.time.sleep", return_value=None)
+    def test_lookup_503_keeps_track_with_search_metadata(self, mock_sleep):
+        search_rec = {
+            "id": MBID_1,
+            "title": "Aguas de Marco",
+            "length": 200000,
+            "isrcs": [ISRC],
+            "first-release-date": "1985-03-01",
+            "releases": [{"status": "Official", "country": "BR", "date": "1985-03-01"}],
+            "tags": [{"name": "mpb", "count": 3}],
+        }
+        lookup_calls = []
+
+        def transport(method, url, timeout=None, allow_redirects=False, **kwargs):
+            if url == app.TOKEN_URL:
+                return FakeResponse(200, {"access_token": "tok", "expires_in": 3600})
+            if url == app.MB + "/recording":
+                return FakeResponse(200, {"count": 1, "recordings": [search_rec]})
+            if url == app.MB + "/recording/" + MBID_1:
+                lookup_calls.append(url)
+                return FakeResponse(503, {"error": "busy"})
+            if url == app.SPOTIFY + "/search":
+                return FakeResponse(200, {"tracks": {"items": [make_track("trk_br", "art_br", "Elis", ISRC)]}})
+            raise AssertionError(f"Unexpected request: {method} {url}")
+
+        session = MagicMock()
+        session.request.side_effect = transport
+        sp = make_spotify(session)
+        mb = app.MusicBrainz(session, MB_AGENT)
+
+        uris, records = app.candidates_with_records(sp, mb, make_cfg(count=1, year_min=1985, year_max=1985), random.Random(0))
+        self.assertEqual(uris, ["spotify:track:trk_br"])
+        self.assertEqual(len(lookup_calls), 1 + app.MB_REQUEST_RETRIES)  # 내부 재시도는 2회로 축소
+        rec = records[0]
+        self.assertEqual(rec["mbid"], MBID_1)
+        self.assertEqual(rec["country"], "BR")
+        self.assertEqual(rec["year"], 1985)
+        self.assertEqual(rec["tags"], ["mpb"])
+        self.assertEqual(rec["isrc"], ISRC)
+        # 안쪽 재시도 대기는 짧게(상한 + 지터) 유지
+        inner_waits = [c.args[0] for c in mock_sleep.call_args_list if c.args and c.args[0] > app.MB_MIN_INTERVAL + 1]
+        self.assertTrue(all(w <= app.MB_RETRY_WAIT_CAP + 2.0 for w in inner_waits), inner_waits)
+
+    @patch("update_playlist.time.sleep", return_value=None)
+    def test_lookup_transient_failure_does_not_drop_matched_track(self, _sleep):
+        mb = MagicMock()
+        mb.search_recordings.return_value = {
+            "count": 1,
+            "recordings": [{"id": MBID_1, "length": 180000, "isrcs": [ISRC]}],
+        }
+        mb.lookup_recording.side_effect = app.TransientMBFailure("MusicBrainz HTTP 503")
+        sp = MagicMock()
+        sp.find_by_isrc.return_value = make_track("trk_fb", "art_fb", "Fallback", ISRC)
+        uris, records = app.candidates_with_records(sp, mb, make_cfg(count=1, batches=1), random.Random(0))
+        self.assertEqual(uris, ["spotify:track:trk_fb"])
+        self.assertEqual(records[0]["mbid"], MBID_1)
+
+    # 4. Spotify 일시 오류(429) 복구
+    @patch("update_playlist.time.sleep", return_value=None)
+    def test_find_by_isrc_recovers_from_transient_429(self, mock_sleep):
+        state = {"search": 0}
+        seen_limits = []
+
+        def transport(method, url, timeout=None, allow_redirects=False, **kwargs):
+            if url == app.TOKEN_URL:
+                return FakeResponse(200, {"access_token": "tok", "expires_in": 3600})
+            if url == app.SPOTIFY + "/search":
+                state["search"] += 1
+                seen_limits.append(kwargs["params"]["limit"])
+                if state["search"] <= 1 + app.SPOTIFY_GET_RETRIES:
+                    return FakeResponse(429, {"error": "rate"}, headers={"Retry-After": "2"})
+                return FakeResponse(200, {"tracks": {"items": [make_track("trk_ok", "art_ok", "Okay", ISRC)]}})
+            raise AssertionError(f"Unexpected request: {method} {url}")
+
+        session = MagicMock()
+        session.request.side_effect = transport
+        sp = make_spotify(session)
+
+        found = sp.find_by_isrc(ISRC, make_cfg(), random.Random(0))
+        self.assertIsNotNone(found)
+        self.assertEqual(found["id"], "trk_ok")
+        self.assertEqual(state["search"], 2 + app.SPOTIFY_GET_RETRIES)
+        self.assertTrue(all(limit <= 5 for limit in seen_limits))
+        cooldowns = [c.args[0] for c in mock_sleep.call_args_list if c.args and c.args[0] >= app.SPOTIFY_OVERLOAD_WAITS[0]]
+        self.assertEqual(len(cooldowns), 1)
+
+    @patch("update_playlist.time.sleep", return_value=None)
+    def test_find_by_metadata_recovers_from_transient_5xx(self, _sleep):
+        sp = make_spotify()
+        track = make_track("trk_meta", "art_m", "Meta Artist", "", duration_ms=200000)
+        track["name"] = "Hello World"
+        sp.search = MagicMock(side_effect=[
+            app.TransientSpotifyFailure("Spotify HTTP 502", status=502),
+            {"items": [track]},
+        ])
+        found = sp.find_by_metadata("Hello World", "Meta Artist", 200000, make_cfg(), random.Random(0))
+        self.assertEqual(found["id"], "trk_meta")
+        self.assertEqual(sp.search.call_count, 2)
+
+    @patch("update_playlist.time.sleep", return_value=None)
+    def test_candidates_continue_after_persistent_spotify_transient(self, _sleep):
+        mb = MagicMock()
+        mb.search_recordings.return_value = {
+            "count": 1,
+            "recordings": [{"id": MBID_1, "length": 180000, "isrcs": [ISRC]}],
+        }
+        mb.lookup_recording.return_value = {"id": MBID_1, "releases": [{"status": "Official"}], "tags": []}
+        sp = MagicMock()
+        sp.find_by_isrc.side_effect = [
+            app.TransientSpotifyFailure("Spotify HTTP 429", retry_after=5, status=429),
+            make_track("trk_after", "art_a", "After Cooldown", ISRC),
+        ]
+        uris = app.candidates(sp, mb, make_cfg(count=1, batches=3), random.Random(0))
+        self.assertEqual(uris, ["spotify:track:trk_after"])
+        self.assertEqual(sp.find_by_isrc.call_count, 2)
+
+    @patch("update_playlist.time.sleep", return_value=None)
+    def test_long_spotify_retry_after_fails_fast_instead_of_sleeping(self, mock_sleep):
+        def transport(method, url, timeout=None, allow_redirects=False, **kwargs):
+            if url == app.TOKEN_URL:
+                return FakeResponse(200, {"access_token": "tok", "expires_in": 3600})
+            return FakeResponse(429, {"error": "rate"}, headers={"Retry-After": "7200"})
+
+        session = MagicMock()
+        session.request.side_effect = transport
+        sp = make_spotify(session)
+        with self.assertRaises(app.FatalSpotifyFailure):
+            sp.find_by_isrc(ISRC, make_cfg(), random.Random(0))
+        self.assertTrue(all(c.args[0] < 60 for c in mock_sleep.call_args_list if c.args))
+
+    def test_spotify_auth_errors_are_fatal_not_transient(self):
+        session = MagicMock()
+        session.request.side_effect = lambda method, url, **kw: (
+            FakeResponse(200, {"access_token": "tok", "expires_in": 3600})
+            if url == app.TOKEN_URL
+            else FakeResponse(403, {"error": "forbidden"})
+        )
+        sp = make_spotify(session)
+        with self.assertRaises(app.FatalSpotifyFailure) as ctx:
+            sp.find_by_metadata("Song", "Artist", 180000, make_cfg(), random.Random(0))
+        self.assertNotIsInstance(ctx.exception, app.TransientFailure)
+
+    @patch("update_playlist.time.sleep", return_value=None)
+    def test_spotify_lookups_per_batch_are_capped(self, _sleep):
+        recs = [
+            {"id": f"{i:08d}-0000-0000-0000-000000000000", "length": 180000, "isrcs": [f"USABC22{i:05d}"]}
+            for i in range(100)
+        ]
+        mb = MagicMock()
+        mb.search_recordings.return_value = {"count": 100, "recordings": recs}
+        sp = MagicMock()
+        sp.find_by_isrc.return_value = None
+        with self.assertRaises(app.Failure):
+            app.candidates(sp, mb, make_cfg(count=1, batches=1), random.Random(0))
+        self.assertEqual(sp.find_by_isrc.call_count, app.SPOTIFY_LOOKUPS_PER_BATCH)
+
+    def test_spotify_throttle_enforces_min_interval(self):
+        sp = make_spotify()
+        self.assertGreaterEqual(app.SPOTIFY_MIN_INTERVAL, 0.25)
+        with patch("update_playlist.time.monotonic", side_effect=[100.0, 100.05, 100.3]), \
+                patch("update_playlist.time.sleep") as mock_sleep:
+            sp.throttle()  # 첫 호출은 대기 없음
+            mock_sleep.assert_not_called()
+            sp.throttle()
+            self.assertEqual(mock_sleep.call_count, 1)
+            self.assertAlmostEqual(mock_sleep.call_args.args[0], app.SPOTIFY_MIN_INTERVAL - 0.05, places=6)
+
+    # 5. 멱등성 가드
+    def _guard_env(self, arch_path, **extra):
+        env = {
+            "SPOTIFY_PLAYLIST_ID": PLAYLIST_ID,
+            "DRY_RUN": "false",
+            "ARCHIVE_PATH": str(arch_path),
+            "MB_USER_AGENT": MB_AGENT,
+            **SPOTIFY_ENV,
+        }
+        env.update(extra)
+        return env
+
+    def _write_today(self, arch_path):
+        track = make_track("trk_today", "art_t", "Today", ISRC)
+        archive.upsert_day(arch_path, app.today_kst(), [archive.build_track_record(track, isrc=ISRC)])
+
+    def test_idempotency_guard_skips_when_today_archived_and_force_refresh_reruns(self):
+        with tempfile.TemporaryDirectory() as td:
+            arch = Path(td) / "docs" / "data" / "archive.json"
+            self._write_today(arch)
+            self.assertTrue(archive.has_day(arch, app.today_kst()))
+
+            with patch.dict(os.environ, self._guard_env(arch), clear=True), \
+                    patch.object(app, "run") as run, patch.object(app, "Spotify") as sp_cls, \
+                    patch.object(app, "MusicBrainz"):
+                self.assertFalse(app.main([]))
+                run.assert_not_called()
+                sp_cls.assert_not_called()
+
+            with patch.dict(os.environ, self._guard_env(arch, FORCE_REFRESH="true"), clear=True), \
+                    patch.object(app, "run") as run, patch.object(app, "Spotify") as sp_cls, \
+                    patch.object(app, "MusicBrainz"):
+                sp_cls.return_value.rotated = False
+                self.assertTrue(app.main([]))
+                run.assert_called_once()
+
+            with patch.dict(os.environ, self._guard_env(arch, FORCE_REFRESH="maybe"), clear=True):
+                with self.assertRaises(app.Failure):
+                    app.main([])
+
+    def test_idempotency_guard_runs_when_today_missing_and_respects_sync_and_dry_run(self):
+        with tempfile.TemporaryDirectory() as td:
+            arch = Path(td) / "archive.json"
+            track = make_track("trk_old", "art_o", "Yesterday", ISRC)
+            archive.upsert_day(arch, "2000-01-01", [archive.build_track_record(track, isrc=ISRC)])
+
+            with patch.dict(os.environ, self._guard_env(arch), clear=True), \
+                    patch.object(app, "run") as run, patch.object(app, "Spotify") as sp_cls, \
+                    patch.object(app, "MusicBrainz"):
+                sp_cls.return_value.rotated = False
+                self.assertTrue(app.main([]))
+                run.assert_called_once()
+
+            self._write_today(arch)
+            # --sync-archive 는 재추첨이 아니므로 가드 대상이 아님
+            with patch.dict(os.environ, self._guard_env(arch), clear=True), \
+                    patch.object(app, "sync_live_archive") as sync, patch.object(app, "run") as run, \
+                    patch.object(app, "Spotify") as sp_cls, patch.object(app, "MusicBrainz"):
+                sp_cls.return_value.rotated = False
+                self.assertTrue(app.main(["--sync-archive"]))
+                sync.assert_called_once()
+                run.assert_not_called()
+            # DRY_RUN 은 Spotify·아카이브를 쓰지 않으므로 수동 테스트를 위해 가드 대상이 아님
+            with patch.dict(os.environ, self._guard_env(arch, DRY_RUN="true"), clear=True), \
+                    patch.object(app, "run") as run, patch.object(app, "Spotify") as sp_cls, \
+                    patch.object(app, "MusicBrainz"):
+                sp_cls.return_value.rotated = False
+                self.assertTrue(app.main([]))
+                run.assert_called_once()
+
+    def test_idempotency_guard_process_exits_zero(self):
+        with tempfile.TemporaryDirectory() as td:
+            arch = Path(td) / "archive.json"
+            self._write_today(arch)
+            env = {k: v for k, v in os.environ.items() if not k.startswith(("SPOTIFY_", "FORCE_", "SYNC_"))}
+            env.update({
+                "SPOTIFY_PLAYLIST_ID": PLAYLIST_ID,
+                "DRY_RUN": "false",
+                "ARCHIVE_PATH": str(arch),
+                "PYTHONIOENCODING": "utf-8",
+            })
+            proc = subprocess.run(
+                [sys.executable, str(ROOT / "update_playlist.py")],
+                cwd=str(ROOT),
+                env=env,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                timeout=60,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertIn("건너뜁니다", proc.stdout)
 
 
 if __name__ == "__main__":
