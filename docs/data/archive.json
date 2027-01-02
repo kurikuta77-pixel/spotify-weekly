@@ -1,7 +1,653 @@
 {
   "version": 2,
-  "updated_at_kst": "2027-01-01T12:16:55+09:00",
+  "updated_at_kst": "2027-01-02T10:59:24+09:00",
   "days": [
+    {
+      "date": "2027-01-02",
+      "updated_at_kst": "2027-01-02T10:59:24+09:00",
+      "source": "MusicBrainz 100% Random Draw",
+      "count": 30,
+      "tracks": [
+        {
+          "id": "3U1XKfKYCYzsEvPlfVsWBj",
+          "uri": "spotify:track:3U1XKfKYCYzsEvPlfVsWBj",
+          "url": "https://open.spotify.com/track/3U1XKfKYCYzsEvPlfVsWBj",
+          "name": "Freak Me",
+          "artists": [
+            "Silk"
+          ],
+          "album": "90s Pop Hits",
+          "cover": "https://i.scdn.co/image/ab67616d00001e021fe2796b9cde23640e9dc172",
+          "year": 2003,
+          "release_date": "2003-09-01",
+          "country": "GB",
+          "isrc": "USEE10900542",
+          "mbid": "a2a691a4-e824-472c-9c43-95ec12a92ebf",
+          "duration_ms": 274533,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "5MzeTK1bhuTjevLKuSnjIo",
+          "uri": "spotify:track:5MzeTK1bhuTjevLKuSnjIo",
+          "url": "https://open.spotify.com/track/5MzeTK1bhuTjevLKuSnjIo",
+          "name": "Widowmaker - Live: Nakano Sun Plaza, 7 May '86",
+          "artists": [
+            "W.A.S.P."
+          ],
+          "album": "Live in Japan 1986",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02b3b9c1cd065349b5191d4484",
+          "year": 1997,
+          "release_date": "1997-01-01",
+          "country": "AF",
+          "isrc": "GB-SMU-43-69354",
+          "mbid": "b8501ccc-456c-4a1e-ba3e-8a88555d04ff",
+          "duration_ms": 312778,
+          "popularity": null,
+          "tags": [
+            "heavy metal",
+            "rock"
+          ]
+        },
+        {
+          "id": "4A4djF5nyKdnbH3DLPWIP1",
+          "uri": "spotify:track:4A4djF5nyKdnbH3DLPWIP1",
+          "url": "https://open.spotify.com/track/4A4djF5nyKdnbH3DLPWIP1",
+          "name": "Je suis fier",
+          "artists": [
+            "Les Sales Majestés"
+          ],
+          "album": "Bienvenue",
+          "cover": "https://i.scdn.co/image/ab67616d00001e028b58319acf0746bfc3ce813c",
+          "year": 1995,
+          "release_date": "1995",
+          "country": "FR",
+          "isrc": "FR0U91100693",
+          "mbid": "68586be7-0a53-4c11-ab8d-a2317795977d",
+          "duration_ms": 194466,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "3UJZ56AsIjcri4OBzOvhQc",
+          "uri": "spotify:track:3UJZ56AsIjcri4OBzOvhQc",
+          "url": "https://open.spotify.com/track/3UJZ56AsIjcri4OBzOvhQc",
+          "name": "Trollmors vuggevise",
+          "artists": [
+            "Sangfoni",
+            "Josefin Grenan-Grimstad"
+          ],
+          "album": "Sangfoni",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0220e4b4be7046fbbe448e316f",
+          "year": 2017,
+          "release_date": "2017",
+          "country": "NO",
+          "isrc": "NOHMA1798140",
+          "mbid": "2543273f-f0dd-49fc-840b-52d758c7e9f4",
+          "duration_ms": 98733,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "5o17IMhpPUs1FTIiionihe",
+          "uri": "spotify:track:5o17IMhpPUs1FTIiionihe",
+          "url": "https://open.spotify.com/track/5o17IMhpPUs1FTIiionihe",
+          "name": "Living Without Your Love",
+          "artists": [
+            "Joe Cocker"
+          ],
+          "album": "The Album Recordings: 1984-2007",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02c0c801b5b353603bda65cf9f",
+          "year": 1986,
+          "release_date": "1986-06-13",
+          "country": "DE",
+          "isrc": "USCA28600173",
+          "mbid": "e1ef8992-5d64-4a25-8abb-e84445af7db0",
+          "duration_ms": 251666,
+          "popularity": null,
+          "tags": [
+            "adult contemporary",
+            "classic rock",
+            "pop rock",
+            "rock",
+            "blues rock"
+          ]
+        },
+        {
+          "id": "4m0DRhqwIYGHovc1ugArZi",
+          "uri": "spotify:track:4m0DRhqwIYGHovc1ugArZi",
+          "url": "https://open.spotify.com/track/4m0DRhqwIYGHovc1ugArZi",
+          "name": "Too Cool",
+          "artists": [
+            "David Wilcox"
+          ],
+          "album": "My Eyes Keep Me In Trouble",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0212930f541f854221c61e1e5d",
+          "year": 1983,
+          "release_date": "1983",
+          "country": "CA",
+          "isrc": "CAE158300004",
+          "mbid": "75fde24e-e5e5-478b-a407-407b197aeaf7",
+          "duration_ms": 130466,
+          "popularity": null,
+          "tags": [
+            "blues"
+          ]
+        },
+        {
+          "id": "713IwzDA0qSHZLNI2mkzzz",
+          "uri": "spotify:track:713IwzDA0qSHZLNI2mkzzz",
+          "url": "https://open.spotify.com/track/713IwzDA0qSHZLNI2mkzzz",
+          "name": "Bishop Danced - Live at Max's Kansas City - January 1973",
+          "artists": [
+            "Bruce Springsteen"
+          ],
+          "album": "Tracks",
+          "cover": "https://i.scdn.co/image/ab67616d00001e029b6937a1395275c3d26b364b",
+          "year": 1973,
+          "release_date": "1973",
+          "country": "US",
+          "isrc": "USSM17300624",
+          "mbid": "281494ac-38fa-43ec-a1ca-039947ece76d",
+          "duration_ms": 261640,
+          "popularity": null,
+          "tags": [
+            "classic rock",
+            "rock",
+            "american traditional rock",
+            "folk rock"
+          ]
+        },
+        {
+          "id": "0GVnySs1Q2tH8JkVZfhqF6",
+          "uri": "spotify:track:0GVnySs1Q2tH8JkVZfhqF6",
+          "url": "https://open.spotify.com/track/0GVnySs1Q2tH8JkVZfhqF6",
+          "name": "Cuánto Cuesta ? - En Vivo en el Luna Park",
+          "artists": [
+            "La Beriso"
+          ],
+          "album": "Vivo por la Gloria (En Vivo en el Luna Park)",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02a6eb3ba0a090498da8a64ba4",
+          "year": 2014,
+          "release_date": "2014-04-07",
+          "country": "DZ",
+          "isrc": "ARF101400069",
+          "mbid": "9ce3f035-7705-4ae1-95dc-c95f43c98b84",
+          "duration_ms": 284746,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "3wDiwm6AOUATWBMOzGBY6W",
+          "uri": "spotify:track:3wDiwm6AOUATWBMOzGBY6W",
+          "url": "https://open.spotify.com/track/3wDiwm6AOUATWBMOzGBY6W",
+          "name": "Too Much Monkey Business",
+          "artists": [
+            "Freddy Weller"
+          ],
+          "album": "Too Much Monkey Business",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02337d1d359dee8acc7d730f8c",
+          "year": 1973,
+          "release_date": "1973",
+          "country": "US",
+          "isrc": "USSM12211738",
+          "mbid": "998aedea-b69d-487b-895a-4d62432d4fc2",
+          "duration_ms": 130343,
+          "popularity": null,
+          "tags": [
+            "country"
+          ]
+        },
+        {
+          "id": "1E37AMTWtW38Xb5psu5h98",
+          "uri": "spotify:track:1E37AMTWtW38Xb5psu5h98",
+          "url": "https://open.spotify.com/track/1E37AMTWtW38Xb5psu5h98",
+          "name": "Joseph All the Time",
+          "artists": [
+            "Andrew Lloyd Webber",
+            "Janet Metz",
+            "Donny Osmond",
+            "\"Joseph And The Amazing Technicolor Dreamcoat\" 1992 Canadian Cast"
+          ],
+          "album": "Joseph and the Amazing Technicolor Dreamcoat (Canadian Cast Recording)",
+          "cover": "https://i.scdn.co/image/ab67616d00001e027b2e09f1da32d78d81158456",
+          "year": 1994,
+          "release_date": "1994-04-19",
+          "country": "US",
+          "isrc": "GBUM71703868",
+          "mbid": "c253bf0b-43c0-4cf3-9c33-52a6a19dce8a",
+          "duration_ms": 59360,
+          "popularity": null,
+          "tags": [
+            "musical",
+            "soundtrack"
+          ]
+        },
+        {
+          "id": "5k64RvVPbZfXPgnZpJ7GR8",
+          "uri": "spotify:track:5k64RvVPbZfXPgnZpJ7GR8",
+          "url": "https://open.spotify.com/track/5k64RvVPbZfXPgnZpJ7GR8",
+          "name": "Waltz For C",
+          "artists": [
+            "Pat Coil"
+          ],
+          "album": "True North",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02ec31db65104cd623b26d3b7a",
+          "year": 2002,
+          "release_date": "2002",
+          "country": "AF",
+          "isrc": "USHM20483637",
+          "mbid": "a70eb853-3cb7-4fb4-9d22-30f7ec9706ea",
+          "duration_ms": 426293,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "4kpyUAww8HO9n96J5b1HVK",
+          "uri": "spotify:track:4kpyUAww8HO9n96J5b1HVK",
+          "url": "https://open.spotify.com/track/4kpyUAww8HO9n96J5b1HVK",
+          "name": "Others",
+          "artists": [
+            "Alex Somers"
+          ],
+          "album": "Fresh (Original Soundtrack)",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0206481067a1cdcc438eba3e3f",
+          "year": 2022,
+          "release_date": "2022-06-24",
+          "country": "XW",
+          "isrc": "USHR12243556",
+          "mbid": "7f53224e-302e-459c-aed5-c157fede73e5",
+          "duration_ms": 127746,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "0fptCi6OwxO0nx7mJlxzjx",
+          "uri": "spotify:track:0fptCi6OwxO0nx7mJlxzjx",
+          "url": "https://open.spotify.com/track/0fptCi6OwxO0nx7mJlxzjx",
+          "name": "melodia - ii",
+          "artists": [
+            "Jóhann Jóhannsson"
+          ],
+          "album": "Fordlândia",
+          "cover": "https://i.scdn.co/image/ab67616d00001e027870d0426c9bd74f692d595e",
+          "year": 2008,
+          "release_date": "2008-11-03",
+          "country": "US",
+          "isrc": "GBAFL0800039",
+          "mbid": "7b49e9e8-6657-4a6c-a6f6-999de6b04e5f",
+          "duration_ms": 108800,
+          "popularity": null,
+          "tags": [
+            "electronic",
+            "ambient",
+            "classical",
+            "contemporary classical",
+            "modern classical"
+          ]
+        },
+        {
+          "id": "4rX7DothU2hr2DgBaucicE",
+          "uri": "spotify:track:4rX7DothU2hr2DgBaucicE",
+          "url": "https://open.spotify.com/track/4rX7DothU2hr2DgBaucicE",
+          "name": "Deck the Hall",
+          "artists": [
+            "Göteborgs Gosskör"
+          ],
+          "album": "Det strålar en stjärna - Göteborgs Gosskör sjunger Jul- och Adventssånger",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0295fa4b4dbc8d4b015e1c1e67",
+          "year": 1997,
+          "release_date": "1997",
+          "country": "SE",
+          "isrc": "QM7281426319",
+          "mbid": "4b137ddd-2cb2-40ea-9d52-562727ec595c",
+          "duration_ms": 84426,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "3tsrpqHjUkVUniANwITGGR",
+          "uri": "spotify:track:3tsrpqHjUkVUniANwITGGR",
+          "url": "https://open.spotify.com/track/3tsrpqHjUkVUniANwITGGR",
+          "name": "Keine Zukunft",
+          "artists": [
+            "Pouppée Fabrikk"
+          ],
+          "album": "Ekm - Anthology 1989-2019",
+          "cover": "https://i.scdn.co/image/ab67616d00001e023c009423021bb2e6bfbb8a88",
+          "year": 1990,
+          "release_date": "1990",
+          "country": "SE",
+          "isrc": "BEC262030007",
+          "mbid": "e36f78f2-5393-4873-8137-8b0b4677c3da",
+          "duration_ms": 123759,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "3bJkTio6ELcCUUWDndktvp",
+          "uri": "spotify:track:3bJkTio6ELcCUUWDndktvp",
+          "url": "https://open.spotify.com/track/3bJkTio6ELcCUUWDndktvp",
+          "name": "Çağırın Hakkoyu",
+          "artists": [
+            "İbrahim Tatlıses"
+          ],
+          "album": "Yaşamak Bu DeğIl",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02239cb08d75c778b8e7aa1907",
+          "year": 1977,
+          "release_date": "1977",
+          "country": "TR",
+          "isrc": "DEVU92300556",
+          "mbid": "97dd4b3a-ca85-4eab-b663-1365ae372b74",
+          "duration_ms": 148906,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "3Y0oZv1Nj3wNja0PIzhldr",
+          "uri": "spotify:track:3Y0oZv1Nj3wNja0PIzhldr",
+          "url": "https://open.spotify.com/track/3Y0oZv1Nj3wNja0PIzhldr",
+          "name": "www.com",
+          "artists": [
+            "Arthur H"
+          ],
+          "album": "Amour Délice Et Extase",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02e3609c8fc360cb1deee42a39",
+          "year": 2001,
+          "release_date": "2001-10",
+          "country": "FR",
+          "isrc": "FRZ020000920",
+          "mbid": "a45d9ec9-dc10-4f8a-a623-79e92e92a224",
+          "duration_ms": 224760,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "0r5eey6xeBB2w5VCF4EsBb",
+          "uri": "spotify:track:0r5eey6xeBB2w5VCF4EsBb",
+          "url": "https://open.spotify.com/track/0r5eey6xeBB2w5VCF4EsBb",
+          "name": "The Nutcracker Suite, Op. 71A, Russian Dance",
+          "artists": [
+            "Leopold Stokowski",
+            "The Philadelphia Orchestra"
+          ],
+          "album": "Fantasia",
+          "cover": "https://i.scdn.co/image/ab67616d00001e021cbbf782f160a0f55124db22",
+          "year": 1990,
+          "release_date": "1990-07-01",
+          "country": "US",
+          "isrc": "USR1B0420241",
+          "mbid": "53cfbec8-6f33-412c-bce4-e460b8da1ffa",
+          "duration_ms": 67800,
+          "popularity": null,
+          "tags": [
+            "soundtrack",
+            "classical",
+            "remastered",
+            "romantic classical"
+          ]
+        },
+        {
+          "id": "31q8qDRQ8Ev6pL3fs1SEsQ",
+          "uri": "spotify:track:31q8qDRQ8Ev6pL3fs1SEsQ",
+          "url": "https://open.spotify.com/track/31q8qDRQ8Ev6pL3fs1SEsQ",
+          "name": "Blues In Bob Minor",
+          "artists": [
+            "Robert Wyatt"
+          ],
+          "album": "Shleep",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0223fb9509f6194ad5dcefe3ca",
+          "year": 1997,
+          "release_date": "1997-09-29",
+          "country": "GB",
+          "isrc": "GBCEL0800665",
+          "mbid": "80904bf4-63be-4686-afd0-cdbccec4b50c",
+          "duration_ms": 346733,
+          "popularity": null,
+          "tags": [
+            "jazz",
+            "progressive rock",
+            "art rock",
+            "avant-garde",
+            "canterbury scene"
+          ]
+        },
+        {
+          "id": "4Lpbjp7nmw5kEshjXppQw3",
+          "uri": "spotify:track:4Lpbjp7nmw5kEshjXppQw3",
+          "url": "https://open.spotify.com/track/4Lpbjp7nmw5kEshjXppQw3",
+          "name": "Drunk & Ugly",
+          "artists": [
+            "88 Fingers Louie"
+          ],
+          "album": "Back On The Streets (Remixed and Remastered)",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02eb556fab2310cb0a3262ba8d",
+          "year": 1998,
+          "release_date": "1998-09-01",
+          "country": "US",
+          "isrc": "USHR21905021",
+          "mbid": "db30030c-8cba-456e-9d2e-081dc783fcaf",
+          "duration_ms": 103695,
+          "popularity": null,
+          "tags": [
+            "alternative pop/rock",
+            "alternative/indie rock",
+            "pop/rock",
+            "post-grunge",
+            "punk revival"
+          ]
+        },
+        {
+          "id": "5tCxlwNkxS8jvhb4g5sCBZ",
+          "uri": "spotify:track:5tCxlwNkxS8jvhb4g5sCBZ",
+          "url": "https://open.spotify.com/track/5tCxlwNkxS8jvhb4g5sCBZ",
+          "name": "Tnoona",
+          "artists": [
+            "Art Ensemble Of Chicago"
+          ],
+          "album": "Saxophone Jazz",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02e3530706cf2ec8d5ed23e4c8",
+          "year": 1974,
+          "release_date": "1974",
+          "country": "US",
+          "isrc": "USAT20104762",
+          "mbid": "4eed7125-f4d5-403c-ad5b-3fbca4016029",
+          "duration_ms": 385266,
+          "popularity": null,
+          "tags": [
+            "jazz",
+            "free jazz",
+            "post-bop"
+          ]
+        },
+        {
+          "id": "1n0Rutj8pWThVc4pBHOU6u",
+          "uri": "spotify:track:1n0Rutj8pWThVc4pBHOU6u",
+          "url": "https://open.spotify.com/track/1n0Rutj8pWThVc4pBHOU6u",
+          "name": "R.I.P. - BUMP OF CHICKEN TOUR 2022 Silver Jubilee at Zepp Haneda(TOKYO)",
+          "artists": [
+            "BUMP OF CHICKEN"
+          ],
+          "album": "BUMP OF CHICKEN TOUR 2022 Silver Jubilee at Zepp Haneda(TOKYO)",
+          "cover": "https://i.scdn.co/image/ab67616d00001e029b44d695979d707a8e5ffdc0",
+          "year": 2023,
+          "release_date": "2023-05-23",
+          "country": "JP",
+          "isrc": "JPTF02310905",
+          "mbid": "6dd9b722-da0c-496c-b4b6-b1a4a72be6cc",
+          "duration_ms": 364754,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "6Y3zuZaaoTqh8Vpoo9hk4f",
+          "uri": "spotify:track:6Y3zuZaaoTqh8Vpoo9hk4f",
+          "url": "https://open.spotify.com/track/6Y3zuZaaoTqh8Vpoo9hk4f",
+          "name": "Christmas Medley (Jingle Bells, Santa Claus is Coming to Town & Winter Wonderland)",
+          "artists": [
+            "The Stylistics"
+          ],
+          "album": "Stylistics Christmas",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02287e0c90e4a240209fb6c44b",
+          "year": 1992,
+          "release_date": "1992",
+          "country": "US",
+          "isrc": "USAR49970073",
+          "mbid": "973b1f3c-7338-4e1c-afe6-cee9debd2903",
+          "duration_ms": 291826,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "54cesi17T2vejBaXx345dm",
+          "uri": "spotify:track:54cesi17T2vejBaXx345dm",
+          "url": "https://open.spotify.com/track/54cesi17T2vejBaXx345dm",
+          "name": "Rohi",
+          "artists": [
+            "Shafqat Amanat Ali"
+          ],
+          "album": "Tabeer",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0293f87dcc2c08c131ad2f01eb",
+          "year": 2008,
+          "release_date": "2008-09-09",
+          "country": "AF",
+          "isrc": "INLII0845207",
+          "mbid": "2064400c-f2ad-46a1-89d5-841273d03e7c",
+          "duration_ms": 235520,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "3H2YdSbD1Jb4eKhUsIRg7J",
+          "uri": "spotify:track:3H2YdSbD1Jb4eKhUsIRg7J",
+          "url": "https://open.spotify.com/track/3H2YdSbD1Jb4eKhUsIRg7J",
+          "name": "Shanghai",
+          "artists": [
+            "Degurutieni"
+          ],
+          "album": "Dark Mondo",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0235d29f019881983d426a2320",
+          "year": 2020,
+          "release_date": "2020-12-18",
+          "country": "CH",
+          "isrc": "CH6132011804",
+          "mbid": "4b1833be-c74c-4f82-b0de-77ba26ecfb1d",
+          "duration_ms": 410160,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "77M7NthhU6vWmohYmikzYo",
+          "uri": "spotify:track:77M7NthhU6vWmohYmikzYo",
+          "url": "https://open.spotify.com/track/77M7NthhU6vWmohYmikzYo",
+          "name": "BLACK&WHITE",
+          "artists": [
+            "Rei"
+          ],
+          "album": "XINGS",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02092707eb8162e1619a44172c",
+          "year": 2024,
+          "release_date": "2024-10-09",
+          "country": "AF",
+          "isrc": "JPPO02404313",
+          "mbid": "e6d3ee6e-a7e3-4481-bfd8-3d7a2bca8a54",
+          "duration_ms": 201519,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "4Y8F00OwVbZYWcpNZ5w5ME",
+          "uri": "spotify:track:4Y8F00OwVbZYWcpNZ5w5ME",
+          "url": "https://open.spotify.com/track/4Y8F00OwVbZYWcpNZ5w5ME",
+          "name": "Le rossignol anglais - Live à l'Olympia, Paris / 1991",
+          "artists": [
+            "Hugues Aufray"
+          ],
+          "album": "Route 91 (Live)",
+          "cover": "https://i.scdn.co/image/ab67616d00001e0274f5f4e41c765b1ffdac811a",
+          "year": 1993,
+          "release_date": "1993",
+          "country": "FR",
+          "isrc": "FRZ079300314",
+          "mbid": "507b69c1-77d7-4c6f-9fc9-8cf083329be7",
+          "duration_ms": 432666,
+          "popularity": null,
+          "tags": []
+        },
+        {
+          "id": "1XaL1OWGibGlPqLUW9MnCX",
+          "uri": "spotify:track:1XaL1OWGibGlPqLUW9MnCX",
+          "url": "https://open.spotify.com/track/1XaL1OWGibGlPqLUW9MnCX",
+          "name": "Sister Morphine - 2009 Mix",
+          "artists": [
+            "The Rolling Stones"
+          ],
+          "album": "Sticky Fingers (Remastered)",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02a1d9c9969f2a7ed27e449a3c",
+          "year": 1971,
+          "release_date": "1971-04-23",
+          "country": "JP",
+          "isrc": "GBUM70909471",
+          "mbid": "0b22e79f-ec68-41d7-af4d-2778c8cc0668",
+          "duration_ms": 331626,
+          "popularity": null,
+          "tags": [
+            "rock",
+            "classic rock",
+            "blues rock",
+            "hard rock",
+            "rock & roll"
+          ]
+        },
+        {
+          "id": "106M5NVUf1EElEV3d2nu8v",
+          "uri": "spotify:track:106M5NVUf1EElEV3d2nu8v",
+          "url": "https://open.spotify.com/track/106M5NVUf1EElEV3d2nu8v",
+          "name": "Les Invisibles",
+          "artists": [
+            "Blue Öyster Cult"
+          ],
+          "album": "Imaginos",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02e720dd036dd9c70e85da5362",
+          "year": 1988,
+          "release_date": "1988-07",
+          "country": "AT",
+          "isrc": "USSM10304944",
+          "mbid": "2a5846dc-5c4c-48eb-9569-75be203c8920",
+          "duration_ms": 334456,
+          "popularity": null,
+          "tags": [
+            "hard rock",
+            "classic rock",
+            "rock",
+            "album rock",
+            "heavy metal"
+          ]
+        },
+        {
+          "id": "3cU5nBIrnn0wyseiCi7Xin",
+          "uri": "spotify:track:3cU5nBIrnn0wyseiCi7Xin",
+          "url": "https://open.spotify.com/track/3cU5nBIrnn0wyseiCi7Xin",
+          "name": "Black-Eyed - Le Vibrator Remix",
+          "artists": [
+            "Placebo",
+            "Le Vibrator"
+          ],
+          "album": "Black Market Music: B-Sides",
+          "cover": "https://i.scdn.co/image/ab67616d00001e02ca51304ffacff2f6aa729bf2",
+          "year": 2001,
+          "release_date": "2001-10-08",
+          "country": "GB",
+          "isrc": "GBAAA0100556",
+          "mbid": "96b25b2c-6e07-48bb-878a-030cfaaba29c",
+          "duration_ms": 431693,
+          "popularity": null,
+          "tags": [
+            "alternative rock"
+          ]
+        }
+      ]
+    },
     {
       "date": "2027-01-01",
       "updated_at_kst": "2027-01-01T12:16:55+09:00",
